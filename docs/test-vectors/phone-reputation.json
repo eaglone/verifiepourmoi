@@ -1,0 +1,690 @@
+{
+  "_readme": "Vecteur de TEST. Clé de test jetable : ne jamais l'utiliser en production. Les numéros sont fictifs. Chaque réponse est exactement ce que renvoie le serveur ; `canonicalPayload` est la chaîne UTF-8 qui a été signée et hachée.",
+  "testPublicKeyRawBase64": "sbf65LEBI89SKYEqkbfNFR2LUjpDEmN+YSN8STtr/ak=",
+  "testPublicKeyPEM": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAsbf65LEBI89SKYEqkbfNFR2LUjpDEmN+YSN8STtr/ak=\n-----END PUBLIC KEY-----\n",
+  "version": {
+    "apiVersion": "1",
+    "version": "2026.12.2",
+    "checksum": "43fafe67d6f878672c70c3d8e7601f8a27925803e634945bb9e55e71c97a6401",
+    "publishedAt": "2026-12-23T12:00:00.000Z",
+    "expiresAt": "2027-01-22T12:00:00.000Z",
+    "entryCount": 42,
+    "deltaBases": [
+      "2026.12.1"
+    ]
+  },
+  "fullV1": {
+    "response": {
+      "apiVersion": "1",
+      "version": "2026.12.1",
+      "checksum": "179067eb99b53336b9d4d3f32d6e5ff3b78c3da969896af592669186307186ec",
+      "signature": "eXuEy2uQXmVuaGvlijH/VUTh6KKqWL+oVV05AXf0qa5mVT76vgG/3+tbPmma4yYBtp4cBLJD+x366Q24p22fDQ==",
+      "payload": {
+        "kind": "full",
+        "type": "phone-reputation",
+        "phones": [
+          {
+            "status": "verified_threat",
+            "category": "fake_bank_advisor",
+            "confidence": 90,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199000001"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fraudulent_sms",
+            "confidence": 85,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199000002"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100000"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100001"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100002"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100003"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100004"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100005"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100006"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100007"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100008"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100009"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100010"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100011"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100012"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100013"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100014"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100015"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100016"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100017"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100018"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100019"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100020"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100021"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100022"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100023"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100024"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100025"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100026"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100027"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100028"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100029"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100030"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100031"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100032"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100033"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100034"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100035"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100036"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100037"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100038"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100039"
+          }
+        ],
+        "version": "2026.12.1",
+        "expiresAt": 1800532800,
+        "generatedAt": 1797940800
+      }
+    },
+    "canonicalPayload": "{\"expiresAt\":1800532800,\"generatedAt\":1797940800,\"kind\":\"full\",\"phones\":[{\"category\":\"fake_bank_advisor\",\"confidence\":90,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199000001\",\"status\":\"verified_threat\"},{\"category\":\"fraudulent_sms\",\"confidence\":85,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199000002\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100000\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100001\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100002\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100003\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100004\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100005\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100006\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100007\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100008\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100009\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100010\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100011\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100012\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100013\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100014\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100015\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100016\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100017\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100018\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100019\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100020\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100021\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100022\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100023\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100024\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100025\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100026\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100027\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100028\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100029\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100030\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100031\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100032\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100033\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100034\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100035\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100036\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100037\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100038\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100039\",\"status\":\"verified_threat\"}],\"type\":\"phone-reputation\",\"version\":\"2026.12.1\"}"
+  },
+  "fullV2": {
+    "response": {
+      "apiVersion": "1",
+      "version": "2026.12.2",
+      "checksum": "43fafe67d6f878672c70c3d8e7601f8a27925803e634945bb9e55e71c97a6401",
+      "signature": "KwEDZOPBftMUMWz58ra/eD3LT2Z2Ep+xzKmgOTcnBykFfATvlBkI2q4yXtR82+nvstI9LR9qZSr1KwElDMd7DQ==",
+      "payload": {
+        "kind": "full",
+        "type": "phone-reputation",
+        "phones": [
+          {
+            "status": "verified_threat",
+            "category": "fake_bank_advisor",
+            "confidence": 70,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199000001"
+          },
+          {
+            "status": "verified_threat",
+            "category": "silent_call",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199000003"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100000"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100001"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100002"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100003"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100004"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100005"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100006"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100007"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100008"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100009"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100010"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100011"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100012"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100013"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100014"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100015"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100016"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100017"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100018"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100019"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100020"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100021"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100022"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100023"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100024"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100025"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100026"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100027"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100028"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100029"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100030"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100031"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100032"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100033"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100034"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100035"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100036"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100037"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100038"
+          },
+          {
+            "status": "verified_threat",
+            "category": "fake_parcel",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199100039"
+          }
+        ],
+        "version": "2026.12.2",
+        "expiresAt": 1800619200,
+        "generatedAt": 1798027200
+      },
+      "publishedAt": "2026-12-23T12:00:00.000Z"
+    },
+    "canonicalPayload": "{\"expiresAt\":1800619200,\"generatedAt\":1798027200,\"kind\":\"full\",\"phones\":[{\"category\":\"fake_bank_advisor\",\"confidence\":70,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199000001\",\"status\":\"verified_threat\"},{\"category\":\"silent_call\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199000003\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100000\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100001\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100002\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100003\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100004\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100005\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100006\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100007\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100008\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100009\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100010\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100011\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100012\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100013\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100014\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100015\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100016\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100017\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100018\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100019\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100020\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100021\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100022\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100023\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100024\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100025\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100026\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100027\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100028\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100029\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100030\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100031\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100032\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100033\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100034\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100035\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100036\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100037\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100038\",\"status\":\"verified_threat\"},{\"category\":\"fake_parcel\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199100039\",\"status\":\"verified_threat\"}],\"type\":\"phone-reputation\",\"version\":\"2026.12.2\"}"
+  },
+  "deltaV1toV2": {
+    "response": {
+      "apiVersion": "1",
+      "status": "update_available",
+      "mode": "delta",
+      "version": "2026.12.2",
+      "baseVersion": "2026.12.1",
+      "checksum": "07b90eec47bc9fcc9ba158617d92f41fbd8f0f71cf1235c0a51171a270ec9b19",
+      "signature": "7QPLYz5NB7sPmjb9B+pJJTp8gp9AE4VnRJuDG2rfghO1LGVMWXatCQH9j7otnTytTPkG2w1J96kFU+c3MXvmAw==",
+      "payload": {
+        "kind": "delta",
+        "type": "phone-reputation",
+        "added": [
+          {
+            "status": "verified_threat",
+            "category": "silent_call",
+            "confidence": 80,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199000003"
+          }
+        ],
+        "removed": [
+          "+33199000002"
+        ],
+        "updated": [
+          {
+            "status": "verified_threat",
+            "category": "fake_bank_advisor",
+            "confidence": 70,
+            "lastSeenAt": "2026-12-20T10:00:00.000Z",
+            "phoneNumber": "+33199000001"
+          }
+        ],
+        "version": "2026.12.2",
+        "expiresAt": 1800619200,
+        "baseVersion": "2026.12.1",
+        "generatedAt": 1798027200,
+        "resultCount": 42,
+        "resultPhonesChecksum": "5b53c651965e65323c10a749dd264359da8aa9a9efb21fcc740798220b1a0ff6"
+      },
+      "publishedAt": "2026-12-23T12:00:00.000Z"
+    },
+    "canonicalPayload": "{\"added\":[{\"category\":\"silent_call\",\"confidence\":80,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199000003\",\"status\":\"verified_threat\"}],\"baseVersion\":\"2026.12.1\",\"expiresAt\":1800619200,\"generatedAt\":1798027200,\"kind\":\"delta\",\"removed\":[\"+33199000002\"],\"resultCount\":42,\"resultPhonesChecksum\":\"5b53c651965e65323c10a749dd264359da8aa9a9efb21fcc740798220b1a0ff6\",\"type\":\"phone-reputation\",\"updated\":[{\"category\":\"fake_bank_advisor\",\"confidence\":70,\"lastSeenAt\":\"2026-12-20T10:00:00.000Z\",\"phoneNumber\":\"+33199000001\",\"status\":\"verified_threat\"}],\"version\":\"2026.12.2\"}"
+  },
+  "checks": {
+    "sha256OfCanonicalPayloadEqualsChecksum": "sha256(utf8(canonicalPayload)) en hexadécimal minuscule == response.checksum",
+    "signature": "Ed25519 sur utf8(canonicalPayload), signature en base64 (response.signature)",
+    "deltaResultChecksum": "sha256(utf8(canonicalJSON(liste triée des phones obtenue))) == payload.resultPhonesChecksum"
+  }
+}

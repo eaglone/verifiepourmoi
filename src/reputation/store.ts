@@ -65,7 +65,7 @@ export async function refreshReputation(
     }));
 
   const existing = (await db.query(
-    'SELECT status, score, moderator_verified, campaign_suspected, quarantined FROM phone_reputation WHERE phone_number = $1', [phone])).rows[0];
+    'SELECT status, score, moderator_verified, campaign_suspected, quarantined, moderator_category FROM phone_reputation WHERE phone_number = $1', [phone])).rows[0];
   const isException = (await db.query('SELECT 1 FROM phone_exceptions WHERE phone_number = $1', [phone])).rows.length > 0;
   const hasOpenDispute = (await db.query('SELECT 1 FROM phone_disputes WHERE phone_number = $1 AND closed_at IS NULL', [phone])).rows.length > 0;
 
@@ -90,7 +90,8 @@ export async function refreshReputation(
        first_seen_at = LEAST(phone_reputation.first_seen_at, EXCLUDED.first_seen_at),
        last_seen_at = GREATEST(phone_reputation.last_seen_at, EXCLUDED.last_seen_at),
        expires_at = EXCLUDED.expires_at, updated_at = EXCLUDED.updated_at`,
-    [phone, result.status, result.score, result.dominantCategory, result.independentReports, campaignSuspected,
+    // La catégorie choisie par le modérateur prime sur celle déduite des signalements.
+    [phone, result.status, result.score, existing?.moderator_category ? String(existing.moderator_category) : result.dominantCategory, result.independentReports, campaignSuspected,
       lastSeen.toISOString(), expires.toISOString(), now.toISOString()]);
 
   if (!existing || existing.status !== result.status || Number(existing.score) !== result.score) {

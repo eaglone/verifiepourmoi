@@ -9,7 +9,7 @@ import type { LockProvider } from '../src/worker/lock.ts';
 import { runSync } from '../src/worker/sync.ts';
 import { ThreatIntelligenceWorker } from '../src/worker/worker.ts';
 
-const names = ['001_init.sql', '002_privacy_and_retention.sql', '003_phone_reputation.sql', '004_phone_reports.sql', '005_sources_and_sync.sql'];
+const names = ['001_init.sql', '002_privacy_and_retention.sql', '003_phone_reputation.sql', '004_phone_reports.sql', '005_sources_and_sync.sql', '006_moderator_category.sql'];
 const freeLock: LockProvider = { tryAcquire: async () => async () => undefined };
 const busyLock: LockProvider = { tryAcquire: async () => null };
 const t0 = new Date('2026-12-22T12:00:00Z');

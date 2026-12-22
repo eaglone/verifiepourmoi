@@ -66,7 +66,8 @@ export async function syncHistory(db: Database, limit = 30) {
 export async function numberDetail(db: Database, phone: string) {
   if (!phonePattern.test(phone)) throw new Error('invalid_phone');
   const current = (await db.query(
-    `SELECT status, score, dominant_category, independent_reports, quarantined, moderator_verified, campaign_suspected, expires_at, last_seen_at
+    `SELECT status, score, dominant_category, independent_reports, quarantined, moderator_verified, campaign_suspected, expires_at, last_seen_at,
+            moderator_category, moderator_note
      FROM phone_reputation WHERE phone_number = $1`, [phone])).rows[0];
   if (!current) return null;
   const history = (await db.query(
@@ -77,6 +78,8 @@ export async function numberDetail(db: Database, phone: string) {
     phoneNumber: phone, status: String(current.status), score: count(current.score),
     category: current.dominant_category === null ? null : String(current.dominant_category), independentReports: count(current.independent_reports),
     quarantined: current.quarantined === true, moderatorVerified: current.moderator_verified === true, campaignSuspected: current.campaign_suspected === true,
+    moderatorCategory: current.moderator_category === null ? null : String(current.moderator_category),
+    moderatorNote: current.moderator_note === null ? null : String(current.moderator_note),
     expiresAt: iso(current.expires_at), lastSeenAt: iso(current.last_seen_at), exception: exception ? String(exception.reason) : null,
     history: history.map(row => ({ from: row.old_status === null ? null : String(row.old_status), to: String(row.new_status), score: count(row.new_score), reason: row.reason === null ? null : String(row.reason), actor: row.actor === null ? null : String(row.actor), at: iso(row.created_at) })),
   };

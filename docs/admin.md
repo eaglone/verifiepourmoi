@@ -27,7 +27,7 @@ Accès administrateur : tunnel SSH (`ssh -L 3100:127.0.0.1:3100 vps`) ou CLI sur
 | GET | `/admin/reports/pending` | file de modération (commentaires visibles ici seulement) |
 | POST | `/admin/reports/:id/moderate` | `{decision: accept\|reject\|discard\|approve_comment\|reject_comment, reason?}` |
 | GET | `/admin/numbers/:phone` | état + 20 derniers changements (sans identifiant d'installation) |
-| POST | `/admin/numbers/:phone/action` | `{action: verify\|unverify\|quarantine\|release\|clear-campaign}` |
+| POST | `/admin/numbers/:phone/action` | `{action: verify\|unverify\|quarantine\|release\|clear-campaign, category?, note?}` ; `category` (une des 9) et `note` (≤ 500 caractères) ne s'appliquent qu'à `verify` |
 | PUT / DELETE | `/admin/numbers/:phone/exception` | exception (`{reason}`) / retrait |
 | GET / POST | `/admin/disputes` | liste (`?status=all`) / ouverture `{phoneNumber, privacyRequestId?}` |
 | POST | `/admin/disputes/:id/resolve` | `{outcome: accepted\|rejected, note}` |
@@ -45,3 +45,24 @@ Dans le conteneur : `docker compose exec api node dist/moderation/cli.js dashboa
 
 ## Contenu statique
 `GET /api/v1/phone-help` : canaux de signalement (33700, Cybermalveillance, portail officiel) et conseils. Aucune API ni export de numéros n'existe pour ces services ; vérifier les adresses avant chaque version de l'app.
+
+## Décision humaine : catégorie et motif
+`verify` accepte une **catégorie** (celle publiée dans l'app, une des 9) et un **motif** interne (la source qui justifie la décision). Le motif est stocké avec le numéro et dans l'historique, visible en administration, **jamais publié** ni renvoyé à l'app ; le nom du modérateur non plus. Sans catégorie, la catégorie publiée est `other_suspicious`. `unverify` efface catégorie et motif.
+
+```bash
+docker compose exec -T api node dist/moderation/cli.js --by romain verify +33612345678 --category fake_parcel --note "SMS reçu le 20/12 avec faux lien de colis"
+```
+
+## Import d'une liste vérifiée
+Une ligne par numéro : `numéro ; catégorie ; motif`. La catégorie et le motif sont obligatoires ; les lignes vides et celles qui commencent par `#` sont ignorées ; 500 lignes au maximum. Numéros acceptés : `06 12 34 56 78`, `+33…`, `0033…`, `+44…`. Refusés avec explication : codes courts (3949…), format invalide, catégorie inconnue, motif manquant, doublon.
+
+```bash
+# Simulation : n'enregistre rien, liste les lignes refusées
+docker compose exec -T api node dist/moderation/cli.js --by romain import-verified < liste.txt
+# Application : enregistre chaque décision humaine à votre nom
+docker compose exec -T api node dist/moderation/cli.js --by romain import-verified --apply < liste.txt
+```
+Un numéro vérifié n'est visible de l'app qu'après une **publication signée** (`publish:phones`, après `--dry-run` et confirmation).
+
+## Plages de démarchage
+Les préfixes réservés au démarchage commercial (par exemple 0948 et 0949) ne prouvent pas une fraude : une plage n'est jamais qualifiée de frauduleuse. Seul un numéro précis peut être vérifié, avec son motif.

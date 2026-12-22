@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Database } from '../app.js';
+import { phoneCategories } from '../reports/phoneReports.js';
 import { dashboard, exportPublishableCsv, listDisputes, numberDetail, openDispute, resolveDispute, syncHistory } from '../admin/service.js';
 import {
   addException, clearCampaign, listPending, moderateReport, quarantineNumber, releaseNumber, removeException, unverifyNumber, verifyNumber,
@@ -73,14 +74,19 @@ export function registerAdminRoutes(app: FastifyInstance, db: Database, adminTok
     return (await numberDetail(db, request.params.phone)) ?? reply.code(404).send({ error: 'not_found' });
   });
 
-  app.post<{ Params: { phone: string }; Body: { action: keyof typeof numberActions } }>('/admin/numbers/:phone/action', {
+  app.post<{ Params: { phone: string }; Body: { action: keyof typeof numberActions; category?: string; note?: string } }>('/admin/numbers/:phone/action', {
     ...guarded,
     schema: {
       params: { type: 'object', properties: { phone: { type: 'string', pattern: phonePattern } } },
-      body: { type: 'object', additionalProperties: false, required: ['action'], properties: { action: { enum: Object.keys(numberActions) } } },
+      body: {
+        type: 'object', additionalProperties: false, required: ['action'],
+        properties: { action: { enum: Object.keys(numberActions) }, category: { enum: [...phoneCategories] }, note: { type: 'string', maxLength: 500 } },
+      },
     },
   }, async (request, reply) => {
-    await numberActions[request.body.action](db, request.params.phone, actor(request));
+    const { action, category, note } = request.body;
+    if (action === 'verify') await verifyNumber(db, request.params.phone, actor(request), new Date(), { category, note });
+    else await numberActions[action](db, request.params.phone, actor(request));
     return reply.code(204).send();
   });
 

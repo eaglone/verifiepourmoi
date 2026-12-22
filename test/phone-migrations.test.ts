@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
 
 const load = (name: string) => readFileSync(new URL(`../src/db/migrations/${name}`, import.meta.url), 'utf8');
-const names = ['001_init.sql', '002_privacy_and_retention.sql', '003_phone_reputation.sql', '004_phone_reports.sql', '005_sources_and_sync.sql'];
+const names = ['001_init.sql', '002_privacy_and_retention.sql', '003_phone_reputation.sql', '004_phone_reports.sql', '005_sources_and_sync.sql', '006_moderator_category.sql'];
 const hash = (c: string) => c.repeat(64).slice(0, 64);
 
 async function migrated(): Promise<PGlite> {

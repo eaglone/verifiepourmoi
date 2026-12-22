@@ -1,4 +1,5 @@
 import type { Database } from '../app.js';
+import { phoneCategories } from '../reports/phoneReports.js';
 import { refreshReputation } from '../reputation/store.js';
 
 export type ReportDecision = 'accept' | 'reject' | 'discard' | 'approve_comment' | 'reject_comment';
@@ -62,10 +63,24 @@ async function setFlags(db: Database, phone: string, assignments: string, modera
 }
 
 /** Décision humaine : seule voie (avec source externe validée + signalements) vers verified_threat. */
-export const verifyNumber = (db: Database, phone: string, moderator: string, now = new Date()) =>
-  setFlags(db, phone, 'moderator_verified = TRUE, campaign_suspected = FALSE', moderator, 'moderator_verified', now);
+export async function verifyNumber(
+  db: Database, phone: string, moderator: string, now = new Date(), options: { category?: string; note?: string } = {},
+): Promise<void> {
+  requirePhone(phone);
+  if (options.category !== undefined && !(phoneCategories as readonly string[]).includes(options.category)) throw new Error('invalid_category');
+  const note = options.note?.trim().slice(0, 500) || null;
+  await db.query('INSERT INTO phone_reputation (phone_number) VALUES ($1) ON CONFLICT (phone_number) DO NOTHING', [phone]);
+  // Le motif reste interne : stocké ici et dans l'historique, jamais publié ni renvoyé à l'app.
+  await db.query(
+    `UPDATE phone_reputation SET moderator_verified = TRUE, campaign_suspected = FALSE,
+            moderator_category = $3, moderator_note = $4, updated_at = $2 WHERE phone_number = $1`,
+    [phone, now.toISOString(), options.category ?? null, note]);
+  await refreshReputation(db, phone, {
+    now, actor: `moderator:${moderator}`.slice(0, 64), reason: (note ? `moderator_verified: ${note}` : 'moderator_verified').slice(0, 200),
+  });
+}
 export const unverifyNumber = (db: Database, phone: string, moderator: string, now = new Date()) =>
-  setFlags(db, phone, 'moderator_verified = FALSE', moderator, 'moderator_unverified', now);
+  setFlags(db, phone, 'moderator_verified = FALSE, moderator_category = NULL, moderator_note = NULL', moderator, 'moderator_unverified', now);
 export const quarantineNumber = (db: Database, phone: string, moderator: string, now = new Date()) =>
   setFlags(db, phone, 'quarantined = TRUE', moderator, 'quarantined', now);
 export const releaseNumber = (db: Database, phone: string, moderator: string, now = new Date()) =>

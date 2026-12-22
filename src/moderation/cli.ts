@@ -1,5 +1,7 @@
 import { dashboard, exportPublishableCsv, listDisputes, numberDetail, openDispute, resolveDispute, syncHistory } from '../admin/service.js';
+import { readFileSync } from 'node:fs';
 import { makePool } from '../db/pool.js';
+import { applyList, parseList } from './importList.js';
 import { refreshReputation } from '../reputation/store.js';
 import {
   addException, clearCampaign, listPending, moderateReport, quarantineNumber, releaseNumber, removeException,
@@ -9,7 +11,9 @@ import {
 const usage = `Usage : npm run admin -- [--by <nom>] <commande>
   pending [limite]
   accept|reject|discard|approve-comment|reject-comment <id-signalement> [motif]
-  verify|unverify|quarantine|release|clear-campaign|refresh <+numéro>
+  verify <+numéro> [--category <catégorie>] [--note "motif interne"]
+  import-verified [--apply] < liste.txt   (lignes « numéro ; catégorie ; motif » ; simulation sans --apply)
+  unverify|quarantine|release|clear-campaign|refresh <+numéro>
   except <+numéro> <motif>   |   unexcept <+numéro>
   dashboard   |   sync-history [limite]   |   number <+numéro>
   disputes [all]   |   dispute-open <+numéro>   |   dispute-resolve <id> accepted|rejected <note>
@@ -23,6 +27,7 @@ let args = process.argv.slice(2);
 let moderator = process.env.ADMIN_NAME ?? 'cli';
 if (args[0] === '--by' && args[1]) { moderator = args[1]; args = args.slice(2); }
 const [command, a, ...rest] = args;
+const option = (name: string) => { const i = rest.indexOf(name); return i >= 0 ? rest[i + 1] : undefined; };
 
 const pool = makePool(1);
 try {
@@ -31,7 +36,16 @@ try {
     const result = await moderateReport(pool, a, decisions[command], moderator, rest.join(' ') || undefined);
     console.log(result ? JSON.stringify(result) : 'Signalement introuvable');
     if (!result) process.exitCode = 1;
-  } else if (command === 'verify' && a) await verifyNumber(pool, a, moderator);
+  } else if (command === 'verify' && a) await verifyNumber(pool, a, moderator, new Date(), { category: option('--category'), note: option('--note') });
+  else if (command === 'import-verified') {
+    const { accepted, rejected } = parseList(readFileSync(0, 'utf8'));
+    const apply = a === '--apply';
+    const byCategory: Record<string, number> = {};
+    for (const entry of accepted) byCategory[entry.category] = (byCategory[entry.category] ?? 0) + 1;
+    const written = apply ? await applyList(pool, accepted, moderator) : 0;
+    console.log(JSON.stringify({ mode: apply ? 'applied' : "dry-run (rien n'est enregistré ; ajoutez --apply)", accepted: accepted.length, byCategory, written, rejected }, null, 2));
+    if (rejected.length > 0) process.exitCode = 1;
+  }
   else if (command === 'unverify' && a) await unverifyNumber(pool, a, moderator);
   else if (command === 'quarantine' && a) await quarantineNumber(pool, a, moderator);
   else if (command === 'release' && a) await releaseNumber(pool, a, moderator);

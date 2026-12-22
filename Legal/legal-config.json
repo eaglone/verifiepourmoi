@@ -1,0 +1,44 @@
+{
+  "_comment": "Source unique des informations d'identité de l'éditeur. Toute valeur « À COMPLÉTER AVANT PUBLICATION » bloque la publication (voir Legal/build-legal.mjs --check-release). Ne reprendre aucune information d'une autre application sans vérification.",
+  "unconfirmed": [],
+  "app": {
+    "name": "Vérifie pour moi"
+  },
+  "publisher": {
+    "name": "PREPAVOL SOLUTIONS",
+    "legalForm": "Société par actions simplifiée (SAS)",
+    "shareCapital": "100 euros",
+    "siren": "108 192 105",
+    "rcs": "RCS Toulon 108 192 105",
+    "registeredOffice": "119 boulevard Docteur Amouretti, 83000 Toulon",
+    "publicationDirector": "Thierry BAUDU, Président",
+    "developer": "Romain BAUDU"
+  },
+  "contact": {
+    "email": "contact.verifiepourmoi@protonmail.com",
+    "postalAddress": "119 boulevard Docteur Amouretti, 83000 Toulon"
+  },
+  "dataController": {
+    "name": "PREPAVOL SOLUTIONS",
+    "contact": "contact.verifiepourmoi@protonmail.com"
+  },
+  "dpo": {
+    "status": "Aucun délégué à la protection des données n'est désigné à ce jour : cette désignation n'est pas obligatoire pour les traitements actuels de l'application.",
+    "contact": "contact.verifiepourmoi@protonmail.com"
+  },
+  "host": {
+    "name": "IONOS SARL (RCS Sarreguemines 431 303 775)",
+    "address": "7 place de la Gare, BP 70109, 57200 Sarreguemines Cedex",
+    "phone": "0970 808 911",
+    "dataLocation": "Allemagne (Union européenne)"
+  },
+  "site": {
+    "baseUrl": "À COMPLÉTER AVANT PUBLICATION"
+  },
+  "retention": {
+    "accessLogs": "15 jours au plus (rotation quotidienne du serveur frontal, 14 archives), adresse IP tronquée",
+    "backups": "sauvegardes chiffrées de la base, conservées 7 jours puis supprimées"
+  },
+  "minimumAge": "4 ans",
+  "_source": "Identité : extrait Kbis du greffe du tribunal de commerce de Toulon, à jour au 6 août 2026 (n° de gestion 2026B02246). À refaire si plus ancien que 3 mois à la publication. SIRET et TVA absents du Kbis. Hébergeur : conditions générales IONOS SARL (ionos.fr/terms-gtc/cgv, consultées le 2026-12-21). La localisation du centre de données n'y figure pas. Hébergeur IONOS SARL, durées de journaux et de sauvegardes, localisation (Allemagne) : confirmés par l'éditeur le 2026-12-21 ; les adresses IP du VPS sont enregistrées au nom d'IONOS SE (Allemagne)."
+}

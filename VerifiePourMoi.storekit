@@ -1,0 +1,27 @@
+{
+  "identifier" : "A1B2C3D4",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "Supprime définitivement les publicités.",
+          "displayName" : "Retirer les publicités",
+          "locale" : "fr"
+        }
+      ],
+      "productID" : "com.prepavolsolutions.VerifiePourMoi.removeads",
+      "referenceName" : "Retirer les publicités",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {},
+  "subscriptionGroups" : [],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

@@ -1,0 +1,60 @@
+name: verifie-cyberprotection
+
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: cyberprotection
+      POSTGRES_USER: cyberprotection
+      POSTGRES_PASSWORD: ${CYBER_DB_PASSWORD:?set CYBER_DB_PASSWORD}
+    volumes:
+      - cyberprotection_data:/var/lib/postgresql/data
+    networks:
+      - cyberprotection_private
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cyberprotection -d cyberprotection"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  api:
+    build: .
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3100
+      PGHOST: database
+      PGPORT: 5432
+      PGUSER: cyberprotection
+      PGPASSWORD: ${CYBER_DB_PASSWORD:?set CYBER_DB_PASSWORD}
+      PGDATABASE: cyberprotection
+      CYBER_REPORT_HMAC_KEY: ${CYBER_REPORT_HMAC_KEY:?set CYBER_REPORT_HMAC_KEY}
+    command: ["sh", "-c", "node dist/db/migrate.js && node dist/server.js"]
+    ports:
+      - "127.0.0.1:3100:3100"
+    networks:
+      - cyberprotection_private
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+networks:
+  cyberprotection_private:
+
+volumes:
+  cyberprotection_data:

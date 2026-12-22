@@ -1,0 +1,26 @@
+# Modèle de vhost HTTPS pour Vérifie pour moi. NON installé : remplacer __DOMAIN__ puis, sur le VPS :
+#   cp deploy/nginx-verifie.conf.template /etc/nginx/sites-available/verifie-pour-moi.conf   (après remplacement)
+#   ln -s /etc/nginx/sites-available/verifie-pour-moi.conf /etc/nginx/sites-enabled/
+#   nginx -t && certbot --nginx -d __DOMAIN__ && systemctl reload nginx
+# Prérequis : DNS A/AAAA de __DOMAIN__ vers le VPS. Le format de journal « privacy » (IP tronquée, URI sans paramètres)
+# est défini dans /etc/nginx/nginx.conf : ne jamais utiliser le format par défaut pour ce service.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name __DOMAIN__;
+    access_log /var/log/nginx/access.log privacy;   # certbot ajoutera la redirection HTTPS
+    location / { proxy_pass http://127.0.0.1:3100; proxy_set_header X-Forwarded-Proto https; }
+}
+# Après certbot, le bloc listen 443 ssl doit contenir :
+#   access_log /var/log/nginx/access.log privacy;
+#   error_log  /var/log/nginx/verifie-pour-moi.error.log warn;
+#   add_header Strict-Transport-Security "max-age=31536000" always;
+#   client_max_body_size 16k;
+#   location / {
+#       proxy_pass http://127.0.0.1:3100;
+#       proxy_set_header X-Forwarded-Proto https;
+#       proxy_set_header X-Forwarded-For $remote_addr;
+#       proxy_set_header Host $host;
+#       proxy_read_timeout 5s;
+#   }
+# Ne pas transmettre l'en-tête User-Agent ni journaliser $args / $request_uri / $http_referer complets.

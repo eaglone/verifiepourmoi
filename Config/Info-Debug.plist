@@ -24,7 +24,7 @@
 		</dict>
 	</dict>
 	<key>PhoneReputationBaseURL</key>
-	<string>http://localhost:3000</string>
+	<string>https://verifie.drone-ops-mission.fr</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
@@ -36,5 +36,7 @@
 	<array>
 		<string>fetch</string>
 	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>

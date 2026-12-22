@@ -99,4 +99,27 @@ struct PhoneReputationVectorTests {
             try ReputationDocumentVerifier.verify(item.response, publicKey: Vector.testKey(), now: Date(timeIntervalSince1970: TimeInterval(expiry + 1)))
         }
     }
+
+    /// (d) Les valeurs annoncées par le delta du serveur sont bien celles de la base reconstruite.
+    @Test func deltaAnnouncedResultMatchesRebuiltDatabase() throws {
+        let key = try Vector.testKey()
+        let v1 = try Vector.load("fullV1"), delta = try Vector.load("deltaV1toV2")
+        let base = try PhoneReputationDatabase.full(from: ReputationDocumentVerifier.verify(v1.response, publicKey: key, now: Vector.now(for: v1)))
+        let result = try base.applying(delta: ReputationDocumentVerifier.verify(delta.response, publicKey: key, now: Vector.now(for: delta)))
+        let payload = try #require(delta.payload.objectValue)
+        guard case .integer(let count)? = payload["resultCount"] else { throw ReputationDocumentError.malformed }
+        #expect(Int64(result.sortedEntries.count) == count)
+        let announced = try #require(payload["resultPhonesChecksum"]?.stringValue)
+        let phones = JSONValue.array(result.sortedEntries.map(\.json))
+        #expect(Hashing.sha256Hex(CanonicalJSON.canonicalData(phones)) == announced)
+    }
+
+    /// (e) Un delta dont `baseVersion` n'est pas la version locale est refusé (l'app retélécharge alors la base complète).
+    @Test func deltaWithWrongBaseVersionIsRejected() throws {
+        let key = try Vector.testKey()
+        let v2 = try Vector.load("fullV2"), delta = try Vector.load("deltaV1toV2")
+        let base = try PhoneReputationDatabase.full(from: ReputationDocumentVerifier.verify(v2.response, publicKey: key, now: Vector.now(for: v2)))
+        let document = try ReputationDocumentVerifier.verify(delta.response, publicKey: key, now: Vector.now(for: delta))
+        #expect(throws: ReputationDocumentError.baseVersionMismatch) { try base.applying(delta: document) }
+    }
 }

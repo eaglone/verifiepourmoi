@@ -84,6 +84,18 @@ final class CallDirectoryController {
         await refresh()
     }
 
+    /// Ouvre directement « Blocage d'appels et identification » dans Réglages, là où l'utilisateur active l'extension.
+    /// Si le système refuse, repli sur la page de réglages de l'app (les étapes affichées restent valables).
+    func openCallSettings() async {
+        do {
+            try await CXCallDirectoryManager.sharedInstance.openSettings()
+        } catch {
+            if let url = URL(string: UIApplication.openSettingsURLString) {
+                await UIApplication.shared.open(url)
+            }
+        }
+    }
+
     /// Active ou retire les tranches de démarchage, puis recharge.
     func setTelemarketingRanges(_ enabled: Bool) async {
         SharedCallData.includeTelemarketingRanges = enabled
@@ -292,13 +304,13 @@ private struct CallIdentificationCard: View {
                             .accessibilityElement(children: .combine)
                         }
                     }
-                    if let url = URL(string: UIApplication.openSettingsURLString) {
-                        Link(destination: url) {
-                            Label("Ouvrir les Réglages", systemImage: "arrow.up.forward.app")
-                                .frame(maxWidth: .infinity, minHeight: 44)
-                        }
-                        .buttonStyle(.bordered)
+                    Button {
+                        Task { await controller.openCallSettings() }
+                    } label: {
+                        Label("Ouvrir les Réglages", systemImage: "arrow.up.forward.app")
+                            .frame(maxWidth: .infinity, minHeight: 44)
                     }
+                    .buttonStyle(.bordered)
                 } else {
                     Button {
                         Task { await controller.reload() }

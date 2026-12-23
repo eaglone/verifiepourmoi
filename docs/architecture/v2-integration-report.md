@@ -47,6 +47,22 @@ Mesurée par `V2PerformanceTests` (chargement des règles, latence sur le corpus
 4. L'archive ne contient aucun document de règles signé : le flux de mise à jour reste à brancher et à tester de bout en bout.
 5. La contribution sémantique dépend du modèle Apple : non testée sur appareil.
 
+## 5 bis. État du serveur de production (sondé le 23 décembre 2026, requêtes GET publiques)
+
+| Route | Réponse |
+|---|---|
+| `api/v1/health` | 200 `ok` |
+| `api/v1/statistics` | 200 : 0 domaine vérifié, 0 numéro vérifié, 0 signalement en attente |
+| `api/v1/rules/version`, `phone-reputation/version`, `phone-reputation/updates`, `threats/updates` | 503 `rules_unavailable` (aucun jeu signé publié) |
+| `api/v1/reports/phone` (POST, corps vide) | 400 `invalid_request` : la route existe |
+| `api/v2/analyze` | 404 : le moteur V2 n'est pas déployé côté serveur |
+| `v1/rules/manifest` (utilisée par `RulesUpdater`) | 404 : la mise à jour des règles d'organisations échoue, l'app garde ses règles embarquées |
+
+Conséquences :
+- Aucune base de numéros n'est téléchargeable : l'identification d'un numéro repose sur les règles locales (formats, plages ARCEP) et sur les signalements faits par l'utilisateur.
+- Le serveur déployé est plus récent que `Server/CyberProtection` (routes `phone-reputation/*` et `reports/phone` absentes de ce dépôt) : synchroniser le dépôt avec la version déployée.
+- Il faut publier un premier jeu signé (`npm run publish -- <version>`, clé Ed25519 hors dépôt) avant tout test de bout en bout de la mise à jour des numéros et des règles V2.
+
 ## 6. Tests à faire sur iPhone réel
 
 Appareil compatible Apple Intelligence **et** un appareil sans (la fonction doit rester absente sans erreur).

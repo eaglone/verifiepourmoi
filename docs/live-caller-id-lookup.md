@@ -42,3 +42,10 @@ L'annuaire CallKit (`VerifierCalls`) refuse de charger les 12 millions de numér
 - Numéro fictif **+1 408 555 1212** à ajouter dans le jeu de données de test.
 - Jeton de test Privacy Pass : émis par le serveur PIR une fois compilé et lancé.
 - Volumes estimés (utilisateurs, appels par jour, taille des requêtes) : [À COMPLÉTER par l'éditeur ; aucune statistique d'usage disponible].
+
+## Mesures sur le VPS (2026-12-23)
+Outils compilés (`/opt/verifie-pir/bin`, exécutés via `pir-run.sh` dans un conteneur Swift plafonné). Essai sur 17 000 numéros (1 000 par tranche) :
+- `identity.binpb` : 770 Ko → base traitée : **9,7 Mo** (facteur ≈ 12,6 ; ≈ 570 octets par numéro).
+- Traitement : 18 s, pic mémoire 62 Mo. Service lancé sur `127.0.0.1:8085` (conteneur `verifie-pir-test`, 35 Mo) : répond **401 sans jeton** (authentification active).
+
+**Extrapolation aux 12,5 millions de numéros (non mesurée, à confirmer)** : base traitée ≈ 7 Go, traitement ≈ 3 à 4 heures. Le service charge les bases en mémoire : le VPS actuel (7 Go, partagé avec la production) **ne convient pas** tel quel. Pistes : serveur dédié avec davantage de mémoire, tailles de partitions à ajuster, ou jeu de données réduit aux tranches les plus utiles.

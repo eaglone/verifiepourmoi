@@ -122,6 +122,8 @@ nonisolated struct AnalysisResult: Sendable {
     let score: Int
     let signals: [DetectionSignal]
     let actions: [RecommendedAction]
+    /// Rapport du moteur V2 (risque, confiance, preuves, sources…). Nil avec le moteur actuel (v1).
+    var v2: V2Report? = nil
 
     var level: RiskLevel { RiskLevel(score: score) }
 

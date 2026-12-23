@@ -43,6 +43,31 @@ nonisolated struct PublicSuffixList: Sendable {
         return list.ruleCount > 1000 ? list : nil
     }()
 
+    /// Suffixe public d'un hôte ASCII en minuscules. `isKnown` est faux quand aucune règle de la liste ne
+    /// correspond (suffixe par défaut = dernier libellé) : le moteur V2 y voit un indice (`unknown_suffix`).
+    func suffix(of host: String) -> (suffix: String, isKnown: Bool)? {
+        let labels = host.split(separator: ".", omittingEmptySubsequences: false).map(String.init)
+        let count = labels.count
+        guard count >= 1, !labels.contains(where: \.isEmpty) else { return nil }
+        var suffixLength = 1
+        var known = false
+        for index in 0..<count {
+            let candidate = labels[index...].joined(separator: ".")
+            if exceptions.contains(candidate) {
+                suffixLength = count - index - 1
+                known = true
+                break
+            }
+            let parent = index + 1 < count ? labels[(index + 1)...].joined(separator: ".") : nil
+            if rules.contains(candidate) || (parent.map { wildcardParents.contains($0) } ?? false) {
+                suffixLength = count - index
+                known = true
+                break
+            }
+        }
+        return (labels.suffix(max(1, suffixLength)).joined(separator: "."), known)
+    }
+
     /// Domaine enregistrable d'un hôte ASCII en minuscules (ex. `a.b.example.co.uk` → `example.co.uk`).
     /// Nil si l'hôte est lui-même un suffixe public (ex. `co.uk`) ou n'a qu'un libellé.
     func registrableDomain(of host: String) -> String? {

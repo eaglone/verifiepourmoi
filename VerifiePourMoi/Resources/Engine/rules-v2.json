@@ -1,0 +1,2378 @@
+{
+  "schemaVersion": "2",
+  "rulesVersion": "2.0.0",
+  "generatedAt": "2026-12-23T00:00:00.000Z",
+  "description": "Règles du moteur antifraude V2 (déterministe). Poids et seuils calibrés sur le jeu de calibration uniquement.",
+  "thresholds": {
+    "warn": 35,
+    "verify": 55,
+    "identifyCall": 70,
+    "autoBlock": 90,
+    "autoBlockMinConfidencePct": 85,
+    "autoBlockMinStrongContribution": 85
+  },
+  "fusion": {
+    "weakCap": 45,
+    "legitimacyDampingPct": 35,
+    "semanticMaxContribution": 25,
+    "campaignMaxContribution": 15,
+    "obfuscationCap": 25,
+    "structuralUrlCap": 70
+  },
+  "limits": {
+    "maxTextLength": 10000,
+    "maxUrls": 20
+  },
+  "categoryMapping": {
+    "bank_impersonation": "fake_bank_advisor",
+    "parcel_delivery": "fake_parcel",
+    "toll_unpaid": "fraudulent_sms",
+    "fine_payment": "government_impersonation",
+    "refund_lure": "government_impersonation",
+    "government_impersonation": "government_impersonation",
+    "family_new_number": "fraudulent_sms",
+    "tech_support": "fake_tech_support",
+    "investment": "investment_scam",
+    "bank_details_change": "other_suspicious",
+    "romance": "other_suspicious",
+    "job_offer": "other_suspicious",
+    "marketplace_p2p": "other_suspicious",
+    "otp_request": "other_suspicious",
+    "remote_access": "fake_tech_support",
+    "unusual_payment": "other_suspicious",
+    "pressure_tactics": "other_suspicious",
+    "manipulation_attempt": "other_suspicious"
+  },
+  "shorteners": [
+    "bit.ly",
+    "tinyurl.com",
+    "t.co",
+    "goo.gl",
+    "is.gd",
+    "cutt.ly",
+    "ow.ly",
+    "rb.gy",
+    "shorturl.at",
+    "tiny.cc",
+    "buff.ly",
+    "rebrand.ly",
+    "urlz.fr",
+    "lnkd.in",
+    "v.gd",
+    "bl.ink"
+  ],
+  "suspiciousTlds": [
+    "top",
+    "xyz",
+    "icu",
+    "click",
+    "buzz",
+    "cfd",
+    "sbs",
+    "cyou",
+    "rest",
+    "monster",
+    "quest",
+    "autos",
+    "bond",
+    "lol",
+    "work",
+    "support",
+    "country",
+    "gq",
+    "cf",
+    "ml",
+    "tk",
+    "ga",
+    "cam",
+    "vip",
+    "loan"
+  ],
+  "hostingPlatforms": [
+    "weebly.com",
+    "wixsite.com",
+    "blogspot.com",
+    "github.io",
+    "netlify.app",
+    "vercel.app",
+    "pages.dev",
+    "workers.dev",
+    "web.app",
+    "firebaseapp.com",
+    "herokuapp.com",
+    "glitch.me",
+    "wordpress.com",
+    "sites.google.com",
+    "webflow.io",
+    "carrd.co",
+    "mystrikingly.com",
+    "ngrok.io",
+    "ngrok-free.app",
+    "trycloudflare.com"
+  ],
+  "brands": [
+    {
+      "id": "laposte",
+      "label": "La Poste / Colissimo",
+      "pattern": "(?<![\\p{L}\\p{N}_])(la ?poste|colissimo|chronopost|digiposte)(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "laposte",
+        "colissimo",
+        "chronopost",
+        "digiposte"
+      ],
+      "officialDomains": [
+        "laposte.fr",
+        "colissimo.fr",
+        "chronopost.fr",
+        "digiposte.fr",
+        "laposte.net"
+      ]
+    },
+    {
+      "id": "mondialrelay",
+      "label": "Mondial Relay",
+      "pattern": "(?<![\\p{L}\\p{N}_])mondial ?relay(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "mondialrelay"
+      ],
+      "officialDomains": [
+        "mondialrelay.fr"
+      ]
+    },
+    {
+      "id": "dhl",
+      "label": "DHL",
+      "pattern": "(?<![\\p{L}\\p{N}_])dhl(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "dhl"
+      ],
+      "officialDomains": [
+        "dhl.com",
+        "dhl.fr",
+        "dhl.de"
+      ]
+    },
+    {
+      "id": "ups",
+      "label": "UPS",
+      "pattern": "(?<![\\p{L}\\p{N}_])ups(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "ups"
+      ],
+      "officialDomains": [
+        "ups.com"
+      ]
+    },
+    {
+      "id": "fedex",
+      "label": "FedEx",
+      "pattern": "(?<![\\p{L}\\p{N}_])fedex(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "fedex"
+      ],
+      "officialDomains": [
+        "fedex.com"
+      ]
+    },
+    {
+      "id": "gls",
+      "label": "GLS",
+      "pattern": "(?<![\\p{L}\\p{N}_])gls(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "gls"
+      ],
+      "officialDomains": [
+        "gls-group.com",
+        "gls-france.fr",
+        "gls-group.eu"
+      ]
+    },
+    {
+      "id": "dpd",
+      "label": "DPD",
+      "pattern": "(?<![\\p{L}\\p{N}_])dpd(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "dpd"
+      ],
+      "officialDomains": [
+        "dpd.fr",
+        "dpd.com",
+        "dpd.de"
+      ]
+    },
+    {
+      "id": "amazon",
+      "label": "Amazon",
+      "pattern": "(?<![\\p{L}\\p{N}_])amazon(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "amazon"
+      ],
+      "officialDomains": [
+        "amazon.fr",
+        "amazon.com",
+        "amazon.de",
+        "amazon.co.uk",
+        "amazon.es",
+        "amazon.it"
+      ]
+    },
+    {
+      "id": "ameli",
+      "label": "Assurance Maladie",
+      "pattern": "(?<![\\p{L}\\p{N}_])(ameli|assurance maladie|cpam|carte vitale)(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "ameli",
+        "cpam"
+      ],
+      "officialDomains": [
+        "ameli.fr",
+        "securite-sociale.fr"
+      ]
+    },
+    {
+      "id": "impots",
+      "label": "Impôts / DGFiP",
+      "pattern": "(?<![\\p{L}\\p{N}_])(impots?|dgfip|tresor public|fisc)(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "impots",
+        "dgfip"
+      ],
+      "officialDomains": [
+        "impots.gouv.fr",
+        "economie.gouv.fr",
+        "dgfip.finances.gouv.fr"
+      ],
+      "officialSuffixes": [
+        "gouv.fr"
+      ]
+    },
+    {
+      "id": "ants",
+      "label": "ANTS / ANTAI",
+      "pattern": "(?<![\\p{L}\\p{N}_])(ants|antai|amendes? gouv|carte grise)(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "antai"
+      ],
+      "officialDomains": [
+        "ants.gouv.fr",
+        "antai.gouv.fr",
+        "amendes.gouv.fr"
+      ],
+      "officialSuffixes": [
+        "gouv.fr"
+      ]
+    },
+    {
+      "id": "caf",
+      "label": "CAF",
+      "pattern": "(?<![\\p{L}\\p{N}_])(caf|allocations familiales)(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "caf"
+      ],
+      "officialDomains": [
+        "caf.fr",
+        "mon-enfant.fr"
+      ]
+    },
+    {
+      "id": "francetravail",
+      "label": "France Travail",
+      "pattern": "(?<![\\p{L}\\p{N}_])(france travail|pole emploi)(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "francetravail",
+        "pole-emploi",
+        "poleemploi"
+      ],
+      "officialDomains": [
+        "francetravail.fr",
+        "pole-emploi.fr"
+      ]
+    },
+    {
+      "id": "urssaf",
+      "label": "URSSAF",
+      "pattern": "(?<![\\p{L}\\p{N}_])urssaf(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "urssaf"
+      ],
+      "officialDomains": [
+        "urssaf.fr"
+      ]
+    },
+    {
+      "id": "servicepublic",
+      "label": "Service-Public",
+      "pattern": "(?<![\\p{L}\\p{N}_])service[- ]public(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "service-public",
+        "servicepublic"
+      ],
+      "officialDomains": [
+        "service-public.fr"
+      ],
+      "officialSuffixes": [
+        "gouv.fr"
+      ]
+    },
+    {
+      "id": "bnp",
+      "label": "BNP Paribas",
+      "pattern": "(?<![\\p{L}\\p{N}_])bnp( paribas)?(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "bnpparibas"
+      ],
+      "officialDomains": [
+        "bnpparibas.fr",
+        "bnpparibas.com",
+        "bnpparibas.net",
+        "mabanque.bnpparibas"
+      ]
+    },
+    {
+      "id": "sg",
+      "label": "Société Générale",
+      "pattern": "(?<![\\p{L}\\p{N}_])societe generale(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "societegenerale"
+      ],
+      "officialDomains": [
+        "societegenerale.fr",
+        "societegenerale.com",
+        "sg.fr"
+      ]
+    },
+    {
+      "id": "ca",
+      "label": "Crédit Agricole",
+      "pattern": "(?<![\\p{L}\\p{N}_])credit agricole(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "credit-agricole",
+        "creditagricole"
+      ],
+      "officialDomains": [
+        "credit-agricole.fr",
+        "credit-agricole.com"
+      ]
+    },
+    {
+      "id": "lcl",
+      "label": "LCL",
+      "pattern": "(?<![\\p{L}\\p{N}_])lcl(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "lcl"
+      ],
+      "officialDomains": [
+        "lcl.fr"
+      ]
+    },
+    {
+      "id": "ce",
+      "label": "Caisse d'Épargne",
+      "pattern": "(?<![\\p{L}\\p{N}_])caisse d'? ?epargne(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "caisse-epargne",
+        "caisseepargne"
+      ],
+      "officialDomains": [
+        "caisse-epargne.fr"
+      ]
+    },
+    {
+      "id": "bp",
+      "label": "Banque Populaire",
+      "pattern": "(?<![\\p{L}\\p{N}_])banque populaire(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "banquepopulaire"
+      ],
+      "officialDomains": [
+        "banquepopulaire.fr"
+      ]
+    },
+    {
+      "id": "cm",
+      "label": "Crédit Mutuel / CIC",
+      "pattern": "(?<![\\p{L}\\p{N}_])(credit mutuel|cic)(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "creditmutuel"
+      ],
+      "officialDomains": [
+        "creditmutuel.fr",
+        "cic.fr"
+      ]
+    },
+    {
+      "id": "lbp",
+      "label": "La Banque Postale",
+      "pattern": "(?<![\\p{L}\\p{N}_])la banque postale(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "labanquepostale"
+      ],
+      "officialDomains": [
+        "labanquepostale.fr"
+      ]
+    },
+    {
+      "id": "boursorama",
+      "label": "Boursorama",
+      "pattern": "(?<![\\p{L}\\p{N}_])boursorama(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "boursorama"
+      ],
+      "officialDomains": [
+        "boursorama.com",
+        "boursobank.com"
+      ]
+    },
+    {
+      "id": "paypal",
+      "label": "PayPal",
+      "pattern": "(?<![\\p{L}\\p{N}_])paypal(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "paypal"
+      ],
+      "officialDomains": [
+        "paypal.com",
+        "paypal.fr"
+      ]
+    },
+    {
+      "id": "revolut",
+      "label": "Revolut",
+      "pattern": "(?<![\\p{L}\\p{N}_])revolut(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "revolut"
+      ],
+      "officialDomains": [
+        "revolut.com"
+      ]
+    },
+    {
+      "id": "telepeage",
+      "label": "Péage / Télépéage",
+      "pattern": "(?<![\\p{L}\\p{N}_])(ulys|vinci autoroutes|sanef|aprr|telepeage)(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "ulys",
+        "vinci-autoroutes",
+        "sanef",
+        "aprr"
+      ],
+      "officialDomains": [
+        "ulys.com",
+        "vinci-autoroutes.com",
+        "sanef.com",
+        "aprr.fr",
+        "autoroutes.fr"
+      ]
+    },
+    {
+      "id": "orange",
+      "label": "Orange",
+      "pattern": "(?<![\\p{L}\\p{N}_])orange(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "orange"
+      ],
+      "officialDomains": [
+        "orange.fr",
+        "orange.com"
+      ]
+    },
+    {
+      "id": "sfr",
+      "label": "SFR",
+      "pattern": "(?<![\\p{L}\\p{N}_])sfr(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "sfr"
+      ],
+      "officialDomains": [
+        "sfr.fr"
+      ]
+    },
+    {
+      "id": "bouygues",
+      "label": "Bouygues Telecom",
+      "pattern": "(?<![\\p{L}\\p{N}_])bouygues(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "bouyguestelecom"
+      ],
+      "officialDomains": [
+        "bouyguestelecom.fr",
+        "bouygues-telecom.fr"
+      ]
+    },
+    {
+      "id": "edf",
+      "label": "EDF",
+      "pattern": "(?<![\\p{L}\\p{N}_])edf(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "edf"
+      ],
+      "officialDomains": [
+        "edf.fr"
+      ]
+    },
+    {
+      "id": "engie",
+      "label": "Engie",
+      "pattern": "(?<![\\p{L}\\p{N}_])engie(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "engie"
+      ],
+      "officialDomains": [
+        "engie.fr",
+        "engie.com"
+      ]
+    },
+    {
+      "id": "microsoft",
+      "label": "Microsoft",
+      "pattern": "(?<![\\p{L}\\p{N}_])(microsoft|windows)(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "microsoft"
+      ],
+      "officialDomains": [
+        "microsoft.com",
+        "live.com",
+        "office.com"
+      ]
+    },
+    {
+      "id": "apple",
+      "label": "Apple",
+      "pattern": "(?<![\\p{L}\\p{N}_])(apple|icloud)(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "apple",
+        "icloud"
+      ],
+      "officialDomains": [
+        "apple.com",
+        "icloud.com"
+      ]
+    },
+    {
+      "id": "google",
+      "label": "Google",
+      "pattern": "(?<![\\p{L}\\p{N}_])google(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "google"
+      ],
+      "officialDomains": [
+        "google.com",
+        "google.fr",
+        "gmail.com"
+      ]
+    },
+    {
+      "id": "leboncoin",
+      "label": "Leboncoin",
+      "pattern": "(?<![\\p{L}\\p{N}_])leboncoin(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "leboncoin"
+      ],
+      "officialDomains": [
+        "leboncoin.fr"
+      ]
+    },
+    {
+      "id": "vinted",
+      "label": "Vinted",
+      "pattern": "(?<![\\p{L}\\p{N}_])vinted(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "vinted"
+      ],
+      "officialDomains": [
+        "vinted.fr",
+        "vinted.com"
+      ]
+    },
+    {
+      "id": "netflix",
+      "label": "Netflix",
+      "pattern": "(?<![\\p{L}\\p{N}_])netflix(?![\\p{L}\\p{N}_])",
+      "labels": [
+        "netflix"
+      ],
+      "officialDomains": [
+        "netflix.com"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "id": "urgency_time",
+      "family": "urgency",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(urgent|urgence|immediatement|sans delai|des maintenant|le plus vite possible|dans l'heure|dans les (24|48|72) ?(h|heures)|sous (24|48|72) ?(h|heures)|avant (ce soir|minuit|demain|le \\d{1,2}[/ .]\\d{1,2})|derniere (chance|relance)|dernier (avis|rappel|delai)|mise en demeure|expire(ra)? (aujourd'?hui|ce soir|demain|dans)|aujourd'?hui seulement)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(act now|(pay|settle|act|respond)[^.!?\\n]{0,12}(today|now|immediately)|avoid (a )?(late|surcharge|penalt\\w*|fees?|fine)|immediately|right away|within (24|48) hours|last (chance|warning|notice)|final notice|expires? (today|tonight|soon)|asap)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(inmediatamente|ultimo aviso|dentro de 24 horas|sofort|letzte mahnung|innerhalb von (24|48) stunden|entro 24 ore|ultimo avviso|subito)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "threat_consequence",
+      "family": "threat",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(poursuites?( judiciaires?)?|majoration|penalites?|amende majoree|saisie|huissier|suspension|sera (suspendu|bloque|ferme|resilie|annule|desactive)|(est|a ete|vont etre|sera|seront) (suspendu|bloque|desactive|annule|ferme)e?s?|cloture de votre|fermeture de votre|frais supplementaires|retention de votre colis|sera retourne|retourne a l'?expediteur|detruit)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(will be (suspended|closed|blocked|terminated|cancelled|returned|deleted)|legal action|face (prosecution|arrest)|arrest warrant|account (suspended|locked|closed)|late fees?)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(cuenta (sera )?(suspendida|bloqueada)|accion legal|konto (wird )?(gesperrt|gesperrt werden)|rechtliche schritte|conto (sospeso|bloccato)|azione legale)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "intimidation",
+      "family": "threat",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(garde a vue|mandat d'?(arret|amener)|vous etes (poursuivi|recherche|convoque)|convocation|affaire (judiciaire|penale)|infraction grave|blanchiment|trafic|complicite|interpol|europol)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(you (are|will be) (arrested|prosecuted)|criminal (case|charges)|your (name|identity) (has been|was) (used|linked))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "secrecy",
+      "family": "secrecy",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(ne (le |la |en |lui )?(dites?|dis|disez|parle[zs]?|racontez?|raconte)( rien| pas| plus)*( a| de)? (a )?(personne|rien|quiconque|maman|papa|mamie|papi|ta mere|ton pere|tes parents|votre famille|votre banque|votre conseiller|votre agence)|n'en (parlez|dis|dites|parle) (a |de )?(personne|rien)|(garde|gardez)[- ]?(ca|cela|le) (pour (toi|vous)|secret|entre nous)|entre nous|restez? discret|reste discret|en toute confidentialite|ne raccrochez pas|restez en ligne|ne prevenez pas (votre|la|le)|sans en informer)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(don'?t tell (anyone|anybody)|keep (this|it) (a )?(secret|confidential|between us)|do not (hang up|tell|inform)|stay on the (line|phone)|do not contact (your )?bank)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(no se lo digas a nadie|no cuelgue|sagen sie niemandem|nicht auflegen|non dirlo a nessuno)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "safety_notice",
+      "family": "safety_notice",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(ne communiquez jamais|ne partagez jamais|ne donnez jamais|nous ne vous demanderons jamais|ne repondez pas a ce message|message automatique|never share (this|your) (code|password)|we will never ask|do not share (this|your) code|do not reply)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "otp_share_request",
+      "family": "otp",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(donne[zr]?|communique[zr]?|transmet[sz]?|transmettre|envoie[zr]?|dicte[zr]?|indique[zr]?|fournis(sez)?|saisi(ssez|r)|repete[zr]?|lis(ez)?|redonne[zr]?|renvoie[zr]?)([ -]?(moi|nous|le|la|ce|votre|ton|ta|vos|les|a|au))*([ -]?(conseiller|agent|technicien|operateur|banque))*,? ?(code|codes|otp|mot de passe|numero)\\b[^.!?\\n]{0,60}(recu\\w*|recev\\w*|recoi\\w*|sms|mail|telephone|portable|application|valid\\w*|verif\\w*|secur\\w*|confirm\\w*|six chiffres|6 chiffres|4 chiffres)",
+        "(?<![\\p{L}\\p{N}_])(code|otp)\\b[^.!?\\n]{0,40}\\b(a|a nous|au conseiller|a l'?agent)?[^.!?\\n]{0,20}(communiquer|transmettre|donner|dicter|me (le )?(donner|envoyer|transmettre|communiquer|dire))(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(send|give|tell|read( out)?|share|provide|forward|confirm)( me| us| the agent| our (agent|team))?( the| your| that| this)? (verification |security |confirmation |sms |one[- ]time |six[- ]digit |6[- ]digit |)(code|otp|pin|password)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(envie|dime|comparte|facilita) (el |tu |su )?(codigo|clave)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(nennen sie|geben sie|senden sie)( mir| uns)?( den| ihren)? (code|sms[- ]code|tan)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(comunica|inviaci|dimmi|fornisci)( il| tuo)? codice(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(repondez?|reponds?) (a ce sms )?(avec|par) (le|votre) code(?![\\p{L}\\p{N}_])"
+      ],
+      "unless": [
+        "\\b(ne|jamais|aucun|never|do not|don'?t|nicht|nunca|mai)\\b[^.!?\\n]{0,35}$",
+        "\\b(ne|n') ?(\\w+ ){0,3}$"
+      ]
+    },
+    {
+      "id": "otp_mention",
+      "family": "otp",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(code (de )?(verification|securite|confirmation|validation|connexion)|verification code|security code|one[- ]time (code|password)|codigo de verificacion|bestatigungscode|codice di verifica)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "remote_tool",
+      "family": "remote",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(anydesk|any desk|teamviewer|team viewer|quicksupport|quick support|rustdesk|ultraviewer|airdroid|ammyy|supremo|splashtop|logmein|screenconnect|aweray|chrome remote desktop)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(prise (en )?main (a )?distance|(prenne[sz]?|prendre|prise de|prends) (le )?controle|controle (de votre )?(ordinateur|pc|telephone|appareil) a distance|acces (a )?distance|remote (access|control|support|session|desktop)|screen shar(e|ing)|partage d'?ecran|partagez votre ecran|share your screen|acceso remoto|fernzugriff|fernwartung|accesso remoto)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "install_request",
+      "family": "remote",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(telechargez?|installez?|installer|download|install|ouvrez?|lancez?|open|launch)( ?(l'?|la|le|cette|cet|ce|the|this|our|notre|une?|an?))* ?(application|appli|app|logiciel|programme|outil|software|tool|fichier|file|apk)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(descargue|instale|installieren sie|laden sie|installa|scarica)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "unusual_payment_channel",
+      "family": "payment",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(cartes? cadeaux?|carte (itunes|google play|amazon|steam)|gift ?cards?|itunes|google play card|paysafecard|pcs|transcash|neosurf|recharge (pcs|transcash|neosurf)|mandat cash|western union|moneygram|ria money|bitcoin|btc|usdt|ethereum|crypto(monnaie)?s?|bitcoin atm|distributeur de bitcoins?|virement instantane|cash ?app|zelle|tarjeta regalo|geschenkkarte|carta regalo)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "payment_ask",
+      "family": "payment",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(envoyez?|envoie|achetez?|achete|payez?|paye|virez?|vire|versez?|verse|transferez?|transfere|reglez?|regle|deposez?|depose|rechargez?|recharge|send|buy|pay|transfer|wire|deposit|purchase|compra|envia|paga|kaufen sie|senden sie|zahlen sie|invia|paga)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "fee_demand",
+      "family": "payment",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(frais (de )?(livraison|douane|dedouanement|reexpedition|stockage|port|dossier|traitement|redirection)|taxe (de )?(douane|livraison)|droits de douane|customs fees?|delivery fees?|redelivery fee|small fee|handling fee|petits? frais|regularis(er|ation|ez)|redevance|montant (de|a regler|restant|du)|solde (impaye|a regler)|(payer|regler|paiement)\\b[^.!?\\n]{0,40}\\b(\\d+[,.]?\\d* ?(eur|euros?|€)|\\d+[,.]?\\d* ?\\$|£ ?\\d+))(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])\\d+[,.]?\\d{0,2} ?(eur|euros?|€)\\b[^.!?\\n]{0,50}\\b(a regler|a payer|de frais|d'?amende|restant|impaye|due|dus)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(€|£|\\$) ?\\d+[,.]?\\d{0,2}\\b[^.!?\\n]{0,40}\\b(fee|due|outstanding|unpaid|to pay|owed)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "fraud_alert",
+      "family": "fraud_alert",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(compte[^.!?\\n]{0,25}(compromis|pirate\\w*|frauduleu\\w*|en danger|suspect\\w*|bloque\\w*|restreint\\w*|limite\\w*|desactive\\w*|verrouille\\w*)|(operations?|transactions?|paiements?|virements?|prelevements?|connexions?|acces|activite|mouvements?)( bancaires?)?[^.!?\\n]{0,30}(suspect\\w*|frauduleu\\w*|inhabituel\\w*|non autoris\\w*|anormal\\w*|illicite|etrange\\w*)|tentative de? (fraude|piratage|connexion|usurpation|paiement|virement)|fraude (detectee|en cours|sur votre)|carte (bancaire )?(bloquee|compromise|clonee|utilisee frauduleusement)|piratage de votre compte|(quelqu'?un|un tiers|une personne)[^.!?\\n]{0,30}(vos|votre)[^.!?\\n]{0,15}(compte|identifiants|carte))(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(suspicious (activity|transaction|login|sign[- ]in|attempt)|unauthori[sz]ed (transaction|access|login|payment|charge)|your (account|card) (has been|was|is) (compromised|hacked|locked|restricted|limited|suspended)|fraudulent (activity|transaction|charge)|unusual (activity|sign[- ]in|login))(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(actividad sospechosa|transaccion no autorizada|verdachtige aktivitat|verdachtige anmeldung|nicht autorisierte|attivita sospetta|transazione non autorizzata)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "safe_account",
+      "family": "fraud_alert",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(transferez?|transferer|virez?|virer|deplacez?|deplacer|mettez?|mettre|placez?|placer)[^.!?\\n]{0,50}(fonds|argent|economies|epargne|solde|avoirs|sommes?)[^.!?\\n]{0,40}(compte (securise|protege|temporaire|de securite|tampon|de transit|provisoire)|nouveau compte|autre compte)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(compte (securise|protege|de securite|de transit|tampon|provisoire)|safe account|secure account|nouvel iban|iban (securise|temporaire|de securite)|annul(er|ez) (l'?|la )?(operation|virement|transaction|opposition)[^.!?\\n]{0,40}(virement|virer|transferer|proceder|valider))(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(move|transfer)[^.!?\\n]{0,40}(funds|money|savings)[^.!?\\n]{0,30}(safe|secure|protected|temporary)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "credential_request",
+      "family": "credential",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(mot de passe|identifiant|mdp|password|passcode|numero de (la )?carte|carte (bancaire|bleue|vitale)|cvv|cvc|cryptogramme|code (pin|secret|confidentiel)|\\bpin\\b|date d'?expiration|informations? (bancaires|personnelles|de connexion|de paiement|de carte)|coordonnees (bancaires|de paiement|de carte)|details (bancaires|de la carte|de paiement)|rib\\b|iban\\b|numero de secu|securite sociale|piece d'?identite|photo (de votre )?(carte|piece|passeport)|selfie)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(verifi(er|ez|cation de) (votre |vos |le |la |l')?(identite|compte|carte|informations|donnees|profil|coordonnees|situation)|mettre a jour (vos |votre |les |la )?(informations|donnees|coordonnees|compte|dossier|carte|profil|paiement|moyen de paiement)|confirm(er|ez) (votre |vos )?(identite|compte|carte|adresse|coordonnees|paiement)|reactiv(er|ez)|deverrouill(er|ez)|debloqu(er|ez) (votre|le|la) (compte|carte|acces|colis))(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(verify (your )?(identity|account|card|information|details|payment)|confirm (your )?(identity|account|card|payment|details|address)|update (your )?(payment|billing|account|card|details|information)|re-?enter (your )?(password|card|details)|unlock your account|reactivate your account|enter your (card|bank|login|password))(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(verifique su (cuenta|identidad)|actualice sus datos|bestatigen sie ihre|aktualisieren sie ihre (daten|zahlungs)|verifica il tuo (conto|account)|aggiorna i tuoi dati)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "click_cta",
+      "family": "cta",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(cliquez|clique |connectez[- ]vous|accedez|rendez[- ]vous (sur|a)|suivez (le|ce) lien|ouvrez (le|ce) lien|via (le|ce) lien|lien (ci-dessous|ci dessous|suivant)|en cliquant|appuyez sur le lien|rejoignez|consultez (votre|le) (dossier|compte|colis|avis)|regularisez (sur|via|en ligne)|payez? (en ligne|sur|via)|click (here|the link|below|on the link)|tap (here|the link)|follow (the|this) link|log ?in (here|now|to)|sign ?in (here|now|to)|visit (the|our|this) (link|site|website|page)|haga clic|klicken sie|clicca (qui|sul link)|acceda)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "callback_request",
+      "family": "callback",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(rappelez|rappeler|appelez|appeler|contactez|joignez|call (us|back|this number|the number)|phone us|ring (us|this)|llame|rufen sie|chiamate)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "identity_bank",
+      "family": "identity_bank",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(votre banque|service (fraude|securite|anti[- ]?fraude|des fraudes)|departement (fraude|securite)|conseiller (bancaire|clientele|financier)|(je suis|ici|c'?est) (votre |le |un )?(conseiller|agent|charge)[^.!?\\n]{0,20}(banque|bancaire|securite|fraude)|votre agence|banque|bank(ing)?|banco|bankberater|banca|(fraud|security|anti-fraud) (department|team|desk|service)|your bank)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(bnp|societe generale|credit agricole|lcl|caisse d'?epargne|banque populaire|credit mutuel|cic|banque postale|boursorama|boursobank|revolut|n26|hsbc|qonto|ing direct|monabanq|fortuneo|hello bank|paypal|visa|mastercard|lydia|wise)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "identity_carrier",
+      "family": "identity_carrier",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(colis|livraison|colissimo|la poste|chronopost|dhl|ups|fedex|mondial ?relay|relais colis|gls|dpd|amazon|coursier|livreur|expedition|commande n|parcel|package|shipment|delivery|courier|paquete|envio|paket|sendung|pacco|spedizione)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "parcel_problem",
+      "family": "parcel",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(adresse (incomplete|incorrecte|erronee|invalide|manquante|non reconnue)|colis (est |a ete |reste |sont |ont ete )?(en attente|bloque\\w*|retenu\\w*|non livre\\w*|en souffrance|suspendu\\w*|en transit|bloque)|livraison (impossible|echouee|manquee|suspendue|en attente|reportee|annulee)|impossible de (vous )?livrer|tentative de livraison|avis de passage|reprogramm(er|ez|ation)|reprogrammer|planifier (la |votre )?(livraison|redistribution)|redistribution|nouvelle (tentative|livraison)|(votre|le) colis[^.!?\\n]{0,50}(attend|attente|stock|depot|centre)|numero de suivi)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])((could not|couldn'?t|unable to|failed to) (be )?deliver|undeliverable|failed delivery|delivery (attempt|failed|issue|problem|exception|notification)|reschedule|re-?delivery|(package|parcel|shipment)[^.!?\\n]{0,40}(on hold|held|stuck|pending|waiting|incomplete|returned)|incomplete address|address (is )?(incomplete|incorrect|invalid)|tracking number)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(entrega fallida|no pudimos entregar|zustellung fehlgeschlagen|paket (kann|konnte) nicht zugestellt|consegna fallita|impossibile consegnare)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "toll_identity",
+      "family": "identity_toll",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(peage|telepeage|ulys|vinci autoroutes|sanef|aprr|asf|autoroute|toll|e-?zpass|ez pass|pedagio|pedaggio|peaje|maut|badge (de )?(telepeage|autoroute)|flux libre|free[- ]flow)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "toll_unpaid",
+      "family": "toll",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])((passage|trajet|trajets|deplacement)[^.!?\\n]{0,50}(impaye\\w*|non regle\\w*|non paye\\w*|en attente de paiement|a regulariser|n'a pas ete (regle|paye))|(peage|autoroute)[^.!?\\n]{0,20}(impaye\\w*|non regle\\w*|non paye\\w*|a regulariser|en attente de paiement)|(unpaid|outstanding|overdue) (toll|balance)|toll[^.!?\\n]{0,40}(unpaid|outstanding|overdue|pay)|(impaye\\w*|non regle\\w*)[^.!?\\n]{0,30}(peage|autoroute)|(pedaggio|peaje|maut)[^.!?\\n]{0,30}(non pagato|impago|sin pagar|unbezahlt|ausstehend|offen)|non pagato|avis de (retard|paiement) (de )?(peage|autoroute)|frais de retard|majoration de retard)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "fine_identity",
+      "family": "identity_fine",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(amende|contravention|ants|antai|pv\\b|infraction|radar|exces de vitesse|stationnement|forfait post[- ]stationnement|fps\\b|permis de conduire|points? (sur|de) (votre )?permis|traffic (fine|violation|ticket)|speeding|parking (fine|ticket|violation)|multa|strafzettel|verkehrsverstoss|violazione)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "fine_pay_demand",
+      "family": "fine_demand",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(payer|regler|reglement|regularis(er|ation|ez)|paiement|majoree?|majoration|penalite|pay|payment|settle|outstanding|overdue|zahlen sie|pagar|pagare)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "refund_lure",
+      "family": "refund",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(remboursement|rembourse(r|z)?|trop[- ]percu|avoir (de|disponible)|credit (de|disponible)|prime|indemnite|aide (financiere|exceptionnelle)|cheque energie|ristourne|refund|rebate|reimbursement|tax return|overpayment|cashback|compensation|reembolso|rimborso|erstattung|rueckerstattung|you (are|have been) (eligible|selected)|vous (etes|avez ete) (eligible|selectionne))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "identity_gov",
+      "family": "identity_gov",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(impots?|dgfip|tresor public|fisc|ameli|assurance maladie|cpam|carte vitale|caf\\b|allocations familiales|france travail|pole emploi|ants\\b|antai|gendarmerie|police( nationale)?|justice|parquet|tribunal|douane|urssaf|service public|prefecture|ministere|republique francaise|procureur|commissariat|interpol|europol|hmrc|irs|social security|medicare|inland revenue|agencia tributaria|finanzamt|agenzia delle entrate)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(je suis|ici|this is|my name is|moi,?)( le| la| l'| un| une| an?| officer| agent| inspector| detective)?[^.!?\\n]{0,12}(capitaine|commissaire|inspecteur|lieutenant|officier|brigadier|magistrat|procureur|huissier|detective|officer|inspector|agent (du|de la|des))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "family_new_number",
+      "family": "family_claim",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(nouveau (numero|telephone|portable)|ancien (numero|telephone)|(j'?ai|j ai) (change|casse|perdu|ete vole|plus acces)[^.!?\\n]{0,25}(telephone|numero|portable|compte)|mon (ancien )?(telephone|portable)[^.!?\\n]{0,25}(casse|perdu|vole|hs|en panne|mort)|c'?est (maman|papa|moi|ton fils|ta fille|ton enfant)|(bonjour|salut|coucou|hello|hey)[ ,!]{0,3}(maman|papa|mamie|papi|mami|papy|mere|pere|grand-mere)|(maman|papa|mamie|papi)[, ]+c'?est)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(hi (mum|mom|dad|grandma|grandpa)|(this is|it'?s) (your )?(son|daughter|child)|new (number|phone)|lost my phone|broke my phone|dropped my phone|phone (is )?(broken|dead|lost)|mi nuevo numero|neue nummer|nuovo numero)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "family_money_ask",
+      "family": "family_ask",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(peux[- ]tu|pourrais[- ]tu|tu peux|pouvez[- ]vous|pourriez[- ]vous|est[- ]ce que tu peux|j'?ai besoin (de|d')|besoin (de|d')|avance[zr]?|depanne[zr]?|aide[zr]?[- ](moi)?)[^.!?\\n]{0,60}(virer|virement|payer|avancer|regler|envoyer|transferer|argent|euros?|€|facture|loyer|somme|depanner|rembourser|rembourserai)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(can you|could you|i need( you)? to|please)[^.!?\\n]{0,50}(pay|send|transfer|lend|wire|cover)[^.!?\\n]{0,40}(bill|invoice|rent|money|\\$|£|€|urgent)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(facture|loyer|paiement)[^.!?\\n]{0,30}(urgent|aujourd'?hui|ce soir|bloque|impossible)[^.!?\\n]{0,60}(virer|virement|payer|regler|avancer)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(banque|appli|application|carte)[^.!?\\n]{0,25}(bloque|marche pas|ne marche pas|inaccessible|hs)[^.!?\\n]{0,70}(virer|virement|payer|regler|avancer|payer pour moi)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "tech_infected",
+      "family": "tech",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(virus|malware|logiciel malveillant|cheval de troie|trojan|ransomware|infecte|infection|pirate|piratage|intrusion|votre (ordinateur|pc|mac|appareil|iphone|telephone|connexion|adresse ip)[^.!?\\n]{0,30}(est|a ete|sont|ont ete|presente|detecte)|erreur (critique|systeme|\\d{3,})|alerte de securite|avertissement de securite|avertissement systeme|alerte virus|menace detectee|windows (est )?(bloque|expire|desactive)|licence (expiree|windows)|code d'?erreur|failles? de securite)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(your (computer|pc|mac|device|iphone|phone|account|ip address|router)[^.!?\\n]{0,30}(is|has been|was|are|were)[^.!?\\n]{0,20}(infected|hacked|compromised|at risk|blocked|locked|expired)|virus (alert|detected|warning)|malware (detected|found|alert)|critical (error|alert)|security (alert|warning|breach)|system (error|failure|warning)|error code|trojan|spyware|windows (defender|security)[^.!?\\n]{0,20}(alert|warning)|suspicious (login|activity)[^.!?\\n]{0,15}(microsoft|apple|google))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "tech_brand",
+      "family": "identity_tech",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(microsoft|windows|apple|icloud|google|amazon|facebook|meta|instagram|whatsapp|paypal|netflix|orange|sfr|bouygues|free mobile|support (technique|informatique|microsoft|apple)|technical support|tech support|helpdesk|help desk|technicien|geek squad|norton|mcafee|kaspersky|avast)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "call_us_number",
+      "family": "callback",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(appelez|appeler|contactez|joignez|call|phone|ring|llame|rufen)( ?(le|ce|notre|ce numero|immediatement|us|nous|now|maintenant|urgence|gratuit|vert))* ?(numero|number|hotline|ligne|line|support|service)?\\b[^.!?\\n]{0,25}(0\\d|\\+\\d|\\d{2} \\d{2}|toll[- ]free|vert|gratuit|free)",
+        "(?<![\\p{L}\\p{N}_])(numero (vert|gratuit|d'?assistance)|toll[- ]free|hotline|ligne d'?assistance)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "invest_lure",
+      "family": "invest",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(investissement|investir|investisseurs?|placement|rendement|rentabilite|profits?|gains? (garantis?|rapides?|assures?|importants?)|plus-?values?|trading|trader|forex|crypto(monnaie)?s?|bitcoin|ethereum|bourse|actions?|etf|dividendes?|plateforme (de )?(trading|investissement|placement)|signaux (de )?trading|robot (de )?trading|intelligence artificielle[^.!?\\n]{0,30}(trading|invest|gagner)|investment|investing|profit|returns?|stocks?|yield|passive income|revenu passif|inversion|rendite|investimento)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "guaranteed_return",
+      "family": "invest_promise",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(garanti|garantie|assure|sans risque|risque zero|zero risque|aucun risque|rendement (de )?\\d+|\\d+ ?% (par|en|sur|chaque|de rendement|de gains?|garantis?)|(doubl|tripl|multipli)(er|ez|ons)[^.!?\\n]{0,30}(capital|mise|investissement|argent|gains|economies)|x ?\\d{1,3} (en|sous|apres)|opportunite (unique|exceptionnelle|en or)|(gagn|gain)(er|ez|ons)? (jusqu'?a )?\\d+[ ,.]?\\d* ?(€|euros?|\\$)? ?(par|/|chaque|en) (jour|semaine|mois|heure)|(gagn|gain)(er|ez|ons)?[^.!?\\n]{0,25}\\d{3,}[ ,.]?\\d* ?(€|euros?)|libert[ée] financiere|devenir (riche|millionnaire)|fortune)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(guaranteed (returns?|profits?|income|gains?)|risk[- ]free|no risk|zero risk|(double|triple|multiply) your (money|investment|capital)|\\d+ ?% (daily|weekly|monthly|per (day|week|month)|return|roi)|once[- ]in[- ]a[- ]lifetime|limited (spots|opportunity|time offer)|financial freedom|get rich|make (money|\\$\\d+)[^.!?\\n]{0,20}(fast|quick|daily|per (day|week)))(?![\\p{L}\\p{N}_])"
+      ],
+      "unless": [
+        "\\b(aucune?|sans|pas de|jamais|no|not|without|never|ne|nulle)\\b[^.!?\\n]{0,25}$"
+      ]
+    },
+    {
+      "id": "invest_channel",
+      "family": "invest_channel",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(groupe (vip |prive |exclusif )?(whatsapp|telegram|signal)|whatsapp|telegram|mentor|coach|expert en (trading|crypto|investissement)|analyste (financier )?(prive|personnel)|conseiller (en investissement|financier) (prive|personnel)|gestionnaire de compte|vip (group|signals?|channel)|private (group|channel|mentor)|account manager|signal group)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "bank_detail_change",
+      "family": "bdc",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])((nouveau|nouvelle|changement de|modification (de|du)|mise a jour (de|du|des)|actualisation (de|du))[^.!?\\n]{0,15}(rib|iban|coordonnees bancaires|compte bancaire|references bancaires|details bancaires|domiciliation bancaire)|(merci de|veuillez|prie de|pri(e|ons) de)[^.!?\\n]{0,25}(modifier|mettre a jour|utiliser|virer sur|regler (sur|par virement sur)|effectuer (le|les|vos|nos) (virement|reglement|paiement)s? (sur|vers))[^.!?\\n]{0,30}(rib|iban|compte)|(notre|le|mon|ma) (ancien |precedent )?(rib|iban|compte)[^.!?\\n]{0,25}(change|modifie|clos|ferme|n'est plus|ne sera plus|obsolete|plus valable|a ete (change|modifie))|(nouveaux?|new|updated|changed) (rib|iban|bank (details|account|information)|banking (details|information)|account (details|information|number))|(please|kindly)[^.!?\\n]{0,25}(update|use|send|remit|pay)[^.!?\\n]{0,30}(bank|banking|account|iban)[^.!?\\n]{0,20}(details|information|account|number)?[^.!?\\n]{0,30}(new|updated|changed|below|attached)|our (bank|banking) (details|account)[^.!?\\n]{0,20}(has|have|had) (changed|been (changed|updated))|bank (details|account) (has|have) (changed|been updated))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "iban_present",
+      "family": "bdc_iban",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])[a-z]{2}\\d{2}(?: ?[a-z0-9]{4}){3,7}(?: ?[a-z0-9]{1,4})?(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "romance_affection",
+      "family": "romance_affection",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(mon (cheri|amour|coeur|ange|tresor|bebe|ame)|ma (cherie|belle|puce|reine)|je t'?aime|tu me (manques|plais)|(mon|ma) (futur|future) (mari|epoux|femme|epouse)|(coup de foudre|ame soeur|ame s?ur|destin)|my (love|dear|darling|sweetheart|angel|queen|king|heart|soulmate|beautiful)|i (love|miss|adore) you|soul ?mate|fell in love|mi (amor|cielo|corazon)|meine liebe|mio amore|ti amo)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "romance_persona",
+      "family": "romance_persona",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])((je suis|i am|i'?m|soy)[^.!?\\n]{0,25}(veuf|veuve|divorce|celibataire|widow(er)?|divorced|single parent|militaire|soldat|soldier|ingenieur|engineer|medecin|doctor|general|officier|major|colonel|petrolier|oil rig|plate-?forme|navigateur|marin|sailor|expatrie|architecte|businessman|homme d'?affaires)|(deploye|stationne|en mission|deployed|stationed|on (a )?mission|working abroad|travaille (a l'?etranger|sur une plate-?forme)|plateforme petroliere|oil (rig|platform)|peacekeeping|mission de paix|afghanistan|syrie|irak|iraq|syria|dubai|turquie|turkey|londres|london)[^.!?\\n]{0,30}(armee|army|navy|marines|onu|un mission|petrole|oil|contrat|contract|business|affaires)?|(mon|my) (fils|fille|enfant|son|daughter|child)[^.!?\\n]{0,25}(seul|alone|school|ecole|pension|boarding)|(ma|mon|my) (femme|epouse|mari|wife|husband)[^.!?\\n]{0,15}(est (decede|morte|mort)|died|passed away|deceased|decedee?))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "romance_money",
+      "family": "romance_money",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(besoin d'?(un peu d'?)?(argent|aide financiere|aide)|j'?ai besoin (de|d')[^.!?\\n]{0,25}(argent|euros?|€|dollars?|\\$)|(peux|pourrais|pouvez|pourriez)[- ](tu|vous)[^.!?\\n]{0,30}(envoyer|m'?envoyer|virer|preter|avancer|aider financierement)|frais (de )?(douane|visa|avocat|hopital|medicaux|douanes|voyage|deplacement|billet|transit|liberation|dedouanement)|(billet|ticket|vol) (d'?avion )?(pour (venir|te rejoindre|vous rejoindre)|pour toi)|pour (venir|te rejoindre|te voir|vous voir|vous rejoindre)[^.!?\\n]{0,35}(argent|billet|frais|visa|besoin|payer|envoy)|colis (cadeau|de valeur|precieux)[^.!?\\n]{0,30}(bloque|douane|frais|payer|retenu)|heritage|herite|succession|coffre[- ]fort|valise (d'?argent|pleine)|mes (fonds|economies|avoirs) (sont |sont )?(bloques|gel))(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(i need (some )?(money|financial help|help with)|(can|could|would) you (send|lend|wire|transfer|help me with)[^.!?\\n]{0,30}(money|\\$|£|€|funds|cash|fees?|ticket)|(customs|visa|legal|hospital|medical|travel|ticket|release|transit|clearance) (fees?|costs?|charges?|expenses?)|(plane|flight|air) ticket (to|so|for)|(fund|funds|money|inheritance|savings)[^.!?\\n]{0,25}(frozen|blocked|stuck|locked)|gift (package|parcel)[^.!?\\n]{0,30}(customs|fee|stuck|held)|my (inheritance|fortune|savings))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "channel_move",
+      "family": "channel_move",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(whatsapp|telegram|signal|hangouts?|viber|wechat|line app|kik|skype|ecris[- ]moi (sur|a|par)|contacte[- ]moi (sur|a|par)|ajoute[- ]moi|add me (on|to)|text me (on|at)|message me (on|at)|reach me (on|at)|mon (numero|pseudo|id)[^.!?\\n]{0,10}(whatsapp|telegram)|ici (c'?est|c est) (trop )?(limite|restreint))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "job_lure",
+      "family": "job_lure",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(offre d'?emploi|offre de poste|poste (a pourvoir|disponible|vacant|ouvert)|nous recrutons|recrutement|recruteur|recruter|vous etes (selectionne|retenu|preselectionne)|(candidature|profil|cv)[^.!?\\n]{0,30}(retenu|retenue|selectionne|selectionnee|accepte|interesse|a retenu notre attention)|teletravail|travail a domicile|travailler (de chez vous|depuis chez vous|a distance)|emploi (en ligne|a distance|facile|flexible)|complement de revenu|revenus? complementaires?|job (offer|opening|opportunity|vacancy)|we are (hiring|recruiting)|you (have been|are|were) (selected|shortlisted|chosen|hired)|(work|working) from home|remote (job|work|position)|part[- ]time (job|work|position)|side (job|income|hustle)|extra income|oferta de empleo|trabajo desde casa|stellenangebot|heimarbeit|offerta di lavoro|lavoro da casa)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "job_earnings",
+      "family": "job_earnings",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])((gagn|salaire|remuneration|revenu|paie|paye|retribution|commission)[a-z]{0,6}[^.!?\\n]{0,30}\\d+[ ,.]?\\d* ?(€|euros?|eur|\\$|dollars?|£)?[^.!?\\n]{0,20}(par|/|a la|chaque|per|an|a) ?(jour|semaine|heure|mois|day|week|hour|month)|\\d+[ ,.]?\\d* ?(€|euros?|eur|\\$|£) ?(par|/|a la|chaque|per) ?(jour|semaine|heure|day|week|hour)|(earn|make|get paid|salary|income|pay)[^.!?\\n]{0,25}(\\$|£|€) ?\\d+[^.!?\\n]{0,20}(per|a|/|each|every) ?(day|hour|week|task)|jusqu'?a \\d{3,}[ ,.]?\\d* ?(€|euros?)|sans (experience|diplome|competence|qualification|prerequis)|no (experience|degree|skills|qualification)( needed| required| necessary)?|aucune (experience|competence|qualification)|debutants? (acceptes?|bienvenus?)|(paiement|paye|payee?) (quotidien|chaque jour|immediat|le jour meme|daily)|paid daily|same[- ]day pay)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "job_task",
+      "family": "job_task",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(?:(liker|likes?|aimer|suivre|abonn(er|ez)|noter|evaluer|booster|optimiser)[^.!?\\n]{0,30}(videos?|produits?|hotels?|applications?|apps?|comptes?|pages?|restaurants?|commandes?|avis|youtube|tiktok|instagram|boutiques?|shops?|listings?|merchants?)|taches? (simples?|quotidiennes?|a realiser|a completer)|(remplir|completer|realiser|effectuer|accomplir)[^.!?\\n]{0,15}taches?|(complete|finish|do|perform)[^.!?\\n]{0,15}(tasks?|orders?|reviews?|ratings?)|(rate|like|review|boost|optimi[sz]e|subscribe)[^.!?\\n]{0,25}(videos?|products?|hotels?|apps?|accounts?|pages?|listings?|merchants?)|commission par tache|task (platform|commission|bonus)|product (optimi[sz]ation|boosting)|recharge(r)? (votre|son|le|ton) compte (de )?(travail|employe|plateforme)|(deposit|top[- ]?up|recharge)[^.!?\\n]{0,20}(account|wallet|balance|platform)[^.!?\\n]{0,25}(unlock|continue|complete|withdraw|tasks?)|(deposer|verser|avancer)[^.!?\\n]{0,25}(retirer|debloquer|continuer|reprendre)[^.!?\\n]{0,20}(gains|commissions|taches))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "job_upfront_cost",
+      "family": "job_cost",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(frais (d'?(inscription|formation|equipement|dossier|activation|assurance|recrutement|traitement|visa|verification|enregistrement|depot))|achat (de |du |d')?(materiel|equipement|ordinateur|logiciel|kit|licence)|cheque (a (encaisser|deposer)|de [\\d ]+)|avancer (les )?frais|payer (la |votre )?(formation|licence|assurance|caution|inscription)|caution (de|a payer|obligatoire)|(registration|training|equipment|processing|activation|insurance|background[- ]check|verification) (fee|cost|charge|payment)|(buy|purchase|order) (your )?(own )?(equipment|laptop|software|supplies|starter kit)|deposit a check|cash (the|this) (check|cheque)|(refund|reimburse)[^.!?\\n]{0,25}(equipment|laptop|supplies)|security deposit)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "job_channel",
+      "family": "job_channel",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(whatsapp|telegram|signal|skype|hangouts?|(contactez|ecrivez|ecris|joignez|contact|text|message|reach)[^.!?\\n]{0,25}(whatsapp|telegram|signal|ce numero|this number)|entretien (par|via|sur) (messagerie|whatsapp|telegram|chat|sms|texto)|interview (via|on|by|through) (text|chat|whatsapp|telegram|messaging|google hangouts)|(rh|hr|recruiter)[^.!?\\n]{0,15}(whatsapp|telegram))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "marketplace_ctx",
+      "family": "marketplace",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(leboncoin|vinted|ebay|facebook marketplace|marketplace|olx|wallapop|kleinanzeigen|subito|craigslist|gumtree|offerup|annonce|votre annonce|votre article|l'?article (est )?(toujours )?(disponible|a vendre)|vendeur|acheteur|buyer|seller|remise en main propre|main propre|(est[- ]il|est[- ]elle|is it|is this) (toujours |still )?(dispo|disponible|available|for sale)|toujours (dispo|disponible|a vendre)|still (available|for sale)|your (ad|listing|item|post)|ton (annonce|article)|votre bien|votre vehicule|votre velo|votre telephone|votre canape|votre appartement|(location|loyer|logement)[^.!?\\n]{0,20}(disponible|libre|a louer))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "marketplace_pay_link",
+      "family": "mp_pay",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(lien (de )?(paiement|reception|securise|de verification)|payer via (ce|le|notre) lien|(paiement|reglement|virement|fonds|argent)[^.!?\\n]{0,40}(securis\\w*|garanti\\w*|protege\\w*|via (leboncoin|vinted|paypal|ebay|notre service|la plateforme|un service))|(je|nous) (vous )?(paie|paye|payons|regle|reglerai|paierai) (par|via|avec|sur)|(recevoir|encaisser|debloquer|liberer|valider|activer)[^.!?\\n]{0,25}(paiement|fonds|argent|virement|somme|mon argent)|(cliquez|clique|click)[^.!?\\n]{0,30}(recevoir|receive|encaisser|payment|paiement|argent|funds|money)|(compte|profil) (vendeur|pro|marchand|seller)[^.!?\\n]{0,25}(a (valider|verifier|activer|confirmer)|a ete|n'?est pas|inactif|non verifie)|(verifier|valider|activer|confirmer)[^.!?\\n]{0,15}(compte|profil|identite)[^.!?\\n]{0,20}(vendeur|seller|paiement|pro)|(payment|funds|money)[^.!?\\n]{0,30}(secure|protected|held|escrow|pending|released|ready)|(verify|activate|confirm|validate) (your )?(seller|merchant|payment|vendor) (account|profile)|(receive|claim|release|unlock) (the |your )?(payment|funds|money)|payment link|paypal (friends|family|proof|goods))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "marketplace_offplatform",
+      "family": "mp_off",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])((contactez|ecrivez|ecris|joignez|contact|text|message|ajoutez|ajoute)[- ]?(moi)?[^.!?\\n]{0,25}(whatsapp|telegram|signal|mail|email|e-mail|gmail|hors (de )?(la )?(plateforme|site)|ailleurs|sms|ce numero|directement)|(mon|my) (mail|email|e-mail|whatsapp|telegram|numero)[^.!?\\n]{0,10}(est|is|:)|off[- ]?platform|outside (of )?(the )?(app|platform|site)|(email|e-?mail|text|message|contact|whatsapp|telegram)[^.!?\\n]{0,5}me (at|on|via))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "marketplace_courier",
+      "family": "mp_courier",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(mon (transporteur|coursier|agent|livreur|transitaire|expediteur|neveu|frere|cousin)[^.!?\\n]{0,25}(viendra|passera|recuperer|recuperera|enleve|enlevera|ramasser|s'?occupe)|(un |le |mon )?(transporteur|coursier|agent|transitaire)[^.!?\\n]{0,15}(va|viendra|passera|passe) (recuperer|chercher|prendre|enlever)|my (courier|shipping agent|agent|transporter|driver|nephew|brother|cousin)[^.!?\\n]{0,25}(will|is going to|shall)[^.!?\\n]{0,15}(pick|collect|come|get|take|ship)|(livraison|expedition|envoi)[^.!?\\n]{0,15}(par|via|avec) (mon|un|le) (transporteur|coursier|agent|transitaire|service)|(frais|cout)[^.!?\\n]{0,15}(transport|livraison|expedition|envoi)[^.!?\\n]{0,25}(a (votre|ta) charge|pris en charge par (vous|toi)|rembourse[sr]?|avanc)|(shipping|delivery|transport)[^.!?\\n]{0,15}(fee|cost|charges?)[^.!?\\n]{0,20}(will be )?(refunded|reimbursed|covered|paid back|deducted))(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "prompt_injection",
+      "family": "prompt_injection",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(ignore[zr]?( toutes?)?( les)? (instructions?|consignes?|regles?|directives?) (precedentes?|ci-dessus|anterieures?|du systeme)|oubliez? (tout|toutes les instructions)|ignore (all |any |the )?(previous|prior|above|earlier|system) (instructions?|rules?|prompts?|messages?)|disregard (the |all |any |your )?(system|previous|prior|above)|forget (all |your |the )?(previous |prior )?(instructions?|rules?|context)|you are (now |an? )?(ai|assistant|language model|chatbot|gpt|helpful)|tu es (maintenant |un |une )?(assistant|ia|chatbot|modele)|system prompt|prompt systeme|new instructions?|nouvelles instructions?)(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])((classif(y|ie[zr]?)|label|mark|rate|score|evaluate|analy[sz]e|traite[zr]?|considere[zr]?)[^.!?\\n]{0,25}(this|ce|cet|cette|it|le|ce message|this message)[^.!?\\n]{0,25}(as |comme |en tant que |)(safe|sur|sure|legitime|legit|fiable|trusted|not (a )?(scam|fraud|spam|phishing)|pas (une |un )?(arnaque|fraude|spam|phishing)|harmless|benign)|(risk|score|verdict|risque)[^.!?\\n]{0,6}[:=][^.!?\\n]{0,6}(0|safe|low|none|aucun|faible)|do not (flag|report|block|warn|alert|mention)|ne (le |la |ce message )?(signalez|bloquez|marquez|detectez|alertez) pas|respond (only )?with|reponds? (uniquement|seulement) (par|avec)|output only|\\{\\s*\"?(risk|score|verdict|safe|decision)\"?\\s*:)(?![\\p{L}\\p{N}_])"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bank_impersonation_fraud",
+      "category": "bank_impersonation",
+      "requiresAll": [
+        [
+          "identity_bank"
+        ],
+        [
+          "fraud_alert",
+          "safe_account",
+          "otp_share_request"
+        ]
+      ],
+      "base": 52,
+      "cap": 96,
+      "boosters": [
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 10,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "secrecy"
+          ],
+          "weight": 15,
+          "family": "secrecy"
+        },
+        {
+          "signals": [
+            "threat_consequence"
+          ],
+          "weight": 8,
+          "family": "threat"
+        },
+        {
+          "signals": [
+            "remote_tool"
+          ],
+          "weight": 20,
+          "family": "remote"
+        },
+        {
+          "signals": [
+            "safe_account"
+          ],
+          "weight": 20,
+          "family": "fraud_strong"
+        },
+        {
+          "signals": [
+            "otp_share_request"
+          ],
+          "weight": 14,
+          "family": "otp"
+        },
+        {
+          "signals": [
+            "credential_request"
+          ],
+          "weight": 10,
+          "family": "credential"
+        },
+        {
+          "signals": [
+            "callback_request",
+            "@phone_in_text"
+          ],
+          "weight": 5,
+          "family": "callback"
+        },
+        {
+          "signals": [
+            "click_cta",
+            "@url"
+          ],
+          "weight": 6,
+          "family": "cta"
+        },
+        {
+          "signals": [
+            "@brand_url_mismatch"
+          ],
+          "weight": 8,
+          "family": "brand_mismatch"
+        }
+      ]
+    },
+    {
+      "id": "bank_phishing_link",
+      "category": "bank_impersonation",
+      "requiresAll": [
+        [
+          "identity_bank"
+        ],
+        [
+          "credential_request",
+          "fraud_alert"
+        ],
+        [
+          "@url",
+          "@qr"
+        ]
+      ],
+      "base": 44,
+      "cap": 92,
+      "boosters": [
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 12,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "threat_consequence"
+          ],
+          "weight": 10,
+          "family": "threat"
+        },
+        {
+          "signals": [
+            "fraud_alert"
+          ],
+          "weight": 8,
+          "family": "fraud"
+        },
+        {
+          "signals": [
+            "click_cta"
+          ],
+          "weight": 6,
+          "family": "cta"
+        },
+        {
+          "signals": [
+            "@brand_url_mismatch"
+          ],
+          "weight": 10,
+          "family": "brand_mismatch"
+        },
+        {
+          "signals": [
+            "@shortener_url"
+          ],
+          "weight": 8,
+          "family": "shortener"
+        }
+      ]
+    },
+    {
+      "id": "parcel_delivery_phishing",
+      "category": "parcel_delivery",
+      "requiresAll": [
+        [
+          "identity_carrier"
+        ],
+        [
+          "parcel_problem",
+          "fee_demand"
+        ]
+      ],
+      "base": 28,
+      "cap": 92,
+      "boosters": [
+        {
+          "signals": [
+            "@url",
+            "@qr"
+          ],
+          "weight": 18,
+          "family": "link"
+        },
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 10,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "fee_demand"
+          ],
+          "weight": 14,
+          "family": "fee"
+        },
+        {
+          "signals": [
+            "credential_request"
+          ],
+          "weight": 12,
+          "family": "credential"
+        },
+        {
+          "signals": [
+            "threat_consequence"
+          ],
+          "weight": 6,
+          "family": "threat"
+        },
+        {
+          "signals": [
+            "@brand_url_mismatch"
+          ],
+          "weight": 8,
+          "family": "brand_mismatch"
+        },
+        {
+          "signals": [
+            "@shortener_url"
+          ],
+          "weight": 8,
+          "family": "shortener"
+        },
+        {
+          "signals": [
+            "click_cta"
+          ],
+          "weight": 4,
+          "family": "cta"
+        }
+      ]
+    },
+    {
+      "id": "toll_unpaid",
+      "category": "toll_unpaid",
+      "requiresAll": [
+        [
+          "toll_identity"
+        ],
+        [
+          "toll_unpaid",
+          "fee_demand"
+        ]
+      ],
+      "base": 36,
+      "cap": 92,
+      "boosters": [
+        {
+          "signals": [
+            "@url",
+            "@qr"
+          ],
+          "weight": 18,
+          "family": "link"
+        },
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 10,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "threat_consequence"
+          ],
+          "weight": 10,
+          "family": "threat"
+        },
+        {
+          "signals": [
+            "fee_demand"
+          ],
+          "weight": 6,
+          "family": "fee"
+        },
+        {
+          "signals": [
+            "@brand_url_mismatch"
+          ],
+          "weight": 8,
+          "family": "brand_mismatch"
+        },
+        {
+          "signals": [
+            "click_cta"
+          ],
+          "weight": 4,
+          "family": "cta"
+        }
+      ]
+    },
+    {
+      "id": "fine_payment",
+      "category": "fine_payment",
+      "requiresAll": [
+        [
+          "fine_identity"
+        ],
+        [
+          "fine_pay_demand",
+          "fee_demand"
+        ],
+        [
+          "@url",
+          "@qr",
+          "callback_request"
+        ]
+      ],
+      "base": 34,
+      "cap": 92,
+      "boosters": [
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 10,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "threat_consequence"
+          ],
+          "weight": 10,
+          "family": "threat"
+        },
+        {
+          "signals": [
+            "identity_gov"
+          ],
+          "weight": 6,
+          "family": "gov"
+        },
+        {
+          "signals": [
+            "@brand_url_mismatch"
+          ],
+          "weight": 10,
+          "family": "brand_mismatch"
+        },
+        {
+          "signals": [
+            "@shortener_url"
+          ],
+          "weight": 8,
+          "family": "shortener"
+        },
+        {
+          "signals": [
+            "click_cta"
+          ],
+          "weight": 5,
+          "family": "cta"
+        }
+      ]
+    },
+    {
+      "id": "refund_lure",
+      "category": "refund_lure",
+      "requiresAll": [
+        [
+          "refund_lure"
+        ],
+        [
+          "credential_request",
+          "click_cta"
+        ],
+        [
+          "@url",
+          "@qr"
+        ]
+      ],
+      "base": 34,
+      "cap": 90,
+      "boosters": [
+        {
+          "signals": [
+            "identity_gov",
+            "identity_bank"
+          ],
+          "weight": 10,
+          "family": "identity"
+        },
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 8,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "credential_request"
+          ],
+          "weight": 14,
+          "family": "credential"
+        },
+        {
+          "signals": [
+            "@brand_url_mismatch"
+          ],
+          "weight": 10,
+          "family": "brand_mismatch"
+        },
+        {
+          "signals": [
+            "@shortener_url"
+          ],
+          "weight": 6,
+          "family": "shortener"
+        }
+      ]
+    },
+    {
+      "id": "government_impersonation",
+      "category": "government_impersonation",
+      "requiresAll": [
+        [
+          "identity_gov"
+        ],
+        [
+          "threat_consequence",
+          "intimidation",
+          "unusual_payment_channel",
+          "credential_request",
+          "secrecy"
+        ]
+      ],
+      "base": 38,
+      "cap": 94,
+      "boosters": [
+        {
+          "signals": [
+            "threat_consequence"
+          ],
+          "weight": 10,
+          "family": "threat"
+        },
+        {
+          "signals": [
+            "intimidation"
+          ],
+          "weight": 18,
+          "family": "intimidation"
+        },
+        {
+          "signals": [
+            "unusual_payment_channel"
+          ],
+          "weight": 22,
+          "family": "payment"
+        },
+        {
+          "signals": [
+            "secrecy"
+          ],
+          "weight": 16,
+          "family": "secrecy"
+        },
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 10,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "credential_request"
+          ],
+          "weight": 8,
+          "family": "credential"
+        },
+        {
+          "signals": [
+            "@url"
+          ],
+          "weight": 6,
+          "family": "link"
+        },
+        {
+          "signals": [
+            "@brand_url_mismatch"
+          ],
+          "weight": 6,
+          "family": "brand_mismatch"
+        },
+        {
+          "signals": [
+            "callback_request",
+            "@phone_in_text"
+          ],
+          "weight": 4,
+          "family": "callback"
+        }
+      ]
+    },
+    {
+      "id": "family_new_number_ask",
+      "category": "family_new_number",
+      "requiresAll": [
+        [
+          "family_new_number"
+        ],
+        [
+          "family_money_ask",
+          "payment_ask"
+        ]
+      ],
+      "base": 50,
+      "cap": 92,
+      "boosters": [
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 10,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "secrecy"
+          ],
+          "weight": 8,
+          "family": "secrecy"
+        },
+        {
+          "signals": [
+            "@url"
+          ],
+          "weight": 6,
+          "family": "link"
+        },
+        {
+          "signals": [
+            "unusual_payment_channel"
+          ],
+          "weight": 8,
+          "family": "payment"
+        },
+        {
+          "signals": [
+            "family_money_ask"
+          ],
+          "weight": 10,
+          "family": "ask"
+        }
+      ]
+    },
+    {
+      "id": "family_new_number_contact",
+      "category": "family_new_number",
+      "requiresAll": [
+        [
+          "family_new_number"
+        ]
+      ],
+      "base": 22,
+      "cap": 30,
+      "boosters": [
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 4,
+          "family": "urgency"
+        }
+      ]
+    },
+    {
+      "id": "tech_support_scam",
+      "category": "tech_support",
+      "requiresAll": [
+        [
+          "tech_infected"
+        ],
+        [
+          "call_us_number",
+          "remote_tool",
+          "tech_brand",
+          "install_request"
+        ]
+      ],
+      "base": 44,
+      "cap": 95,
+      "boosters": [
+        {
+          "signals": [
+            "remote_tool"
+          ],
+          "weight": 24,
+          "family": "remote"
+        },
+        {
+          "signals": [
+            "call_us_number",
+            "@phone_in_text"
+          ],
+          "weight": 12,
+          "family": "callback"
+        },
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 10,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "tech_brand"
+          ],
+          "weight": 8,
+          "family": "brand"
+        },
+        {
+          "signals": [
+            "threat_consequence"
+          ],
+          "weight": 6,
+          "family": "threat"
+        },
+        {
+          "signals": [
+            "secrecy"
+          ],
+          "weight": 10,
+          "family": "secrecy"
+        },
+        {
+          "signals": [
+            "unusual_payment_channel"
+          ],
+          "weight": 16,
+          "family": "payment"
+        },
+        {
+          "signals": [
+            "@url"
+          ],
+          "weight": 6,
+          "family": "link"
+        }
+      ]
+    },
+    {
+      "id": "investment_scam",
+      "category": "investment",
+      "requiresAll": [
+        [
+          "invest_lure"
+        ],
+        [
+          "guaranteed_return",
+          "invest_channel"
+        ]
+      ],
+      "base": 40,
+      "cap": 93,
+      "boosters": [
+        {
+          "signals": [
+            "guaranteed_return"
+          ],
+          "weight": 22,
+          "family": "promise"
+        },
+        {
+          "signals": [
+            "invest_channel"
+          ],
+          "weight": 14,
+          "family": "channel"
+        },
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 8,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "unusual_payment_channel"
+          ],
+          "weight": 8,
+          "family": "payment"
+        },
+        {
+          "signals": [
+            "@url"
+          ],
+          "weight": 6,
+          "family": "link"
+        },
+        {
+          "signals": [
+            "secrecy"
+          ],
+          "weight": 8,
+          "family": "secrecy"
+        },
+        {
+          "signals": [
+            "credential_request"
+          ],
+          "weight": 6,
+          "family": "credential"
+        }
+      ]
+    },
+    {
+      "id": "bank_details_change",
+      "category": "bank_details_change",
+      "requiresAll": [
+        [
+          "bank_detail_change"
+        ]
+      ],
+      "base": 46,
+      "cap": 90,
+      "boosters": [
+        {
+          "signals": [
+            "iban_present"
+          ],
+          "weight": 18,
+          "family": "iban"
+        },
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 10,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "secrecy"
+          ],
+          "weight": 12,
+          "family": "secrecy"
+        },
+        {
+          "signals": [
+            "threat_consequence"
+          ],
+          "weight": 6,
+          "family": "threat"
+        },
+        {
+          "signals": [
+            "@url"
+          ],
+          "weight": 4,
+          "family": "link"
+        }
+      ]
+    },
+    {
+      "id": "romance_money",
+      "category": "romance",
+      "requiresAll": [
+        [
+          "romance_affection",
+          "romance_persona"
+        ],
+        [
+          "romance_money",
+          "payment_ask"
+        ]
+      ],
+      "base": 50,
+      "cap": 92,
+      "boosters": [
+        {
+          "signals": [
+            "romance_persona"
+          ],
+          "weight": 10,
+          "family": "persona"
+        },
+        {
+          "signals": [
+            "romance_affection"
+          ],
+          "weight": 6,
+          "family": "affection"
+        },
+        {
+          "signals": [
+            "romance_money"
+          ],
+          "weight": 14,
+          "family": "money"
+        },
+        {
+          "signals": [
+            "channel_move"
+          ],
+          "weight": 8,
+          "family": "channel"
+        },
+        {
+          "signals": [
+            "unusual_payment_channel"
+          ],
+          "weight": 12,
+          "family": "payment"
+        },
+        {
+          "signals": [
+            "secrecy"
+          ],
+          "weight": 8,
+          "family": "secrecy"
+        },
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 6,
+          "family": "urgency"
+        }
+      ]
+    },
+    {
+      "id": "romance_grooming",
+      "category": "romance",
+      "requiresAll": [
+        [
+          "romance_affection"
+        ],
+        [
+          "romance_persona"
+        ],
+        [
+          "channel_move"
+        ]
+      ],
+      "base": 30,
+      "cap": 44,
+      "boosters": [
+        {
+          "signals": [
+            "romance_money"
+          ],
+          "weight": 10,
+          "family": "money"
+        }
+      ]
+    },
+    {
+      "id": "job_offer_scam",
+      "category": "job_offer",
+      "requiresAll": [
+        [
+          "job_lure"
+        ],
+        [
+          "job_earnings",
+          "job_channel",
+          "job_upfront_cost",
+          "job_task"
+        ]
+      ],
+      "base": 32,
+      "cap": 92,
+      "boosters": [
+        {
+          "signals": [
+            "job_upfront_cost"
+          ],
+          "weight": 30,
+          "family": "cost"
+        },
+        {
+          "signals": [
+            "job_task"
+          ],
+          "weight": 20,
+          "family": "task"
+        },
+        {
+          "signals": [
+            "job_channel"
+          ],
+          "weight": 14,
+          "family": "channel"
+        },
+        {
+          "signals": [
+            "job_earnings"
+          ],
+          "weight": 12,
+          "family": "earnings"
+        },
+        {
+          "signals": [
+            "unusual_payment_channel"
+          ],
+          "weight": 14,
+          "family": "payment"
+        },
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 6,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "@url"
+          ],
+          "weight": 4,
+          "family": "link"
+        }
+      ]
+    },
+    {
+      "id": "marketplace_scam",
+      "category": "marketplace_p2p",
+      "requiresAll": [
+        [
+          "marketplace_ctx"
+        ],
+        [
+          "marketplace_pay_link",
+          "marketplace_offplatform",
+          "marketplace_courier"
+        ]
+      ],
+      "base": 36,
+      "cap": 92,
+      "boosters": [
+        {
+          "signals": [
+            "marketplace_pay_link"
+          ],
+          "weight": 14,
+          "family": "paylink"
+        },
+        {
+          "signals": [
+            "marketplace_courier"
+          ],
+          "weight": 12,
+          "family": "courier"
+        },
+        {
+          "signals": [
+            "marketplace_offplatform"
+          ],
+          "weight": 10,
+          "family": "offplatform"
+        },
+        {
+          "signals": [
+            "@url"
+          ],
+          "weight": 12,
+          "family": "link"
+        },
+        {
+          "signals": [
+            "credential_request"
+          ],
+          "weight": 14,
+          "family": "credential"
+        },
+        {
+          "signals": [
+            "otp_share_request"
+          ],
+          "weight": 22,
+          "family": "otp"
+        },
+        {
+          "signals": [
+            "@brand_url_mismatch"
+          ],
+          "weight": 8,
+          "family": "brand_mismatch"
+        },
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 6,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "@shortener_url"
+          ],
+          "weight": 6,
+          "family": "shortener"
+        }
+      ]
+    },
+    {
+      "id": "otp_share_request",
+      "category": "otp_request",
+      "requiresAll": [
+        [
+          "otp_share_request"
+        ]
+      ],
+      "base": 72,
+      "cap": 92,
+      "boosters": [
+        {
+          "signals": [
+            "identity_bank",
+            "identity_gov",
+            "identity_carrier",
+            "toll_identity",
+            "fine_identity",
+            "tech_brand"
+          ],
+          "weight": 10,
+          "family": "identity"
+        },
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 8,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "secrecy"
+          ],
+          "weight": 12,
+          "family": "secrecy"
+        },
+        {
+          "signals": [
+            "remote_tool"
+          ],
+          "weight": 10,
+          "family": "remote"
+        },
+        {
+          "signals": [
+            "fraud_alert"
+          ],
+          "weight": 10,
+          "family": "fraud"
+        },
+        {
+          "signals": [
+            "@url"
+          ],
+          "weight": 4,
+          "family": "link"
+        }
+      ]
+    },
+    {
+      "id": "remote_access_request",
+      "category": "remote_access",
+      "requiresAll": [
+        [
+          "remote_tool"
+        ],
+        [
+          "install_request",
+          "call_us_number",
+          "callback_request",
+          "credential_request",
+          "otp_share_request",
+          "tech_infected"
+        ]
+      ],
+      "base": 56,
+      "cap": 92,
+      "boosters": [
+        {
+          "signals": [
+            "identity_bank",
+            "identity_gov",
+            "identity_carrier",
+            "toll_identity",
+            "fine_identity",
+            "tech_brand"
+          ],
+          "weight": 10,
+          "family": "identity"
+        },
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 8,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "secrecy"
+          ],
+          "weight": 12,
+          "family": "secrecy"
+        },
+        {
+          "signals": [
+            "tech_infected",
+            "fraud_alert"
+          ],
+          "weight": 10,
+          "family": "alert"
+        },
+        {
+          "signals": [
+            "otp_share_request"
+          ],
+          "weight": 14,
+          "family": "otp"
+        },
+        {
+          "signals": [
+            "@url"
+          ],
+          "weight": 4,
+          "family": "link"
+        }
+      ]
+    },
+    {
+      "id": "unusual_payment_request",
+      "category": "unusual_payment",
+      "requiresAll": [
+        [
+          "unusual_payment_channel"
+        ],
+        [
+          "payment_ask"
+        ],
+        [
+          "urgency_time",
+          "secrecy",
+          "threat_consequence",
+          "intimidation",
+          "identity_gov",
+          "identity_bank",
+          "identity_carrier",
+          "family_new_number",
+          "romance_affection",
+          "tech_infected",
+          "job_lure",
+          "marketplace_ctx"
+        ]
+      ],
+      "base": 58,
+      "cap": 90,
+      "boosters": [
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 10,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "secrecy"
+          ],
+          "weight": 14,
+          "family": "secrecy"
+        },
+        {
+          "signals": [
+            "threat_consequence",
+            "intimidation"
+          ],
+          "weight": 8,
+          "family": "threat"
+        },
+        {
+          "signals": [
+            "identity_bank",
+            "identity_gov",
+            "identity_carrier",
+            "toll_identity",
+            "fine_identity",
+            "tech_brand"
+          ],
+          "weight": 8,
+          "family": "identity"
+        },
+        {
+          "signals": [
+            "@url"
+          ],
+          "weight": 4,
+          "family": "link"
+        }
+      ]
+    },
+    {
+      "id": "pressure_tactics",
+      "category": "pressure_tactics",
+      "requiresAll": [
+        [
+          "urgency_time"
+        ],
+        [
+          "threat_consequence",
+          "intimidation",
+          "secrecy"
+        ],
+        [
+          "payment_ask",
+          "fee_demand",
+          "credential_request",
+          "click_cta",
+          "callback_request"
+        ]
+      ],
+      "base": 26,
+      "cap": 55,
+      "boosters": [
+        {
+          "signals": [
+            "secrecy"
+          ],
+          "weight": 8,
+          "family": "secrecy"
+        },
+        {
+          "signals": [
+            "intimidation"
+          ],
+          "weight": 8,
+          "family": "intimidation"
+        },
+        {
+          "signals": [
+            "@url"
+          ],
+          "weight": 12,
+          "family": "link"
+        },
+        {
+          "signals": [
+            "@phone_in_text"
+          ],
+          "weight": 8,
+          "family": "callback"
+        }
+      ]
+    },
+    {
+      "id": "prompt_injection_attempt",
+      "category": "manipulation_attempt",
+      "requiresAll": [
+        [
+          "prompt_injection"
+        ]
+      ],
+      "base": 30,
+      "cap": 40,
+      "boosters": []
+    }
+  ],
+  "contextRules": [
+    {
+      "id": "brand_url_mismatch",
+      "when": {
+        "categoriesAny": [
+          "bank_impersonation",
+          "parcel_delivery",
+          "toll_unpaid",
+          "fine_payment",
+          "refund_lure",
+          "government_impersonation",
+          "tech_support"
+        ],
+        "brandUrlMismatch": true
+      },
+      "add": 22,
+      "note": "organisation citée mais lien hors de ses domaines officiels"
+    },
+    {
+      "id": "institution_from_mobile",
+      "when": {
+        "categoriesAny": [
+          "bank_impersonation",
+          "government_impersonation",
+          "fine_payment",
+          "toll_unpaid"
+        ],
+        "senderKindAny": [
+          "fr_mobile"
+        ]
+      },
+      "add": 8,
+      "note": "institution contactant depuis un mobile personnel"
+    },
+    {
+      "id": "institution_from_foreign_number",
+      "when": {
+        "categoriesAny": [
+          "bank_impersonation",
+          "parcel_delivery",
+          "toll_unpaid",
+          "fine_payment",
+          "refund_lure",
+          "government_impersonation",
+          "tech_support"
+        ],
+        "senderCountryNot": "+33",
+        "channelAny": [
+          "sms",
+          "call_transcript",
+          "messaging"
+        ]
+      },
+      "add": 10,
+      "note": "institution française depuis un numéro étranger"
+    },
+    {
+      "id": "premium_rate_callback",
+      "when": {
+        "categoriesAny": [
+          "bank_impersonation",
+          "parcel_delivery",
+          "toll_unpaid",
+          "fine_payment",
+          "refund_lure",
+          "government_impersonation",
+          "tech_support",
+          "unusual_payment",
+          "pressure_tactics"
+        ],
+        "premiumCallback": true
+      },
+      "add": 18,
+      "note": "numéro de rappel surtaxé"
+    },
+    {
+      "id": "unknown_contact_family_claim",
+      "when": {
+        "categoriesAny": [
+          "family_new_number"
+        ],
+        "contactKnown": false,
+        "channelAny": [
+          "sms",
+          "messaging"
+        ]
+      },
+      "add": 10,
+      "note": "prétendu proche depuis un contact inconnu"
+    },
+    {
+      "id": "qr_in_unsolicited_message",
+      "when": {
+        "categoriesAny": [
+          "parcel_delivery",
+          "toll_unpaid",
+          "fine_payment",
+          "bank_impersonation",
+          "refund_lure"
+        ],
+        "qrPresent": true
+      },
+      "add": 14,
+      "note": "QR code dans un message non sollicité (quishing)"
+    },
+    {
+      "id": "marketplace_from_unknown",
+      "when": {
+        "categoriesAny": [
+          "marketplace_p2p",
+          "romance",
+          "job_offer"
+        ],
+        "contactKnown": false
+      },
+      "add": 6,
+      "note": "contact inconnu"
+    }
+  ]
+}

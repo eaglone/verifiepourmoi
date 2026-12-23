@@ -47,11 +47,20 @@ nonisolated enum OnlineServices {
     /// Analyse locale + réputation en ligne facultative (qui ne fait rien tant que le réglage est désactivé).
     static func makeAnalyzer() -> any RiskAnalysisService {
         let catalog: @Sendable () -> OrganizationCatalog = { OrganizationCatalogStore.shared.current }
-        return ReputationAwareAnalysisService(
+        let v1 = ReputationAwareAnalysisService(
             base: LocalRiskAnalysisService(catalogProvider: catalog),
             reputation: reputation,
             threatCache: threatCache,
             catalogProvider: catalog
         )
+        // Moteur V2 (réglage « Moteur d'analyse ») ; le moteur actuel reste le repli et le mode comparaison.
+        return V2AnalysisService(
+            v1: v1, provider: v2Engines,
+            intelProvider: AppV2IntelProvider(phoneStore: phoneStore, threatCache: threatCache),
+            remote: URLSessionV2RemoteClient()
+        )
     }
+
+    /// Moteur V2 : règles incluses dans l'app ou mise à jour signée vérifiée.
+    static let v2Engines = V2EngineProvider()
 }

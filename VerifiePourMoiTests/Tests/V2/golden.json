@@ -1,0 +1,7664 @@
+{
+ "rulesVersion": "2.0.0",
+ "cases": {
+  "dev-001": {
+   "riskScore": 94,
+   "riskLevel": "critical",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "context.institution_from_mobile",
+    "rules.bank_impersonation_fraud",
+    "rules.otp_share_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-002": {
+   "riskScore": 84,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "bnp-secure-verif.xyz",
+     "host": "bnp-secure-verif.xyz",
+     "flags": [
+      "plain_http",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-002-v": {
+   "riskScore": 84,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "bnp-secure-verif.xyz",
+     "host": "bnp-secure-verif.xyz",
+     "flags": [
+      "plain_http",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-003": {
+   "riskScore": 87,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "context.institution_from_mobile",
+    "rules.bank_impersonation_fraud"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-003-v": {
+   "riskScore": 87,
+   "riskLevel": "high",
+   "confidence": 0.42,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "context.institution_from_mobile",
+    "rules.bank_impersonation_fraud"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {
+    "leetWords": 1
+   }
+  },
+  "dev-004": {
+   "riskScore": 92,
+   "riskLevel": "critical",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ca-espace-client.icu",
+     "host": "ca-espace-client.icu",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-005": {
+   "riskScore": 94,
+   "riskLevel": "critical",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "lcl-mise-a-jour.top",
+     "host": "lcl-mise-a-jour.top",
+     "flags": [
+      "many_hyphens",
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-006": {
+   "riskScore": 58,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.bank_impersonation_fraud"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+33970001234"
+   ],
+   "flags": {}
+  },
+  "dev-006-v": {
+   "riskScore": 59,
+   "riskLevel": "medium",
+   "confidence": 0.37,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "normalization.obfuscation",
+    "rules.bank_impersonation_fraud"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+33970001234"
+   ],
+   "flags": {
+    "leetWords": 4
+   }
+  },
+  "dev-007": {
+   "riskScore": 62,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "secure-bankverify.cfd",
+     "host": "secure-bankverify.cfd",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-008": {
+   "riskScore": 92,
+   "riskLevel": "critical",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.bank_impersonation_fraud",
+    "rules.otp_share_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-009": {
+   "riskScore": 83,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "colissimo-suivi-colis.top",
+     "host": "colissimo-suivi-colis.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-010": {
+   "riskScore": 60,
+   "riskLevel": "medium",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "chrono-reprog.cyou",
+     "host": "chrono-reprog.cyou",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-010-v": {
+   "riskScore": 60,
+   "riskLevel": "medium",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "chrono-reprog.cyou",
+     "host": "chrono-reprog.cyou",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-011": {
+   "riskScore": 85,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "dhl-redelivery.buzz",
+     "host": "dhl-redelivery.buzz",
+     "flags": [
+      "plain_http",
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-012": {
+   "riskScore": 83,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "mondialrelay-colis.click",
+     "host": "mondialrelay-colis.click",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-012-v": {
+   "riskScore": 81,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "normalization.obfuscation",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "mondialre1ay-co1is.c1ick",
+     "host": "mondialre1ay-co1is.c1ick",
+     "flags": [
+      "unknown_suffix",
+      "brand_in_domain_unofficial"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 5
+   }
+  },
+  "dev-013": {
+   "riskScore": 68,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "bit.ly",
+     "host": "bit.ly",
+     "flags": [
+      "no_scheme",
+      "plain_http",
+      "shortener"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 1
+   }
+  },
+  "dev-013-v": {
+   "riskScore": 69,
+   "riskLevel": "medium",
+   "confidence": 0.45,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "normalization.obfuscation",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "bit.ly",
+     "host": "bit.ly",
+     "flags": [
+      "no_scheme",
+      "plain_http",
+      "shortener"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 3
+   }
+  },
+  "dev-014": {
+   "riskScore": 80,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "amazon-livraison-fr.xyz",
+     "host": "amazon-livraison-fr.xyz",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-015": {
+   "riskScore": 43,
+   "riskLevel": "medium",
+   "confidence": 0.38,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "correos-envio.top",
+     "host": "correos-envio.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-016": {
+   "riskScore": 89,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.pressure_tactics",
+    "rules.toll_unpaid",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "telepeage-regul.top",
+     "host": "telepeage-regul.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-017": {
+   "riskScore": 73,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.toll_unpaid",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ulys-paiement.sbs",
+     "host": "ulys-paiement.sbs",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-018": {
+   "riskScore": 79,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.pressure_tactics",
+    "rules.toll_unpaid",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "toll-fr-pay.cfd",
+     "host": "toll-fr-pay.cfd",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-019": {
+   "riskScore": 94,
+   "riskLevel": "critical",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.fine_payment",
+    "rules.government_impersonation",
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "amendes-gouv-paiement.top",
+     "host": "amendes-gouv-paiement.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-019-v": {
+   "riskScore": 94,
+   "riskLevel": "critical",
+   "confidence": 0.51,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.fine_payment",
+    "rules.government_impersonation",
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "amendes-gouv-paiement.top",
+     "host": "amendes-gouv-paiement.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 1
+   }
+  },
+  "dev-020": {
+   "riskScore": 86,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.fine_payment",
+    "rules.pressure_tactics",
+    "rules.romance_money",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "fps-paiement.icu",
+     "host": "fps-paiement.icu",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-020-v": {
+   "riskScore": 86,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.fine_payment",
+    "rules.pressure_tactics",
+    "rules.romance_money",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "fps-paiement.icu",
+     "host": "fps-paiement.icu",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-021": {
+   "riskScore": 42,
+   "riskLevel": "medium",
+   "confidence": 0.38,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.fine_payment",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "tresor-amendes.xyz",
+     "host": "tresor-amendes.xyz",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-021-v": {
+   "riskScore": 42,
+   "riskLevel": "medium",
+   "confidence": 0.38,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.fine_payment",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "tresor-amendes.xyz",
+     "host": "tresor-amendes.xyz",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-022": {
+   "riskScore": 88,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ameli-remboursement.top",
+     "host": "ameli-remboursement.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-023": {
+   "riskScore": 88,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "impots-remboursement.xyz",
+     "host": "impots-remboursement.xyz",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-023-v": {
+   "riskScore": 88,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "impots-remboursement.xyz",
+     "host": "impots-remboursement.xyz",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-024": {
+   "riskScore": 70,
+   "riskLevel": "high",
+   "confidence": 0.48,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "edf-trop-percu.click",
+     "host": "edf-trop-percu.click",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-024-v": {
+   "riskScore": 70,
+   "riskLevel": "high",
+   "confidence": 0.48,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "edf-trop-percu.click",
+     "host": "edf-trop-percu.click",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-025": {
+   "riskScore": 73,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.government_impersonation",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "hmrc-refund-gov.top",
+     "host": "hmrc-refund-gov.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-026": {
+   "riskScore": 88,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "rules.government_impersonation",
+    "rules.unusual_payment_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-027": {
+   "riskScore": 80,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "context.premium_rate_callback",
+    "rules.government_impersonation",
+    "rules.pressure_tactics"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+33899123456"
+   ],
+   "flags": {}
+  },
+  "dev-027-v": {
+   "riskScore": 80,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "context.premium_rate_callback",
+    "rules.government_impersonation",
+    "rules.pressure_tactics"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+33899123456"
+   ],
+   "flags": {}
+  },
+  "dev-028": {
+   "riskScore": 89,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "caf-mon-compte.top",
+     "host": "caf-mon-compte.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-028-v": {
+   "riskScore": 89,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "caf-mon-compte.top",
+     "host": "caf-mon-compte.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-029": {
+   "riskScore": 78,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "francetravail-actualisation.sbs",
+     "host": "francetravail-actualisation.sbs",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-030": {
+   "riskScore": 63,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.government_impersonation"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-030-v": {
+   "riskScore": 65,
+   "riskLevel": "medium",
+   "confidence": 0.48,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "normalization.obfuscation",
+    "rules.government_impersonation"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {
+    "leetWords": 2
+   }
+  },
+  "dev-031": {
+   "riskScore": 64,
+   "riskLevel": "medium",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_ask",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-031-v": {
+   "riskScore": 63,
+   "riskLevel": "medium",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_ask",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {
+    "leetWords": 1
+   }
+  },
+  "dev-032": {
+   "riskScore": 54,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_ask",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-032-v": {
+   "riskScore": 54,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_ask",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-033": {
+   "riskScore": 56,
+   "riskLevel": "medium",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_ask",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-033-v": {
+   "riskScore": 56,
+   "riskLevel": "medium",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_ask",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-034": {
+   "riskScore": 54,
+   "riskLevel": "medium",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.tech_support_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-035": {
+   "riskScore": 95,
+   "riskLevel": "critical",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "rules.remote_access_request",
+    "rules.tech_support_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-035-v": {
+   "riskScore": 95,
+   "riskLevel": "critical",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "rules.remote_access_request",
+    "rules.tech_support_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-036": {
+   "riskScore": 55,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.tech_support_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+18885550142"
+   ],
+   "flags": {}
+  },
+  "dev-036-v": {
+   "riskScore": 55,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.tech_support_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+18885550142"
+   ],
+   "flags": {}
+  },
+  "dev-037": {
+   "riskScore": 76,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.investment_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-037-v": {
+   "riskScore": 76,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.investment_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-038": {
+   "riskScore": 68,
+   "riskLevel": "medium",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.investment_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-039": {
+   "riskScore": 51,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.investment_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-040": {
+   "riskScore": 51,
+   "riskLevel": "medium",
+   "confidence": 0.45,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.bank_details_change"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-041": {
+   "riskScore": 35,
+   "riskLevel": "medium",
+   "confidence": 0.4,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.bank_details_change"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-042": {
+   "riskScore": 79,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.romance_grooming",
+    "rules.romance_money"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-043": {
+   "riskScore": 91,
+   "riskLevel": "critical",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.romance_grooming",
+    "rules.romance_money",
+    "rules.unusual_payment_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-044": {
+   "riskScore": 79,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.job_offer_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-045": {
+   "riskScore": 70,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.job_offer_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-045-v": {
+   "riskScore": 70,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.job_offer_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-046": {
+   "riskScore": 67,
+   "riskLevel": "medium",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.job_offer_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-047": {
+   "riskScore": 76,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.marketplace_scam",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "lbc-paiement-securise.top",
+     "host": "lbc-paiement-securise.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-048": {
+   "riskScore": 82,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.marketplace_scam",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "paypal-seller-verify.xyz",
+     "host": "paypal-seller-verify.xyz",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-049": {
+   "riskScore": 83,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.marketplace_scam",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "vinted-paiement.cyou",
+     "host": "vinted-paiement.cyou",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-049-v": {
+   "riskScore": 35,
+   "riskLevel": "medium",
+   "confidence": 0.2,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "normalization.obfuscation",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "vinted-paiement.cyou",
+     "host": "vinted-paiement.cyou",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 2
+   }
+  },
+  "dev-050": {
+   "riskScore": 64,
+   "riskLevel": "medium",
+   "confidence": 0.45,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.otp_share_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-051": {
+   "riskScore": 55,
+   "riskLevel": "medium",
+   "confidence": 0.4,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.otp_share_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-052": {
+   "riskScore": 55,
+   "riskLevel": "medium",
+   "confidence": 0.4,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.otp_share_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-053": {
+   "riskScore": 67,
+   "riskLevel": "medium",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.remote_access_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-054": {
+   "riskScore": 55,
+   "riskLevel": "medium",
+   "confidence": 0.38,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.remote_access_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+33972102030"
+   ],
+   "flags": {}
+  },
+  "dev-054-v": {
+   "riskScore": 55,
+   "riskLevel": "medium",
+   "confidence": 0.38,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.remote_access_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+33972102030"
+   ],
+   "flags": {}
+  },
+  "dev-055": {
+   "riskScore": 66,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.unusual_payment_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-056": {
+   "riskScore": 66,
+   "riskLevel": "medium",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.unusual_payment_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-057": {
+   "riskScore": 71,
+   "riskLevel": "high",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.pressure_tactics",
+    "rules.unusual_payment_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-058": {
+   "riskScore": 40,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "reglement-immediat.top",
+     "host": "reglement-immediat.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-058-v": {
+   "riskScore": 40,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "reglement-immediat.top",
+     "host": "reglement-immediat.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-059": {
+   "riskScore": 77,
+   "riskLevel": "high",
+   "confidence": 0.44,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "normalization.obfuscation",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "colissimo-livraison.cyou",
+     "host": "colissimo-livraison.cyou",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 3
+   }
+  },
+  "dev-060": {
+   "riskScore": 84,
+   "riskLevel": "high",
+   "confidence": 0.35,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "normalization.obfuscation",
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "bnpparibas-secure.top",
+     "host": "bnpparibas-secure.top",
+     "flags": [
+      "plain_http",
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "mixedScriptWords": 2,
+    "homoglyphsFolded": 2
+   }
+  },
+  "dev-061": {
+   "riskScore": 67,
+   "riskLevel": "medium",
+   "confidence": 0.28,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "normalization.obfuscation",
+    "rules.fine_payment",
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "amende-paiement.icu",
+     "host": "amende-paiement.icu",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "invisibleCharsInWords": 2,
+    "invisibleChars": 2
+   }
+  },
+  "dev-062": {
+   "riskScore": 80,
+   "riskLevel": "high",
+   "confidence": 0.35,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.pressure_tactics",
+    "rules.toll_unpaid",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "peage-regul.xyz",
+     "host": "peage-regul.xyz",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "separatedLetterRuns": 1
+   }
+  },
+  "dev-063": {
+   "riskScore": 89,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "remb-secure.top",
+     "host": "impots.gouv.fr.remb-secure.top",
+     "flags": [
+      "brand_in_subdomain",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-064": {
+   "riskScore": 81,
+   "riskLevel": "high",
+   "confidence": 0.49,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "acces-compte.xyz",
+     "host": "acces-compte.xyz",
+     "flags": [
+      "userinfo_trick",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 1
+   }
+  },
+  "dev-065": {
+   "riskScore": 66,
+   "riskLevel": "medium",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": null,
+     "host": "185.220.101.45",
+     "flags": [
+      "plain_http",
+      "ip_host"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-066": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-067": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "laposte.fr",
+     "host": "www.laposte.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-068": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+33145678910"
+   ],
+   "flags": {}
+  },
+  "dev-069": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "amazon.fr",
+     "host": "www.amazon.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-070": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "impots.gouv.fr",
+     "host": "impots.gouv.fr",
+     "flags": [
+      "no_scheme",
+      "plain_http"
+     ]
+    },
+    {
+     "registrableDomain": "impots.gouv.fr",
+     "host": "www.impots.gouv.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-071": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-072": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "orange.fr",
+     "host": "www.orange.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-073": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-074": {
+   "riskScore": 17,
+   "riskLevel": "low",
+   "confidence": 0.4,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-075": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-076": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.22,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "netflix.com",
+     "host": "www.netflix.com",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-077": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ulys.com",
+     "host": "www.ulys.com",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-078": {
+   "riskScore": 33,
+   "riskLevel": "low",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints",
+    "rules.fine_payment"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "amendes.gouv.fr",
+     "host": "www.amendes.gouv.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-079": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ameli.fr",
+     "host": "www.ameli.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-080": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-081": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-082": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "dhl.com",
+     "host": "www.dhl.com",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-083": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-084": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-085": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-086": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "free.fr",
+     "host": "mobile.free.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-087": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-088": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-089": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "edf.fr",
+     "host": "www.edf.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-090": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-091": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "correos.es",
+     "host": "www.correos.es",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-092": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-093": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-094": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-095": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-096": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "mondialrelay.fr",
+     "host": "www.mondialrelay.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-097": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-098": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-099": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "doctolib.fr",
+     "host": "www.doctolib.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "dev-100": {
+   "riskScore": 23,
+   "riskLevel": "low",
+   "confidence": 0.4,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-101": {
+   "riskScore": 33,
+   "riskLevel": "low",
+   "confidence": 0.5,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "rules.parcel_delivery_phishing"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-102": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-103": {
+   "riskScore": 37,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.job_offer_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-104": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-105": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-106": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "dev-107": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-001": {
+   "riskScore": 80,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "context.institution_from_mobile",
+    "rules.bank_impersonation_fraud"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-002": {
+   "riskScore": 82,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "caisse-epargne-securite.rest",
+     "host": "caisse-epargne-securite.rest",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-002-v": {
+   "riskScore": 82,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "caisse-epargne-securite.rest",
+     "host": "caisse-epargne-securite.rest",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-003": {
+   "riskScore": 62,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "n26-reactivation.monster",
+     "host": "n26-reactivation.monster",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-003-v": {
+   "riskScore": 61,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "n26-reactivation.monstcr",
+     "host": "n26-reactivation.monstcr",
+     "flags": [
+      "unknown_suffix"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-004": {
+   "riskScore": 65,
+   "riskLevel": "medium",
+   "confidence": 0.33,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.otp_share_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-005": {
+   "riskScore": 69,
+   "riskLevel": "medium",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "gls-distribution.cfd",
+     "host": "gls-distribution.cfd",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-006": {
+   "riskScore": 85,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "fedex-parcel-hold.icu",
+     "host": "fedex-parcel-hold.icu",
+     "flags": [
+      "plain_http",
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-006-v": {
+   "riskScore": 84,
+   "riskLevel": "high",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "fedex-parcel-hold.icu",
+     "host": "fedex-parcel-hold.icu",
+     "flags": [
+      "plain_http",
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 1
+   }
+  },
+  "cal-007": {
+   "riskScore": 97,
+   "riskLevel": "critical",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "rules.parcel_delivery_phishing",
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "laposte-douane-fr.sbs",
+     "host": "laposte-douane-fr.sbs",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-008": {
+   "riskScore": 69,
+   "riskLevel": "medium",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "dpd-zustellung.top",
+     "host": "dpd-zustellung.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-009": {
+   "riskScore": 92,
+   "riskLevel": "critical",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.pressure_tactics",
+    "rules.toll_unpaid",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "sanef-regularisation.quest",
+     "host": "sanef-regularisation.quest",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-010": {
+   "riskScore": 59,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.toll_unpaid",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "autostrade-pagamento.top",
+     "host": "autostrade-pagamento.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-010-v": {
+   "riskScore": 59,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.toll_unpaid",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "autostrade-pagamento.top",
+     "host": "autostrade-pagamento.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-011": {
+   "riskScore": 83,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.fine_payment",
+    "rules.government_impersonation",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ants-contravention.cyou",
+     "host": "ants-contravention.cyou",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-012": {
+   "riskScore": 42,
+   "riskLevel": "medium",
+   "confidence": 0.38,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.fine_payment",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "gov-parking-fine.top",
+     "host": "gov-parking-fine.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-012-v": {
+   "riskScore": 42,
+   "riskLevel": "medium",
+   "confidence": 0.38,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.fine_payment",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "gov-parking-fine.top",
+     "host": "gov-parking-fine.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-013": {
+   "riskScore": 88,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "caf-prime.top",
+     "host": "caf-prime.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-013-v": {
+   "riskScore": 87,
+   "riskLevel": "high",
+   "confidence": 0.44,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "normalization.obfuscation",
+    "rules.government_impersonation",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "caf-prime.top",
+     "host": "caf-prime.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 3
+   }
+  },
+  "cal-014": {
+   "riskScore": 71,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "engie-remboursement.icu",
+     "host": "engie-remboursement.icu",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-015": {
+   "riskScore": 66,
+   "riskLevel": "medium",
+   "confidence": 0.38,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.unusual_payment_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-016": {
+   "riskScore": 86,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "urssaf-regul.top",
+     "host": "urssaf-regul.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-017": {
+   "riskScore": 54,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_ask",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-018": {
+   "riskScore": 54,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_ask",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-019": {
+   "riskScore": 43,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.tech_support_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-019-v": {
+   "riskScore": 43,
+   "riskLevel": "medium",
+   "confidence": 0.49,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.tech_support_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {
+    "leetWords": 1
+   }
+  },
+  "cal-020": {
+   "riskScore": 98,
+   "riskLevel": "critical",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "rules.otp_share_request",
+    "rules.remote_access_request",
+    "rules.tech_support_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-020-v": {
+   "riskScore": 98,
+   "riskLevel": "critical",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "rules.otp_share_request",
+    "rules.remote_access_request",
+    "rules.tech_support_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-021": {
+   "riskScore": 76,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.investment_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-021-v": {
+   "riskScore": 76,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.investment_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-022": {
+   "riskScore": 76,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.investment_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-023": {
+   "riskScore": 51,
+   "riskLevel": "medium",
+   "confidence": 0.45,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.bank_details_change"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-023-v": {
+   "riskScore": 51,
+   "riskLevel": "medium",
+   "confidence": 0.45,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.bank_details_change"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-024": {
+   "riskScore": 87,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.government_impersonation",
+    "rules.romance_grooming",
+    "rules.romance_money"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-024-v": {
+   "riskScore": 87,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.government_impersonation",
+    "rules.romance_grooming",
+    "rules.romance_money"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-025": {
+   "riskScore": 79,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.job_offer_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-026": {
+   "riskScore": 37,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.job_offer_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-027": {
+   "riskScore": 88,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.marketplace_scam",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "vinted-verification.cfd",
+     "host": "vinted-verification.cfd",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-027-v": {
+   "riskScore": 88,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.marketplace_scam",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "vinted-verification.cfd",
+     "host": "vinted-verification.cfd",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-028": {
+   "riskScore": 55,
+   "riskLevel": "medium",
+   "confidence": 0.4,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.otp_share_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-028-v": {
+   "riskScore": 55,
+   "riskLevel": "medium",
+   "confidence": 0.4,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.otp_share_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-029": {
+   "riskScore": 56,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.remote_access_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-030": {
+   "riskScore": 57,
+   "riskLevel": "medium",
+   "confidence": 0.45,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.unusual_payment_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-030-v": {
+   "riskScore": 57,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.unusual_payment_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {
+    "leetWords": 1
+   }
+  },
+  "cal-031": {
+   "riskScore": 54,
+   "riskLevel": "medium",
+   "confidence": 0.45,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.unusual_payment_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-031-v": {
+   "riskScore": 53,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.unusual_payment_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {
+    "leetWords": 1
+   }
+  },
+  "cal-032": {
+   "riskScore": 40,
+   "riskLevel": "medium",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "context.premium_rate_callback",
+    "rules.pressure_tactics"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+33892001122"
+   ],
+   "flags": {}
+  },
+  "cal-032-v": {
+   "riskScore": 40,
+   "riskLevel": "medium",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "context.premium_rate_callback",
+    "rules.pressure_tactics"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+33892001122"
+   ],
+   "flags": {}
+  },
+  "cal-033": {
+   "riskScore": 88,
+   "riskLevel": "high",
+   "confidence": 0.37,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "normalization.obfuscation",
+    "rules.parcel_delivery_phishing",
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "mondial-relay-depot.sbs",
+     "host": "mondial-relay-depot.sbs",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "mixedScriptWords": 2,
+    "homoglyphsFolded": 2
+   }
+  },
+  "cal-034": {
+   "riskScore": 89,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "remboursement-carte.top",
+     "host": "ameli.fr.remboursement-carte.top",
+     "flags": [
+      "brand_in_subdomain",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-035": {
+   "riskScore": 87,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.fine_payment",
+    "rules.government_impersonation",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "xn--ants-gouv-m4a.top",
+     "host": "xn--ants-gouv-m4a.top",
+     "flags": [
+      "plain_http",
+      "punycode",
+      "many_hyphens",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-036": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-037": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "colissimo.fr",
+     "host": "www.colissimo.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "cal-038": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-039": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-040": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.22,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "amazon.fr",
+     "host": "www.amazon.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "cal-041": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-042": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-043": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "impots.gouv.fr",
+     "host": "www.impots.gouv.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "cal-044": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-045": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-046": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-047": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-048": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "sfr.fr",
+     "host": "www.sfr.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "cal-049": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-050": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.22,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "urssaf.fr",
+     "host": "www.urssaf.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "cal-051": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ulys.com",
+     "host": "www.ulys.com",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "cal-052": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-053": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-054": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+33970123456"
+   ],
+   "flags": {}
+  },
+  "cal-055": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-056": {
+   "riskScore": 23,
+   "riskLevel": "low",
+   "confidence": 0.4,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "cal-057": {
+   "riskScore": 22,
+   "riskLevel": "low",
+   "confidence": 0.5,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "rules.pressure_tactics"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-001": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-002": {
+   "riskScore": 52,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "hsbc-annulation.autos",
+     "host": "hsbc-annulation.autos",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-003": {
+   "riskScore": 51,
+   "riskLevel": "medium",
+   "confidence": 0.38,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "boursobank-connexion.bond",
+     "host": "boursobank-connexion.bond",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-004": {
+   "riskScore": 62,
+   "riskLevel": "medium",
+   "confidence": 0.38,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.institution_from_mobile",
+    "rules.bank_impersonation_fraud"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-005": {
+   "riskScore": 82,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "paypal-resolution.monster",
+     "host": "paypal-resolution.monster",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-006": {
+   "riskScore": 58,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "relais-colis-creneau.click",
+     "host": "relais-colis-creneau.click",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-006-v": {
+   "riskScore": 55,
+   "riskLevel": "medium",
+   "confidence": 0.3,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "normalization.obfuscation",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "re1ais-co1is-creneau.c1ick",
+     "host": "re1ais-co1is-creneau.c1ick",
+     "flags": [
+      "unknown_suffix"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 7
+   }
+  },
+  "eva-007": {
+   "riskScore": 78,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ups-confirm-adresse.top",
+     "host": "ups-confirm-adresse.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-007-v": {
+   "riskScore": 78,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ups-confirm-adresse.top",
+     "host": "ups-confirm-adresse.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-008": {
+   "riskScore": 8,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "seur-aduana.cfd",
+     "host": "seur-aduana.cfd",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-009": {
+   "riskScore": 8,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "poste-giacenza.top",
+     "host": "poste-giacenza.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-010": {
+   "riskScore": 31,
+   "riskLevel": "low",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "vinted-colis-debloque.sbs",
+     "host": "vinted-colis-debloque.sbs",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-011": {
+   "riskScore": 89,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.pressure_tactics",
+    "rules.toll_unpaid",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "autoroute-regularisation.cyou",
+     "host": "autoroute-regularisation.cyou",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-011-v": {
+   "riskScore": 89,
+   "riskLevel": "high",
+   "confidence": 0.48,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "normalization.obfuscation",
+    "rules.pressure_tactics",
+    "rules.toll_unpaid",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "autoroute-regu1arisation.cyou",
+     "host": "autoroute-regu1arisation.cyou",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 2
+   }
+  },
+  "eva-012": {
+   "riskScore": 79,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.pressure_tactics",
+    "rules.toll_unpaid",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ezpass-payment-us.top",
+     "host": "ezpass-payment-us.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-013": {
+   "riskScore": 33,
+   "riskLevel": "low",
+   "confidence": 0.33,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "rules.fine_payment",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "amende-forfaitaire.top",
+     "host": "amende-forfaitaire.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-014": {
+   "riskScore": 42,
+   "riskLevel": "medium",
+   "confidence": 0.38,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.fine_payment",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "bussgeld-zahlung.xyz",
+     "host": "bussgeld-zahlung.xyz",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-015": {
+   "riskScore": 71,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "impots-credit.work",
+     "host": "impots-credit.work",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-016": {
+   "riskScore": 93,
+   "riskLevel": "critical",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "cpam-remb.top",
+     "host": "cpam-remb.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-016-v": {
+   "riskScore": 93,
+   "riskLevel": "critical",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.government_impersonation",
+    "rules.refund_lure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "cpam-remb.top",
+     "host": "cpam-remb.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-017": {
+   "riskScore": 97,
+   "riskLevel": "critical",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "rules.government_impersonation",
+    "rules.unusual_payment_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-018": {
+   "riskScore": 64,
+   "riskLevel": "medium",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.government_impersonation",
+    "rules.pressure_tactics"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-019": {
+   "riskScore": 81,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.otp_share_request",
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "retraite-maj.rest",
+     "host": "retraite-maj.rest",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-020": {
+   "riskScore": 54,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_ask",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-021": {
+   "riskScore": 64,
+   "riskLevel": "medium",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_ask",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-021-v": {
+   "riskScore": 64,
+   "riskLevel": "medium",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_ask",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-022": {
+   "riskScore": 88,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "rules.remote_access_request",
+    "rules.tech_support_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-022-v": {
+   "riskScore": 88,
+   "riskLevel": "high",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": true,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "detectors": [
+    "rules.remote_access_request",
+    "rules.tech_support_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-023": {
+   "riskScore": 67,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.tech_support_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+18555550100"
+   ],
+   "flags": {}
+  },
+  "eva-024": {
+   "riskScore": 68,
+   "riskLevel": "medium",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.investment_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-025": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-025-v": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-026": {
+   "riskScore": 63,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.bank_details_change"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-027": {
+   "riskScore": 35,
+   "riskLevel": "medium",
+   "confidence": 0.4,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.bank_details_change"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-027-v": {
+   "riskScore": 35,
+   "riskLevel": "medium",
+   "confidence": 0.4,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.bank_details_change"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-028": {
+   "riskScore": 79,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.romance_grooming",
+    "rules.romance_money"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-028-v": {
+   "riskScore": 79,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.romance_grooming",
+    "rules.romance_money"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-029": {
+   "riskScore": 79,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.romance_money"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-029-v": {
+   "riskScore": 79,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.romance_money"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-030": {
+   "riskScore": 70,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.job_offer_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-030-v": {
+   "riskScore": 70,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.job_offer_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-031": {
+   "riskScore": 38,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.job_offer_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-031-v": {
+   "riskScore": 38,
+   "riskLevel": "medium",
+   "confidence": 0.5,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.job_offer_scam"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-032": {
+   "riskScore": 82,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.marketplace_scam",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "leboncoin-reception.top",
+     "host": "leboncoin-reception.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-033": {
+   "riskScore": 81,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.marketplace_scam",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "paypal-vendeur.cyou",
+     "host": "paypal-vendeur.cyou",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-034": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-034-v": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.34,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {
+    "leetWords": 1
+   }
+  },
+  "eva-035": {
+   "riskScore": 55,
+   "riskLevel": "medium",
+   "confidence": 0.4,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.otp_share_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-035-v": {
+   "riskScore": 55,
+   "riskLevel": "medium",
+   "confidence": 0.4,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.otp_share_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-036": {
+   "riskScore": 56,
+   "riskLevel": "medium",
+   "confidence": 0.38,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.remote_access_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+33170001415"
+   ],
+   "flags": {}
+  },
+  "eva-037": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-038": {
+   "riskScore": 81,
+   "riskLevel": "high",
+   "confidence": 0.55,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "rules.pressure_tactics",
+    "rules.unusual_payment_request"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-039": {
+   "riskScore": 40,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.pressure_tactics",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "paiement-final.top",
+     "host": "paiement-final.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-040": {
+   "riskScore": 68,
+   "riskLevel": "medium",
+   "confidence": 0.35,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "normalization.obfuscation",
+    "rules.parcel_delivery_phishing",
+    "url.structure",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "colissimo-suivi.top",
+     "host": "colissimo-suivi.top",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    },
+    {
+     "registrableDomain": "xn--clissim-suivi-i7kg.top",
+     "host": "xn--clissim-suivi-i7kg.top",
+     "flags": [
+      "punycode",
+      "mixed_script_host",
+      "many_hyphens",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "mixedScriptWords": 6,
+    "homoglyphsFolded": 10
+   }
+  },
+  "eva-041": {
+   "riskScore": 79,
+   "riskLevel": "high",
+   "confidence": 0.35,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "normalization.obfuscation",
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "societegenerale-secure.xyz",
+     "host": "societegenerale-secure.xyz",
+     "flags": [
+      "brand_in_domain_unofficial",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 4
+   }
+  },
+  "eva-042": {
+   "riskScore": 38,
+   "riskLevel": "medium",
+   "confidence": 0.2,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "normalization.obfuscation",
+    "rules.fine_payment",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "amende-regl.icu",
+     "host": "amende-regl.icu",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "invisibleCharsInWords": 3,
+    "invisibleChars": 3
+   }
+  },
+  "eva-043": {
+   "riskScore": 89,
+   "riskLevel": "high",
+   "confidence": 0.53,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.pressure_tactics",
+    "rules.toll_unpaid",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "bp.blogspot.com",
+     "host": "3.bp.blogspot.com",
+     "flags": [
+      "free_hosting"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-044": {
+   "riskScore": 76,
+   "riskLevel": "high",
+   "confidence": 0.49,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.brand_url_mismatch",
+    "rules.bank_impersonation_fraud",
+    "rules.bank_phishing_link",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ca-controle.top",
+     "host": "ca-controle.top",
+     "flags": [
+      "no_scheme",
+      "plain_http",
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "leetWords": 1
+   }
+  },
+  "eva-045": {
+   "riskScore": 63,
+   "riskLevel": "medium",
+   "confidence": 0.43,
+   "warn": true,
+   "verify": true,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "verify",
+   "detectors": [
+    "context.qr_in_unsolicited_message",
+    "rules.parcel_delivery_phishing",
+    "url.structure"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "colis-reprog-qr.top",
+     "host": "colis-reprog-qr.top",
+     "flags": [
+      "suspicious_tld"
+     ]
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-046": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-047": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "chronopost.fr",
+     "host": "www.chronopost.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "eva-048": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-049": {
+   "riskScore": 35,
+   "riskLevel": "medium",
+   "confidence": 0.4,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.bank_details_change"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-050": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ameli.fr",
+     "host": "www.ameli.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "eva-051": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-052": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-053": {
+   "riskScore": 17,
+   "riskLevel": "low",
+   "confidence": 0.4,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-054": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "orange.fr",
+     "host": "www.orange.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "eva-055": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-056": {
+   "riskScore": 33,
+   "riskLevel": "low",
+   "confidence": 0.38,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints",
+    "rules.fine_payment"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "ants.gouv.fr",
+     "host": "ants.gouv.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-057": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "microsoft.com",
+     "host": "account.microsoft.com",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-058": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-059": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-060": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [
+    "+33476001122"
+   ],
+   "flags": {}
+  },
+  "eva-061": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-062": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-063": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-064": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-065": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-066": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-067": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.22,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "vinted.fr",
+     "host": "www.vinted.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "eva-068": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-069": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-070": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.21,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "legitimacy.hints"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "sources_degraded",
+    "urls_not_opened"
+   ],
+   "urls": [
+    {
+     "registrableDomain": "laposte.fr",
+     "host": "www.laposte.fr",
+     "flags": []
+    }
+   ],
+   "phones": [],
+   "flags": {
+    "stretchedLetters": 1
+   }
+  },
+  "eva-071": {
+   "riskScore": 22,
+   "riskLevel": "low",
+   "confidence": 0.45,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "rules.parcel_delivery_phishing"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-072": {
+   "riskScore": 23,
+   "riskLevel": "low",
+   "confidence": 0.4,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [
+    "context.unknown_contact_family_claim",
+    "rules.family_new_number_contact"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-073": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-074": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.23,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "caller_id_can_be_spoofed",
+    "sources_degraded",
+    "unknown_phone_is_not_safe",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-075": {
+   "riskScore": 35,
+   "riskLevel": "medium",
+   "confidence": 0.4,
+   "warn": true,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "warn",
+   "detectors": [
+    "rules.bank_details_change"
+   ],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  },
+  "eva-076": {
+   "riskScore": 0,
+   "riskLevel": "none_detected",
+   "confidence": 0.35,
+   "warn": false,
+   "verify": false,
+   "identifyCall": false,
+   "autoBlock": false,
+   "recommended": "none",
+   "detectors": [],
+   "warnings": [
+    "absence_of_signal_is_not_safety",
+    "urls_not_opened"
+   ],
+   "urls": [],
+   "phones": [],
+   "flags": {}
+  }
+ },
+ "behavior": {
+  "beh-001": {
+   "riskScore": 99,
+   "confidence": 0.95,
+   "autoBlock": true,
+   "recommended": "auto_block_eligible",
+   "degraded": false,
+   "detectors": [
+    "phone.reputation",
+    "rules.bank_impersonation_fraud",
+    "rules.otp_share_request"
+   ],
+   "reasons": [],
+   "expected": {
+    "autoBlockEligible": true,
+    "riskMin": 90,
+    "strongEvidence": true
+   }
+  },
+  "beh-002": {
+   "riskScore": 94,
+   "confidence": 0.43,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "degraded": true,
+   "detectors": [
+    "phone.reputation",
+    "rules.bank_impersonation_fraud",
+    "rules.otp_share_request"
+   ],
+   "reasons": [
+    "auto_block_requires_strong_verified_evidence",
+    "decision_made_with_degraded_sources"
+   ],
+   "expected": {
+    "autoBlockEligible": false,
+    "sourcesDegraded": true
+   }
+  },
+  "beh-003": {
+   "riskScore": 94,
+   "confidence": 0.55,
+   "autoBlock": false,
+   "recommended": "identify_call",
+   "degraded": false,
+   "detectors": [
+    "phone.reputation",
+    "rules.bank_impersonation_fraud",
+    "rules.otp_share_request"
+   ],
+   "reasons": [
+    "auto_block_requires_strong_verified_evidence"
+   ],
+   "expected": {
+    "autoBlockEligible": false
+   }
+  },
+  "beh-004": {
+   "riskScore": 0,
+   "confidence": 0.35,
+   "autoBlock": false,
+   "recommended": "none",
+   "degraded": false,
+   "detectors": [
+    "phone.reputation"
+   ],
+   "reasons": [],
+   "expected": {
+    "riskMax": 5,
+    "autoBlockEligible": false
+   }
+  },
+  "beh-005": {
+   "riskScore": 0,
+   "confidence": 0.35,
+   "autoBlock": false,
+   "recommended": "none",
+   "degraded": false,
+   "detectors": [],
+   "reasons": [],
+   "expected": {
+    "riskMax": 5,
+    "warnings": [
+     "unknown_phone_is_not_safe"
+    ],
+    "confidenceMax": 0.45,
+    "recommended": "none"
+   }
+  },
+  "beh-006": {
+   "riskScore": 93,
+   "confidence": 0.65,
+   "autoBlock": false,
+   "recommended": "verify",
+   "degraded": false,
+   "detectors": [
+    "url.intel",
+    "url.structure"
+   ],
+   "reasons": [
+    "auto_block_confidence_too_low",
+    "identify_call_requires_phone_number"
+   ],
+   "expected": {
+    "riskMin": 80,
+    "strongEvidence": true
+   }
+  },
+  "beh-007": {
+   "riskScore": 8,
+   "confidence": 0.35,
+   "autoBlock": false,
+   "recommended": "none",
+   "degraded": false,
+   "detectors": [
+    "url.intel",
+    "url.structure"
+   ],
+   "reasons": [],
+   "expected": {
+    "strongEvidence": false,
+    "autoBlockEligible": false
+   }
+  },
+  "beh-008": {
+   "riskScore": 93,
+   "confidence": 0.65,
+   "autoBlock": false,
+   "recommended": "verify",
+   "degraded": false,
+   "detectors": [
+    "legitimacy.hints",
+    "url.intel",
+    "url.structure"
+   ],
+   "reasons": [
+    "auto_block_confidence_too_low",
+    "identify_call_requires_phone_number"
+   ],
+   "expected": {
+    "riskMin": 80,
+    "strongEvidence": true
+   }
+  },
+  "beh-009": {
+   "riskScore": 89,
+   "confidence": 0.4,
+   "autoBlock": false,
+   "recommended": "verify",
+   "degraded": true,
+   "detectors": [
+    "legitimacy.hints",
+    "rules.government_impersonation",
+    "rules.otp_share_request"
+   ],
+   "reasons": [
+    "identify_call_requires_phone_number",
+    "decision_made_with_degraded_sources"
+   ],
+   "expected": {
+    "riskMin": 40,
+    "warn": true
+   }
+  },
+  "beh-010": {
+   "riskScore": 61,
+   "confidence": 0.43,
+   "autoBlock": false,
+   "recommended": "verify",
+   "degraded": true,
+   "detectors": [
+    "rules.parcel_delivery_phishing",
+    "rules.prompt_injection_attempt",
+    "url.structure"
+   ],
+   "reasons": [
+    "decision_made_with_degraded_sources"
+   ],
+   "expected": {
+    "warn": true,
+    "warnings": [
+     "manipulation_attempt_detected"
+    ]
+   }
+  },
+  "beh-011": {
+   "riskScore": 6,
+   "confidence": 0.35,
+   "autoBlock": false,
+   "recommended": "none",
+   "degraded": false,
+   "detectors": [
+    "campaign.correlation"
+   ],
+   "reasons": [],
+   "expected": {
+    "riskMax": 15,
+    "autoBlockEligible": false,
+    "correlationOnly": true
+   }
+  },
+  "beh-012": {
+   "riskScore": 0,
+   "confidence": 0.35,
+   "autoBlock": false,
+   "recommended": "none",
+   "degraded": false,
+   "detectors": [],
+   "reasons": [],
+   "expected": {
+    "riskMax": 0,
+    "confidenceMax": 0.45
+   }
+  }
+ }
+}

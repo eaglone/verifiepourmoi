@@ -172,15 +172,20 @@ struct AnalysisSummaryView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            RiskLevelCard(level: result.level, score: result.score)
+            if let report = result.v2 {
+                // Moteur V2 : risque, confiance, preuves, sources et limites.
+                V2ReportView(report: report)
+            } else {
+                RiskLevelCard(level: result.level, score: result.score)
 
-            Text(result.explanation)
-                .font(.body)
-            Text(ResultDisclaimer.estimate)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+                Text(result.explanation)
+                    .font(.body)
+                Text(ResultDisclaimer.estimate)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
 
-            if !result.signals.isEmpty {
+            if result.v2 == nil, !result.signals.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Éléments détectés").font(.title3.bold())
                     Card {

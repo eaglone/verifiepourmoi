@@ -75,6 +75,68 @@ nonisolated enum IDNA {
         return String(decoding: output, as: UTF8.self)
     }
 
+    /// Hôte lisible : décode les libellés « xn-- » (RFC 3492). Un libellé invalide reste tel quel.
+    static func toUnicode(_ host: String) -> String {
+        host.split(separator: ".", omittingEmptySubsequences: false).map { label -> String in
+            let lower = label.lowercased()
+            guard lower.hasPrefix("xn--"), let decoded = decode(String(lower.dropFirst(4))) else { return String(label) }
+            return decoded
+        }.joined(separator: ".")
+    }
+
+    /// Décodage de la RFC 3492 (sans le préfixe « xn-- »). Nil si la chaîne est invalide.
+    static func decode(_ input: String) -> String? {
+        let bytes = Array(input.utf8)
+        guard bytes.count <= 200, bytes.allSatisfy({ $0 < 128 }) else { return nil }
+        var output: [UInt32] = []
+        var start = 0
+        if let dash = bytes.lastIndex(of: UInt8(ascii: "-")) {
+            output = bytes[..<dash].map { UInt32($0) }
+            start = dash + 1
+        }
+        var n = initialN, i = 0, bias = initialBias
+        var index = start
+        while index < bytes.count {
+            let oldI = i
+            var w = 1
+            var k = base
+            while true {
+                guard index < bytes.count else { return nil }
+                let c = bytes[index]
+                index += 1
+                let digitValue: Int
+                switch c {
+                case 0x30...0x39: digitValue = Int(c) - 22
+                case 0x41...0x5A: digitValue = Int(c) - 0x41
+                case 0x61...0x7A: digitValue = Int(c) - 0x61
+                default: return nil
+                }
+                let (gain, overflow1) = digitValue.multipliedReportingOverflow(by: w)
+                let (sum, overflow2) = i.addingReportingOverflow(gain)
+                guard !overflow1, !overflow2 else { return nil }
+                i = sum
+                let t = k <= bias ? tMin : (k >= bias + tMax ? tMax : k - bias)
+                if digitValue < t { break }
+                let (nextW, overflow3) = w.multipliedReportingOverflow(by: base - t)
+                guard !overflow3 else { return nil }
+                w = nextW
+                k += base
+            }
+            bias = adapt(delta: i - oldI, points: output.count + 1, first: oldI == 0)
+            n += i / (output.count + 1)
+            i %= output.count + 1
+            guard n <= 0x10FFFF, Unicode.Scalar(UInt32(n)) != nil else { return nil }
+            output.insert(UInt32(n), at: i)
+            i += 1
+        }
+        var scalars = String.UnicodeScalarView()
+        for value in output {
+            guard let scalar = Unicode.Scalar(value) else { return nil }
+            scalars.append(scalar)
+        }
+        return String(scalars)
+    }
+
     private static func digit(_ value: Int) -> UInt8 {
         value < 26 ? UInt8(97 + value) : UInt8(22 + value) // 0-9 : 48 + (value - 26)
     }

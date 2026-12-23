@@ -85,7 +85,8 @@ final class AnalysisViewModel {
         do {
             let output = try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
             guard token == generation else { return }
-            text = output.text
+            // Les contenus de QR codes sont ajoutés au texte pour être analysés comme des liens ou du texte ordinaire.
+            text = ([output.text].filter { !$0.isEmpty } + output.qrPayloads.map { "QR : \($0)" }).joined(separator: "\n")
             inputType = .screenshot
             ocrConfidence = output.confidence
             state = .idle

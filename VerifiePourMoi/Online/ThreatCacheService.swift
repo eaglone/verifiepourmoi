@@ -150,4 +150,7 @@ actor ThreatCacheService {
     }
 
     func currentVersion() -> String? { snapshot?.version.raw }
+
+    /// Date de fin de validité de la liste installée (nil sans liste). Sert à indiquer la fraîcheur des données.
+    func currentExpiry() -> Date? { snapshot?.expiresAt }
 }

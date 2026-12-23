@@ -47,6 +47,27 @@ private struct AdFreeSection: View {
     }
 }
 
+/// Réglages du moteur d'analyse V2 (version de test) : mode d'affichage et envoi optionnel du texte au serveur.
+private struct EngineSection: View {
+    @AppStorage(V2Preferences.modeKey) private var mode = V2Preferences.Mode.v2.rawValue
+    @AppStorage(V2Preferences.remoteTextKey) private var remoteText = false
+
+    var body: some View {
+        Section {
+            Picker("Moteur affiché", selection: $mode) {
+                Text("V2").tag(V2Preferences.Mode.v2.rawValue)
+                Text("Actuel (v1)").tag(V2Preferences.Mode.v1.rawValue)
+                Text("Comparer (Shadow)").tag(V2Preferences.Mode.shadow.rawValue)
+            }
+            Toggle("Vérification complémentaire du texte par le serveur", isOn: $remoteText)
+        } header: {
+            Text("Moteur d’analyse (test)")
+        } footer: {
+            Text("En mode Comparer, le résultat de l’ancien moteur est affiché et les écarts avec V2 sont comptés sur l’appareil, sans conserver le contenu. L’envoi du texte au serveur est désactivé par défaut ; en cas d’échec réseau, le résultat local est conservé et indiqué comme non vérifié à distance.")
+        }
+    }
+}
+
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @AppStorage("automaticSave") private var automaticSave = false
@@ -67,6 +88,7 @@ struct SettingsView: View {
                         showingDeleteConfirmation = true
                     }
                 }
+                EngineSection()
                 AdFreeSection()
                 Section("À propos") {
                     NavigationLink("Informations légales et confidentialité") { LegalHubView() }

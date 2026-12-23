@@ -23,6 +23,8 @@ nonisolated struct OCRResult: Sendable, Equatable {
     /// Confiance moyenne de la reconnaissance (0…1), pondérée par la longueur des lignes.
     let confidence: Double
     let lineCount: Int
+    /// Contenus des codes QR détectés dans l'image (bornés). Un QR code peut cacher un lien invisible dans le texte.
+    var qrPayloads: [String] = []
 }
 
 /// Lecture de texte hors du MainActor.
@@ -102,6 +104,11 @@ actor OCRService {
 
     private final class RequestBox: @unchecked Sendable {
         let request = VNRecognizeTextRequest()
+        let barcodes: VNDetectBarcodesRequest = {
+            let request = VNDetectBarcodesRequest()
+            request.symbologies = [.qr, .microQR]
+            return request
+        }()
     }
 
     private static let urlLike = CompiledRegex(#"https?://|www\."#, options: [.caseInsensitive])
@@ -122,7 +129,7 @@ actor OCRService {
             try Task.checkCancellation()
             let handler = VNImageRequestHandler(cgImage: image, orientation: orientation, options: [:])
             do {
-                try handler.perform([request])
+                try handler.perform([request, box.barcodes])
             } catch {
                 if Task.isCancelled { throw CancellationError() }
                 throw OCRError.failed
@@ -146,7 +153,15 @@ actor OCRService {
             weightedConfidence += Double(chosen.confidence) * Double(chosen.string.count)
             totalLength += chosen.string.count
         }
-        guard !lines.isEmpty, totalLength > 0 else { throw OCRError.noText }
-        return OCRResult(text: lines.joined(separator: "\n"), confidence: weightedConfidence / Double(totalLength), lineCount: lines.count)
+        // Contenus QR : dédoublonnés, bornés en nombre et en taille.
+        var qr: [String] = []
+        for observation in box.barcodes.results ?? [] {
+            guard let payload = observation.payloadStringValue, !payload.isEmpty, payload.utf16.count <= 2048,
+                  !qr.contains(payload), qr.count < 5 else { continue }
+            qr.append(payload)
+        }
+        guard (!lines.isEmpty && totalLength > 0) || !qr.isEmpty else { throw OCRError.noText }
+        let confidence = totalLength > 0 ? weightedConfidence / Double(totalLength) : 1
+        return OCRResult(text: lines.joined(separator: "\n"), confidence: confidence, lineCount: lines.count, qrPayloads: qr)
     }
 }

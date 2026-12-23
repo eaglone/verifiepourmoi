@@ -38,6 +38,13 @@ nonisolated enum SharedCallData {
 
     /// Blocage des fraudes vérifiées : choix explicite de l'utilisateur, désactivé par défaut.
     /// Quand il est actif, iOS refuse les appels des numéros de `loadBlockedNumbers()` sans faire sonner l'iPhone.
+    /// Nombre de tranches (d'un million de numéros chacune) envoyées à l'extension. iOS refuse parfois la liste
+    /// complète : l'app réduit alors ce nombre jusqu'à ce que le système accepte le chargement.
+    static var telemarketingRangeCount: Int {
+        get { min(max(defaults?.object(forKey: "telemarketingRangeCount") as? Int ?? TelemarketingRanges.prefixes.count, 0), TelemarketingRanges.prefixes.count) }
+        set { defaults?.set(newValue, forKey: "telemarketingRangeCount") }
+    }
+
     static var blockVerifiedThreats: Bool {
         get { defaults?.object(forKey: blockVerifiedKey) as? Bool ?? false }
         set { defaults?.set(newValue, forKey: blockVerifiedKey) }
@@ -132,6 +139,7 @@ nonisolated enum SharedCallData {
     static func forEachIdentificationEntry(
         reported: [Int64],
         includeTelemarketingRanges: Bool,
+        rangeLimit: Int = Int.max,
         _ emit: (Int64, String) -> Void
     ) {
         let reported = normalized(reported)
@@ -151,7 +159,7 @@ nonisolated enum SharedCallData {
         }
 
         if includeTelemarketingRanges {
-            for range in TelemarketingRanges.internationalRanges {
+            for range in TelemarketingRanges.internationalRanges.prefix(max(rangeLimit, 0)) {
                 sendReported(below: range.lowerBound)
                 for number in range {
                     if next < reported.count, reported[next] == number {

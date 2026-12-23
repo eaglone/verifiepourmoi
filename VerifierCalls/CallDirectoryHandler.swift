@@ -41,7 +41,8 @@ final class CallDirectoryHandler: CXCallDirectoryProvider {
         var identificationCount = 0
         SharedCallData.forEachIdentificationEntry(
             reported: SharedCallData.loadReportedNumbers(),
-            includeTelemarketingRanges: SharedCallData.includeTelemarketingRanges
+            includeTelemarketingRanges: SharedCallData.includeTelemarketingRanges,
+            rangeLimit: SharedCallData.telemarketingRangeCount
         ) { number, label in
             context.addIdentificationEntry(withNextSequentialPhoneNumber: number, label: label)
             identificationCount += 1

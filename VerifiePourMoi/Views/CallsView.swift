@@ -29,6 +29,7 @@ final class CallDirectoryController {
         var data = Data()
         for number in SharedCallData.loadReportedNumbers() { withUnsafeBytes(of: number.bigEndian) { data.append(contentsOf: $0) } }
         data.append(SharedCallData.includeTelemarketingRanges ? 1 : 0)
+        data.append(UInt8(SharedCallData.telemarketingRangeCount))
         // La liste à bloquer ne compte que si le blocage est actif : sinon, ses changements ne doivent pas
         // déclencher un rechargement inutile de l'extension.
         data.append(SharedCallData.blockVerifiedThreats ? 1 : 0)
@@ -61,20 +62,32 @@ final class CallDirectoryController {
         guard SharedCallData.isAvailable, SharedCallData.appliedSignature != currentSignature() else { return }
         let enabled = try? await CXCallDirectoryManager.sharedInstance.enabledStatusForExtension(withIdentifier: extensionID)
         guard enabled == .enabled else { return }
-        let signature = currentSignature()
-        do {
-            try await CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: extensionID)
-            SharedCallData.appliedSignature = signature
-        } catch {
-            // Même repli que `reload()` : si le système n'arrive pas à charger les 12 millions de numéros,
-            // on les retire pour que les numéros signalés, eux, soient bien chargés.
-            let code = CXErrorCodeCallDirectoryManagerError.Code(rawValue: (error as NSError).code)
-            guard SharedCallData.includeTelemarketingRanges,
-                  code == .maximumEntriesExceeded || code == .loadingInterrupted else { return }
-            SharedCallData.includeTelemarketingRanges = false
-            let retry = currentSignature()
-            if (try? await CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: extensionID)) != nil {
-                SharedCallData.appliedSignature = retry
+        _ = try? await reloadWithFallback()
+    }
+
+    /// Charge la liste. Si iOS la refuse (trop longue ou chargement interrompu), le nombre de tranches de démarchage
+    /// est divisé par deux et le chargement réessayé, jusqu'à ce que le système accepte (ou que les tranches soient
+    /// retirées : les numéros signalés, eux, ne doivent jamais être bloqués par elles).
+    /// Renvoie vrai si la liste a dû être réduite ; lève l'erreur si le chargement échoue pour une autre raison.
+    private static func reloadWithFallback() async throws -> Bool {
+        var reduced = false
+        while true {
+            let signature = currentSignature()
+            do {
+                try await CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: extensionID)
+                SharedCallData.appliedSignature = signature
+                return reduced
+            } catch {
+                let code = CXErrorCodeCallDirectoryManagerError.Code(rawValue: (error as NSError).code)
+                guard SharedCallData.includeTelemarketingRanges,
+                      code == .maximumEntriesExceeded || code == .loadingInterrupted else { throw error }
+                let count = SharedCallData.telemarketingRangeCount
+                if count > 1 {
+                    SharedCallData.telemarketingRangeCount = count / 2
+                } else {
+                    SharedCallData.includeTelemarketingRanges = false
+                }
+                reduced = true
             }
         }
     }
@@ -86,27 +99,19 @@ final class CallDirectoryController {
         isLoading = true
         notice = nil
         defer { isLoading = false }
-        let signature = Self.currentSignature()
         do {
-            try await CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: Self.extensionID)
-            SharedCallData.appliedSignature = signature
-        } catch {
-            let code = CXErrorCodeCallDirectoryManagerError.Code(rawValue: (error as NSError).code)
-            if SharedCallData.includeTelemarketingRanges, code == .maximumEntriesExceeded || code == .loadingInterrupted {
-                SharedCallData.includeTelemarketingRanges = false
-                let retry = Self.currentSignature()
-                do {
-                    try await CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: Self.extensionID)
-                    SharedCallData.appliedSignature = retry
-                    notice = "Le système n’a pas pu charger les 12 millions de numéros de démarchage : ils ont été retirés. Les numéros signalés restent actifs."
-                } catch {
-                    status = .failed(Self.message(for: error))
-                    return
+            if try await Self.reloadWithFallback() {
+                let total = TelemarketingRanges.prefixes.count
+                if SharedCallData.includeTelemarketingRanges {
+                    let accepted = SharedCallData.telemarketingRangeCount
+                    notice = "iOS n’a accepté que \(accepted) tranche\(accepted > 1 ? "s" : "") de démarchage sur \(total) (\(accepted) million\(accepted > 1 ? "s" : "") de numéros). Les numéros signalés restent actifs."
+                } else {
+                    notice = "Le système n’a pas pu charger les numéros de démarchage : ils ont été retirés. Les numéros signalés restent actifs."
                 }
-            } else {
-                status = .failed(Self.message(for: error))
-                return
             }
+        } catch {
+            status = .failed(Self.message(for: error))
+            return
         }
         await refresh()
     }
@@ -133,6 +138,7 @@ final class CallDirectoryController {
     /// Active ou retire les tranches de démarchage, puis recharge.
     func setTelemarketingRanges(_ enabled: Bool) async {
         SharedCallData.includeTelemarketingRanges = enabled
+        if enabled { SharedCallData.telemarketingRangeCount = TelemarketingRanges.prefixes.count }
         await reload()
     }
 

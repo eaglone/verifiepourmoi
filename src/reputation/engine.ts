@@ -15,6 +15,10 @@ export interface ExternalSignal {
   lastSeenAt: Date;
   expiresAt: Date;
   usable: boolean;
+  /** Fiabilité de la source, 0–100 (défaut 50). Pondère le poids du signal. */
+  reliability?: number;
+  /** Sources qui se recopient partagent un groupe : un seul signal par groupe est retenu (pas de double comptage). */
+  upstreamGroup?: string;
 }
 
 export interface ReputationInput {
@@ -38,11 +42,24 @@ export interface ReputationResult {
   independentReports: number;
   /** Toujours vrai : un numéro affiché peut être usurpé. */
   spoofingRisk: true;
+  /** Confiance dans l'évaluation (0–100), distincte du score de risque. */
+  confidence: number;
+  /** Sources indépendantes (groupes de filiation distincts ; la communauté compte pour une). */
+  independentSources: number;
+  /** Indice (non preuve) d'usurpation d'identité du numéro, d'après les signalements de victimes. */
+  spoofingSuspected: boolean;
   lastSeenAt: Date | null;
   expiresAt: Date | null;
 }
 
 const DAY = 86_400_000;
+
+/** Gravité par catégorie : un faux conseiller bancaire pèse plus qu'un démarchage abusif. 1 = poids plein. */
+export const categorySeverity: Record<string, number> = {
+  fake_bank_advisor: 1, phishing: 1, fraudulent_sms: 1, fake_parcel: 1, government_impersonation: 1, investment_scam: 1,
+  fake_tech_support: 1, identity_theft: 1, other_suspicious: 0.8, automated_call: 0.7, commercial_solicitation: 0.6, silent_call: 0.6,
+};
+const severityOf = (category: string) => categorySeverity[category] ?? 0.8;
 export const REPORT_HALF_LIFE_DAYS = 30;
 export const REPORT_WINDOW_DAYS = 90;
 export const AUTO_EXPIRY_DAYS = 90;
@@ -71,7 +88,7 @@ function clamp(value: number): number {
  */
 export function computeReputation(input: ReputationInput): ReputationResult {
   const nowMs = input.now.getTime();
-  const base = { spoofingRisk: true as const };
+  const base = { spoofingRisk: true as const, confidence: 0, independentSources: 0, spoofingSuspected: false };
 
   if (input.isException) {
     return { ...base, status: 'unknown', score: 0, dominantCategory: null, independentReports: 0, lastSeenAt: null, expiresAt: null };
@@ -91,7 +108,7 @@ export function computeReputation(input: ReputationInput): ReputationResult {
   let reportWeight = 0;
   for (const report of independent) {
     const ageDays = (nowMs - report.createdAt.getTime()) / DAY;
-    const weight = Math.pow(0.5, ageDays / REPORT_HALF_LIFE_DAYS);
+    const weight = Math.pow(0.5, ageDays / REPORT_HALF_LIFE_DAYS) * severityOf(report.category);
     reportWeight += weight;
     categoryWeights.set(report.category, (categoryWeights.get(report.category) ?? 0) + weight);
   }
@@ -103,7 +120,17 @@ export function computeReputation(input: ReputationInput): ReputationResult {
   const coherence = reportWeight > 0 ? dominantWeight / reportWeight : 0;
   const reportScore = Math.min(60, 20 * reportWeight * (0.5 + 0.5 * coherence));
 
-  const usableExternal = input.external.filter(s => s.usable && s.expiresAt.getTime() > nowMs);
+  // Une seule contribution par groupe de filiation (la plus forte) : des sources qui se recopient ne comptent qu'une fois.
+  const byGroup = new Map<string, ExternalSignal>();
+  let anonymous = 0;
+  for (const s of input.external.filter(x => x.usable && x.expiresAt.getTime() > nowMs)) {
+    const key = s.upstreamGroup ?? `own:${anonymous++}`;
+    const effective = (x: ExternalSignal) => x.confidence * (x.reliability ?? 50) / 50;
+    const current = byGroup.get(key);
+    if (!current || effective(s) > effective(current)) byGroup.set(key, s);
+  }
+  // La fiabilité pondère la confiance de la source (50 = poids neutre, 100 = plein, plafonnée à 100).
+  const usableExternal = [...byGroup.values()].map(s => ({ ...s, confidence: Math.min(100, Math.round(s.confidence * (s.reliability ?? 50) / 50)) }));
   const externalConfidence = usableExternal.reduce((max, s) => Math.max(max, s.confidence), 0);
   const externalScore = externalConfidence * 0.5;
   if (!dominantCategory) dominantCategory = usableExternal.find(s => s.category)?.category ?? null;
@@ -118,7 +145,20 @@ export function computeReputation(input: ReputationInput): ReputationResult {
 
   const hasSignal = independent.length > 0 || usableExternal.length > 0 || input.moderatorVerified;
   let score = clamp(reportScore + externalScore + (input.moderatorVerified ? thresholds.moderatorBonus : 0));
-  const common = { ...base, dominantCategory, independentReports: independent.length, lastSeenAt, expiresAt };
+  const independentSources = usableExternal.length + (independent.length > 0 ? 1 : 0);
+  const spoofingSuspected = independent.some(r => r.category === 'identity_theft');
+  // Confiance : volume de signalements indépendants, pluralité de sources, concordance, fraîcheur, décision humaine ;
+  // minorée par une contestation ouverte, une campagne suspectée ou une quarantaine. Jamais confondue avec le score.
+  const recency = lastSeenAt ? Math.pow(0.5, Math.max(0, nowMs - lastSeenAt.getTime()) / DAY / 60) : 0;
+  let confidenceRaw = Math.min(40, 12 * independent.length)
+    + Math.min(25, 15 * Math.max(0, independentSources - 1))
+    + (independentSources >= 1 && independent.length + usableExternal.length >= 2 ? Math.round(20 * coherence) : 0)
+    + (input.moderatorVerified ? 20 : 0);
+  confidenceRaw *= 0.5 + 0.5 * recency;
+  if (input.hasOpenDispute) confidenceRaw *= 0.5;
+  if (input.campaignSuspected || input.quarantined) confidenceRaw *= 0.6;
+  const confidence = clamp(confidenceRaw);
+  const common = { ...base, confidence, independentSources, spoofingSuspected, dominantCategory, independentReports: independent.length, lastSeenAt, expiresAt };
 
   if (input.hasOpenDispute) return { ...common, status: 'disputed', score };
   if (!hasSignal) return { ...common, status: 'unknown', score: 0 };

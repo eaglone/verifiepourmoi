@@ -33,8 +33,34 @@ export async function dashboard(db: Database, now = new Date()) {
   const lastSync = (await db.query(
     "SELECT max(started_at) AS at FROM source_sync_history WHERE trigger IN ('scheduled', 'manual')")).rows[0]?.at;
   const published = await latestFull(db);
+  // Répartition des niveaux de risque (par score) et indicateurs V2 : tous lus en base.
+  const levels = (await db.query(
+    `SELECT count(*)::int AS total,
+            count(*) FILTER (WHERE score < 25)::int AS l0, count(*) FILTER (WHERE score >= 25 AND score < 50)::int AS l1,
+            count(*) FILTER (WHERE score >= 50 AND score < 75)::int AS l2, count(*) FILTER (WHERE score >= 75)::int AS l3,
+            count(*) FILTER (WHERE spoofing_suspected)::int AS spoofing,
+            COALESCE(round(avg(confidence_pct))::int, 0) AS avg_confidence
+     FROM phone_reputation WHERE status <> 'expired'`)).rows[0] ?? {};
+  const newReports = (await db.query(
+    `SELECT count(*) FILTER (WHERE created_at > $1)::int AS d1, count(*) FILTER (WHERE created_at > $2)::int AS d7 FROM phone_reports`,
+    [new Date(now.getTime() - 86_400_000).toISOString(), new Date(now.getTime() - 7 * 86_400_000).toISOString()])).rows[0] ?? {};
+  const privacy = (await db.query(
+    `SELECT count(*) FILTER (WHERE closed_at IS NULL)::int AS open,
+            count(*) FILTER (WHERE closed_at IS NULL AND request_type = 'rectification')::int AS rectification,
+            count(*) FILTER (WHERE closed_at IS NULL AND request_type = 'erasure')::int AS erasure,
+            count(*) FILTER (WHERE closed_at IS NULL AND due_at < $1)::int AS overdue
+     FROM privacy_requests`, [now.toISOString()])).rows[0] ?? {};
+  const alerts = (await db.query("SELECT count(*)::int AS open, count(*) FILTER (WHERE severity = 'critical')::int AS critical FROM admin_alerts WHERE acknowledged_at IS NULL")).rows[0] ?? {};
+  const ranges = (await db.query('SELECT count(*)::int AS n FROM phone_number_ranges')).rows[0];
   return {
     generatedAt: now.toISOString(),
+    numbers: { registered: count(levels.total), averageConfidencePct: count(levels.avg_confidence), spoofingSuspected: count(levels.spoofing) },
+    riskLevels: { negligible_0_24: count(levels.l0), low_25_49: count(levels.l1), high_50_74: count(levels.l2), critical_75_100: count(levels.l3) },
+    newReports: { last24h: count(newReports.d1), last7d: count(newReports.d7) },
+    privacyRequests: { open: count(privacy.open), rectification: count(privacy.rectification), erasure: count(privacy.erasure), overdue: count(privacy.overdue) },
+    alerts: { open: count(alerts.open), critical: count(alerts.critical) },
+    /** Plages (ARCEP) : information réglementaire distincte des numéros individuels signalés. */
+    numberRanges: { total: count(ranges?.n) },
     numbersByStatus: Object.fromEntries(byStatus.map(row => [String(row.status), count(row.n)])),
     flags: { quarantined: count(flags.quarantined), campaignSuspected: count(flags.campaigns), moderatorVerified: count(flags.moderator_verified) },
     reports: { pending: count(reports.pending), commentsPending: count(reports.comments_pending), last24h: count(reports.last_24h), total: count(reports.total) },
@@ -138,4 +164,33 @@ export async function exportPublishableCsv(db: Database, options: { includeSuspi
   const lines = ['phone_number,status,category,confidence,last_seen_at'];
   for (const e of entries) lines.push([e.phoneNumber, e.status, e.category, e.confidence, e.lastSeenAt].map(csvCell).join(','));
   return `${lines.join('\n')}\n`;
+}
+
+export async function listAlerts(db: Database, status: 'open' | 'all' = 'open', limit = 100) {
+  const rows = (await db.query(
+    `SELECT id, created_at, kind, severity, source_name, message, acknowledged_at, acknowledged_by, notified_at FROM admin_alerts
+     ${status === 'open' ? 'WHERE acknowledged_at IS NULL' : ''} ORDER BY created_at DESC, id DESC LIMIT $1`, [Math.min(Math.max(limit, 1), 500)])).rows;
+  return rows.map(r => ({
+    id: count(r.id), createdAt: iso(r.created_at), kind: String(r.kind), severity: String(r.severity), source: r.source_name === null ? null : String(r.source_name),
+    message: String(r.message), acknowledgedAt: iso(r.acknowledged_at), acknowledgedBy: r.acknowledged_by === null ? null : String(r.acknowledged_by), notifiedAt: iso(r.notified_at),
+  }));
+}
+
+export async function acknowledgeAlert(db: Database, id: number, actor: string): Promise<boolean> {
+  const result = await db.query("UPDATE admin_alerts SET acknowledged_at = now(), acknowledged_by = $2 WHERE id = $1 AND acknowledged_at IS NULL RETURNING id", [id, actor.slice(0, 64)]);
+  return result.rows.length > 0;
+}
+
+export async function importReports(db: Database, limit = 20) {
+  const rows = (await db.query('SELECT id, started_at, finished_at, trigger, status, report FROM import_reports ORDER BY started_at DESC, id DESC LIMIT $1', [Math.min(Math.max(limit, 1), 100)])).rows;
+  return rows.map(r => ({ id: count(r.id), startedAt: iso(r.started_at), finishedAt: iso(r.finished_at), trigger: String(r.trigger), status: String(r.status), report: r.report }));
+}
+
+/** Plages de démarchage (décision Arcep) et nombre de tranches attribuées dans chacune : jamais des numéros « frauduleux ». */
+export async function telemarketingRanges(db: Database) {
+  const rows = (await db.query(
+    `SELECT t.prefix, t.legal_basis, t.source_url, t.verified_at,
+            (SELECT count(*)::int FROM phone_number_ranges r WHERE r.prefix LIKE t.prefix || '%') AS allocated_ranges
+     FROM telemarketing_prefixes t ORDER BY t.prefix`)).rows;
+  return rows.map(r => ({ prefix: String(r.prefix), legalBasis: String(r.legal_basis), sourceUrl: String(r.source_url), verifiedAt: iso(r.verified_at), allocatedRanges: count(r.allocated_ranges) }));
 }

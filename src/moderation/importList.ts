@@ -1,5 +1,5 @@
 import type { Database } from '../app.js';
-import { phoneCategories } from '../reports/phoneReports.js';
+import { reportCategories } from '../reports/phoneReports.js';
 import { verifyNumber } from './service.js';
 
 export interface ListEntry { line: number; phoneNumber: string; category: string; note: string }
@@ -38,7 +38,7 @@ export function parseList(text: string): ParsedList {
     const [numberPart, categoryPart, ...noteParts] = line.split(';').map(part => part.trim());
     const phone = normalizePhone(numberPart ?? '');
     if (!phone) return reject('invalid_or_short_number');
-    if (!(phoneCategories as readonly string[]).includes(categoryPart ?? '')) return reject('invalid_category');
+    if (!(reportCategories as readonly string[]).includes(categoryPart ?? '')) return reject('invalid_category');
     const note = noteParts.join(';').trim();
     if (note.length < 3) return reject('missing_reason');
     if (seen.has(phone)) return reject('duplicate_in_file');

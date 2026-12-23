@@ -1,6 +1,6 @@
 import type { FastifyInstance, preHandlerAsyncHookHandler } from 'fastify';
 import type { Database } from '../app.js';
-import { phoneCategories, reportStatus, submitPhoneReport, validApproximateDate, type PhoneCategory } from '../reports/phoneReports.js';
+import { reportCategories, reportStatus, submitPhoneReport, validApproximateDate, type ReportCategory } from '../reports/phoneReports.js';
 
 const apiVersion = '1';
 const phonePattern = /^\+[1-9][0-9]{1,14}$/;
@@ -11,14 +11,14 @@ const phonePattern = /^\+[1-9][0-9]{1,14}$/;
  * (pas l'identifiant publicitaire ni IDFV) ; le serveur n'en conserve que l'empreinte HMAC.
  */
 export function registerPhoneReportRoutes(app: FastifyInstance, db: Database, limit: preHandlerAsyncHookHandler, secret: Buffer): void {
-  app.post<{ Body: { phoneNumber: string; category: PhoneCategory; approximateDate: string; comment?: string; consent: true; installationId: string } }>(
+  app.post<{ Body: { phoneNumber: string; category: ReportCategory; approximateDate: string; comment?: string; consent: true; installationId: string } }>(
     '/api/v1/reports/phone', {
       schema: { body: {
         type: 'object', additionalProperties: false,
         required: ['phoneNumber', 'category', 'approximateDate', 'consent', 'installationId'],
         properties: {
           phoneNumber: { type: 'string', pattern: phonePattern.source },
-          category: { type: 'string', enum: [...phoneCategories] },
+          category: { type: 'string', enum: [...reportCategories] },
           approximateDate: { type: 'string', minLength: 10, maxLength: 10 },
           comment: { type: 'string', maxLength: 500 },
           consent: { type: 'boolean', const: true },

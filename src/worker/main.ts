@@ -11,7 +11,7 @@ const once = process.argv.includes('--once');
 
 // Délai d'instruction plus long que l'API : l'import ARCEP écrit plusieurs milliers de lignes.
 const pool = makePool(4, 120_000);
-const worker = new ThreatIntelligenceWorker({ db: pool, lock: pgAdvisoryLock(pool), connectors: [arcepConnector(), ...disabledConnectors()], log });
+const worker = new ThreatIntelligenceWorker({ db: pool, lock: pgAdvisoryLock(pool), connectors: [arcepConnector(), ...disabledConnectors()], log, alertWebhookUrl: process.env.ADMIN_ALERT_WEBHOOK_URL || undefined });
 
 if (once) {
   const report = await worker.runOnce('manual');

@@ -1,8 +1,9 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Database } from '../app.js';
-import { phoneCategories } from '../reports/phoneReports.js';
-import { dashboard, exportPublishableCsv, listDisputes, numberDetail, openDispute, resolveDispute, syncHistory } from '../admin/service.js';
+import { reportCategories } from '../reports/phoneReports.js';
+import { acknowledgeAlert, dashboard, exportPublishableCsv, importReports, listAlerts, listDisputes, numberDetail, openDispute, resolveDispute, syncHistory, telemarketingRanges } from '../admin/service.js';
+import { renderDashboardHtml } from '../admin/html.js';
 import {
   addException, clearCampaign, listPending, moderateReport, quarantineNumber, releaseNumber, removeException, unverifyNumber, verifyNumber,
   type ReportDecision,
@@ -80,7 +81,7 @@ export function registerAdminRoutes(app: FastifyInstance, db: Database, adminTok
       params: { type: 'object', properties: { phone: { type: 'string', pattern: phonePattern } } },
       body: {
         type: 'object', additionalProperties: false, required: ['action'],
-        properties: { action: { enum: Object.keys(numberActions) }, category: { enum: [...phoneCategories] }, note: { type: 'string', maxLength: 500 } },
+        properties: { action: { enum: Object.keys(numberActions) }, category: { enum: [...reportCategories] }, note: { type: 'string', maxLength: 500 } },
       },
     },
   }, async (request, reply) => {
@@ -124,5 +125,22 @@ export function registerAdminRoutes(app: FastifyInstance, db: Database, adminTok
   }, async (request, reply) => {
     noStore(reply);
     return reply.type('text/csv; charset=utf-8').send(await exportPublishableCsv(db, { includeSuspicious: request.query.includeSuspicious === true }));
+  });
+
+  // ---- Base de réputation V2 : alertes, rapports d'import, plages de démarchage, tableau de bord HTML.
+  app.get<{ Querystring: { status?: 'open' | 'all' } }>('/admin/alerts', {
+    ...guarded, schema: { querystring: { type: 'object', additionalProperties: false, properties: { status: { enum: ['open', 'all'] } } } },
+  }, async (request, reply) => { noStore(reply); return { alerts: await listAlerts(db, request.query.status ?? 'open') }; });
+  app.post<{ Params: { id: string } }>('/admin/alerts/:id/acknowledge', {
+    ...guarded, schema: { params: { type: 'object', properties: { id: { type: 'string', pattern: '^[0-9]{1,12}$' } } } },
+  }, async (request, reply) => ((await acknowledgeAlert(db, Number(request.params.id), actor(request))) ? reply.code(204).send() : reply.code(404).send({ error: 'not_found' })));
+  app.get<{ Querystring: { limit?: number } }>('/admin/import-reports', {
+    ...guarded, schema: { querystring: { type: 'object', additionalProperties: false, properties: { limit: { type: 'integer', minimum: 1, maximum: 100 } } } },
+  }, async (request, reply) => { noStore(reply); return { reports: await importReports(db, request.query.limit ?? 20) }; });
+  app.get('/admin/ranges/telemarketing', guarded, async (_request, reply) => { noStore(reply); return { ranges: await telemarketingRanges(db) }; });
+  app.get('/admin/dashboard.html', guarded, async (_request, reply) => {
+    noStore(reply);
+    const [d, a, h] = await Promise.all([dashboard(db), listAlerts(db, 'open', 20), syncHistory(db, 10)]);
+    return reply.type('text/html; charset=utf-8').header('content-security-policy', "default-src 'none'; style-src 'unsafe-inline'").send(renderDashboardHtml(d, a, h));
   });
 }

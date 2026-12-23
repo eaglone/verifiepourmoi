@@ -2,11 +2,25 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypt
 import type { Database } from '../app.js';
 import { refreshReputation } from '../reputation/store.js';
 
+/** Les 9 catégories PUBLIÉES : seules celles-ci sont renvoyées à l'app (compatibilité avec la version soumise à Apple). */
 export const phoneCategories = [
   'commercial_solicitation', 'fake_bank_advisor', 'fake_parcel', 'fake_tech_support',
   'government_impersonation', 'investment_scam', 'silent_call', 'fraudulent_sms', 'other_suspicious',
 ] as const;
 export type PhoneCategory = (typeof phoneCategories)[number];
+
+/** Catégories ACCEPTÉES en signalement : les 9 historiques + 3 nouvelles (ajout rétrocompatible). */
+export const reportCategories = [...phoneCategories, 'phishing', 'automated_call', 'identity_theft'] as const;
+export type ReportCategory = (typeof reportCategories)[number];
+
+const publishedMapping: Record<string, PhoneCategory> = {
+  phishing: 'fraudulent_sms', automated_call: 'commercial_solicitation', identity_theft: 'other_suspicious',
+};
+/** Convertit toute catégorie interne en l'une des 9 catégories publiées. Inconnue → other_suspicious. */
+export function toPublishedCategory(category: string | null | undefined): PhoneCategory {
+  if (category && (phoneCategories as readonly string[]).includes(category)) return category as PhoneCategory;
+  return (category && publishedMapping[category]) || 'other_suspicious';
+}
 
 /** Limites persistantes (en base) : elles survivent au redémarrage, contrairement au limiteur par IP en mémoire. */
 export const reportLimits = { perInstallationPerHour: 6, perInstallationPerDay: 20, perNumberPerDay: 200 } as const;
@@ -36,7 +50,7 @@ export function validApproximateDate(value: string, now: Date): boolean {
 
 export interface PhoneReportInput {
   phoneNumber: string;
-  category: PhoneCategory;
+  category: ReportCategory;
   approximateDate: string;
   comment?: string;
   installationId: string;

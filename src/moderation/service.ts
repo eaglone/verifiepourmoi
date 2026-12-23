@@ -1,5 +1,5 @@
 import type { Database } from '../app.js';
-import { phoneCategories } from '../reports/phoneReports.js';
+import { reportCategories } from '../reports/phoneReports.js';
 import { refreshReputation } from '../reputation/store.js';
 
 export type ReportDecision = 'accept' | 'reject' | 'discard' | 'approve_comment' | 'reject_comment';
@@ -67,7 +67,7 @@ export async function verifyNumber(
   db: Database, phone: string, moderator: string, now = new Date(), options: { category?: string; note?: string } = {},
 ): Promise<void> {
   requirePhone(phone);
-  if (options.category !== undefined && !(phoneCategories as readonly string[]).includes(options.category)) throw new Error('invalid_category');
+  if (options.category !== undefined && !(reportCategories as readonly string[]).includes(options.category)) throw new Error('invalid_category');
   const note = options.note?.trim().slice(0, 500) || null;
   await db.query('INSERT INTO phone_reputation (phone_number) VALUES ($1) ON CONFLICT (phone_number) DO NOTHING', [phone]);
   // Le motif reste interne : stocké ici et dans l'historique, jamais publié ni renvoyé à l'app.

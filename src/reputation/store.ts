@@ -55,14 +55,24 @@ export async function refreshReputation(
     .map((row): ReportSignal => ({ installationHash: String(row.installation_hash), category: String(row.category), createdAt: toDate(row.created_at) }));
 
   const external = (await db.query(
-    `SELECT e.confidence, e.category, e.last_seen_at, e.expires_at,
+    `SELECT e.confidence, e.category, e.last_seen_at, e.expires_at, s.reliability_pct, s.upstream_group,
             (s.enabled AND s.license_validated AND s.status = 'active') AS usable
      FROM phone_external_signals e JOIN threat_sources s ON s.name = e.source
      WHERE e.phone_number = $1`, [phone])).rows
     .map((row): ExternalSignal => ({
       confidence: Number(row.confidence), category: row.category === null ? null : String(row.category),
       lastSeenAt: toDate(row.last_seen_at), expiresAt: toDate(row.expires_at), usable: row.usable === true,
+      reliability: Number(row.reliability_pct ?? 50), upstreamGroup: row.upstream_group === null ? undefined : String(row.upstream_group),
     }));
+  // Source et URL d'origine principales : le signal externe utilisable le plus fort, sinon la communauté.
+  const strongest = (await db.query(
+    `SELECT e.source, COALESCE(e.source_url, s.source_url) AS origin_url
+     FROM phone_external_signals e JOIN threat_sources s ON s.name = e.source
+     WHERE e.phone_number = $1 AND s.enabled AND s.license_validated AND s.status = 'active' AND e.expires_at > $2::timestamptz
+     ORDER BY e.confidence * s.reliability_pct DESC LIMIT 1`, [phone, now.toISOString()])).rows[0];
+  const primarySource = strongest ? String(strongest.source) : reports.length > 0 ? 'community' : null;
+  const primaryUrl = strongest?.origin_url ? String(strongest.origin_url) : null;
+  const anyDispute = (await db.query('SELECT 1 FROM phone_disputes WHERE phone_number = $1 LIMIT 1', [phone])).rows.length > 0;
 
   const existing = (await db.query(
     'SELECT status, score, moderator_verified, campaign_suspected, quarantined, moderator_category FROM phone_reputation WHERE phone_number = $1', [phone])).rows[0];
@@ -82,17 +92,26 @@ export async function refreshReputation(
   const expires = result.expiresAt ?? new Date(now.getTime() + 90 * 86_400_000);
   await db.query(
     `INSERT INTO phone_reputation (phone_number, status, score, dominant_category, spoofing_risk, independent_reports,
-                                   campaign_suspected, first_seen_at, last_seen_at, expires_at, updated_at)
-     VALUES ($1, $2, $3, $4, TRUE, $5, $6, $7, $7, $8, $9)
+                                   campaign_suspected, first_seen_at, last_seen_at, expires_at, updated_at,
+                                   confidence_pct, independent_sources, last_verified_at, moderation_status, spoofing_suspected,
+                                   dispute_status, primary_source, primary_source_url)
+     VALUES ($1, $2, $3, $4, TRUE, $5, $6, $7, $7, $8, $9, $10, $11, $9, $12, $13, $14, $15, $16)
      ON CONFLICT (phone_number) DO UPDATE SET
        status = EXCLUDED.status, score = EXCLUDED.score, dominant_category = EXCLUDED.dominant_category,
        independent_reports = EXCLUDED.independent_reports, campaign_suspected = EXCLUDED.campaign_suspected,
        first_seen_at = LEAST(phone_reputation.first_seen_at, EXCLUDED.first_seen_at),
        last_seen_at = GREATEST(phone_reputation.last_seen_at, EXCLUDED.last_seen_at),
-       expires_at = EXCLUDED.expires_at, updated_at = EXCLUDED.updated_at`,
+       expires_at = EXCLUDED.expires_at, updated_at = EXCLUDED.updated_at,
+       confidence_pct = EXCLUDED.confidence_pct, independent_sources = EXCLUDED.independent_sources,
+       last_verified_at = EXCLUDED.last_verified_at, moderation_status = EXCLUDED.moderation_status,
+       spoofing_suspected = EXCLUDED.spoofing_suspected, dispute_status = EXCLUDED.dispute_status,
+       primary_source = EXCLUDED.primary_source, primary_source_url = EXCLUDED.primary_source_url`,
     // La catégorie choisie par le modérateur prime sur celle déduite des signalements.
     [phone, result.status, result.score, existing?.moderator_category ? String(existing.moderator_category) : result.dominantCategory, result.independentReports, campaignSuspected,
-      lastSeen.toISOString(), expires.toISOString(), now.toISOString()]);
+      lastSeen.toISOString(), expires.toISOString(), now.toISOString(),
+      result.confidence, result.independentSources,
+      existing?.quarantined === true ? 'quarantined' : existing?.moderator_verified === true ? 'verified' : 'none',
+      result.spoofingSuspected, hasOpenDispute ? 'open' : anyDispute ? 'closed' : 'none', primarySource, primaryUrl]);
 
   if (!existing || existing.status !== result.status || Number(existing.score) !== result.score) {
     await db.query(

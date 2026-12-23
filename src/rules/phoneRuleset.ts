@@ -1,7 +1,7 @@
 import { createHash, createPrivateKey, sign } from 'node:crypto';
 import type { Database } from '../app.js';
 import { withTransaction, type TransactionalDatabase } from '../db/tx.js';
-import { phoneCategories } from '../reports/phoneReports.js';
+import { toPublishedCategory } from '../reports/phoneReports.js';
 import { canonicalJSON } from './publish.js';
 
 export const PHONE_CHANNEL = 'phone_reputation';
@@ -69,7 +69,7 @@ export async function selectPublishable(db: Database, options: { now: Date; incl
     return {
       phoneNumber: String(row.phone_number),
       status: row.status === 'verified_threat' ? 'verified_threat' : 'suspicious',
-      category: (phoneCategories as readonly string[]).includes(category) ? category : 'other_suspicious',
+      category: toPublishedCategory(category),
       // Arrondi à 5 points : la décroissance quotidienne ne doit pas faire « changer » chaque numéro à chaque version.
       confidence: Math.max(0, Math.min(100, Math.round(Number(row.score) / 5) * 5)),
       lastSeenAt: (row.last_seen_at instanceof Date ? row.last_seen_at : new Date(String(row.last_seen_at))).toISOString(),

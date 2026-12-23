@@ -7,7 +7,7 @@ import { moderateReport, verifyNumber, addException, listPending } from '../src/
 import { submitPhoneReport } from '../src/reports/phoneReports.ts';
 import { runPhoneRetention } from '../src/retention/phone.ts';
 
-const names = ['001_init.sql', '002_privacy_and_retention.sql', '003_phone_reputation.sql', '004_phone_reports.sql', '005_sources_and_sync.sql', '006_moderator_category.sql'];
+const names = ['001_init.sql', '002_privacy_and_retention.sql', '003_phone_reputation.sql', '004_phone_reports.sql', '005_sources_and_sync.sql', '006_moderator_category.sql', '008_phone_db_v2.sql'];
 const secret = Buffer.alloc(32, 7);
 const today = new Date().toISOString().slice(0, 10);
 const daysFromNow = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);

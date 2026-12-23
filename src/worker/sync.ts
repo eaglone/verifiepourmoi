@@ -3,6 +3,7 @@ import { runPhoneRetention, type PhoneRetentionResult } from '../retention/phone
 import { recomputeStale } from '../reputation/store.js';
 import { SyncError, type SourceConnector, type SourceDefinition } from '../sources/types.js';
 import type { LockProvider } from './lock.js';
+import { detectAnomalies, notifyPendingAlerts, recordImportReport } from './alerts.js';
 
 export type SyncTrigger = 'scheduled' | 'manual';
 export type SourceOutcome = 'success' | 'unchanged' | 'failed' | 'skipped';
@@ -37,6 +38,8 @@ export interface SyncDeps {
   now?: Date;
   fetchImpl?: typeof fetch;
   log?: (event: Record<string, unknown>) => void;
+  /** URL HTTPS de notification (facultative). Sans elle, les alertes restent consultables dans l'administration. */
+  alertWebhookUrl?: string;
 }
 
 const HOUR_MS = 3_600_000;
@@ -132,7 +135,15 @@ export async function runSync(deps: SyncDeps): Promise<SyncReport> {
     await db.query(
       `UPDATE source_sync_history SET finished_at = now(), outcome = $2, rows_read = $3, rows_rejected = $4, rows_written = $5, error_code = $6 WHERE id = $1`,
       [runId, failed ? 'failed' : 'success', totals.read, totals.rejected, totals.written, failed ? 'partial_failure' : null]);
-    return { status: 'completed', trigger: deps.trigger, startedAt, finishedAt: new Date().toISOString(), sources: reports, reputationsRecomputed, retention, iosUpdatePrepared: false };
+    const final: SyncReport = { status: 'completed', trigger: deps.trigger, startedAt, finishedAt: new Date().toISOString(), sources: reports, reputationsRecomputed, retention, iosUpdatePrepared: false };
+    // Rapport d'import persistant, détection d'anomalies et alertes : une erreur ici ne fait jamais échouer la synchronisation.
+    try {
+      await recordImportReport(db, final);
+      const raised = await detectAnomalies(db, final, now);
+      const notified = await notifyPendingAlerts(db, deps.alertWebhookUrl, fetchImpl);
+      if (raised.length > 0) log({ event: 'alerts_raised', keys: raised, notified });
+    } catch { log({ event: 'anomaly_detection_failed' }); }
+    return final;
   } finally {
     await release();
   }

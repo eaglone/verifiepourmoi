@@ -44,18 +44,10 @@ nonisolated enum OnlineServices {
         )
     }
 
-    /// Analyse locale + réputation en ligne facultative (qui ne fait rien tant que le réglage est désactivé).
+    /// Analyse locale (moteur V2) + réputation locale signée ; la vérification en ligne reste facultative.
     static func makeAnalyzer() -> any RiskAnalysisService {
-        let catalog: @Sendable () -> OrganizationCatalog = { OrganizationCatalogStore.shared.current }
-        let v1 = ReputationAwareAnalysisService(
-            base: LocalRiskAnalysisService(catalogProvider: catalog),
-            reputation: reputation,
-            threatCache: threatCache,
-            catalogProvider: catalog
-        )
-        // Moteur V2 (réglage « Moteur d'analyse ») ; le moteur actuel reste le repli et le mode comparaison.
-        return V2AnalysisService(
-            v1: v1, provider: v2Engines,
+        V2AnalysisService(
+            provider: v2Engines,
             intelProvider: AppV2IntelProvider(phoneStore: phoneStore, threatCache: threatCache),
             remote: URLSessionV2RemoteClient(),
             // Analyse sémantique locale : seulement si l'utilisateur l'active ET si le modèle de l'appareil est prêt.

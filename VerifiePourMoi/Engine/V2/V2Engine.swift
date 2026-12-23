@@ -200,6 +200,32 @@ nonisolated struct V2Engine: Sendable {
         return flags
     }
 
+    private static let senderLabel = V2Rx.make(
+        "(?:^|\\n)[ \\t>]*(?:de|from|expediteur|expéditeur|sender|reply-to|répondre à|repondre a)[ \\t]*:",
+        caseInsensitive: true)
+    /// Ligne de destinataire (« À : », « To : »…) : son adresse n'est jamais celle de l'expéditeur.
+    private static let recipientLine = V2Rx.make("^[ \\t>]*(?:à|a|to|cc|cci|bcc|pour|destinataires?)[ \\t]*:", caseInsensitive: true)
+    private static let emailAddress = V2Rx.make(
+        "[\\p{L}\\p{N}._%+\\-]{1,64}@((?:[\\p{L}\\p{N}](?:[\\p{L}\\p{N}\\-]{0,61}[\\p{L}\\p{N}])?\\.)+[\\p{L}]{2,24})",
+        caseInsensitive: true)
+
+    /// Domaine enregistrable de l'expéditeur : première adresse qui suit une étiquette « De : » / « From : ».
+    /// L'adresse peut être sur la même ligne ou sur une ligne suivante (une capture lue par OCR sépare souvent
+    /// l'étiquette de sa valeur). Les adresses de lignes « À : » / « To : » sont ignorées.
+    static func senderEmailDomains(in text: String) -> [String] {
+        let source = text as NSString
+        guard let label = senderLabel.firstMatch(in: text, range: V2Rx.fullRange(source)) else { return [] }
+        let start = label.range.location + label.range.length
+        let tail = source.substring(with: NSRange(location: start, length: min(source.length - start, 600))) as NSString
+        for match in emailAddress.matches(in: tail as String, range: V2Rx.fullRange(tail)) where match.numberOfRanges > 1 {
+            let line = tail.substring(with: tail.lineRange(for: match.range))
+            if V2Rx.test(recipientLine, in: line) { continue }
+            let host = tail.substring(with: match.range(at: 1)).lowercased()
+            return [PublicSuffixList.shared?.registrableDomain(of: host) ?? host]
+        }
+        return []
+    }
+
     private static let urlWeights: [String: Double] = [
         "userinfo_trick": 30, "mixed_script_host": 40, "whole_script_confusable": 35, "punycode": 8, "ip_host": 25, "numeric_host": 25,
         "shortener": 12, "free_hosting": 10, "suspicious_tld": 10, "brand_in_subdomain": 35, "brand_lookalike": 35, "brand_in_domain_unofficial": 30,
@@ -276,7 +302,15 @@ nonisolated struct V2Engine: Sendable {
             guard let b = official(u) else { return false }
             return mentioned.contains { $0.id == b.id }
         }
-        let mismatch = !mentioned.isEmpty && !norm.urls.isEmpty && officialMentioned.isEmpty
+        let urlMismatch = !mentioned.isEmpty && !norm.urls.isEmpty && officialMentioned.isEmpty
+        // Adresse expéditeur d'un email (« De : … »). Seuls les en-têtes d'expéditeur comptent : l'adresse du
+        // destinataire (« À : ») ne doit jamais déclencher une alerte.
+        let senderDomains = Self.senderEmailDomains(in: input.text)
+        let senderMismatch = !mentioned.isEmpty && !senderDomains.isEmpty && !senderDomains.contains { domain in
+            guard let brand = officialByRegistrable[domain] else { return false }
+            return mentioned.contains { $0.id == brand.id }
+        }
+        let mismatch = urlMismatch || senderMismatch
         let allOfficial = !norm.urls.isEmpty && norm.urls.allSatisfy {
             official($0) != nil && !$0.flags.contains("userinfo_trick") && !$0.flags.contains("mixed_script_host")
         }

@@ -15,26 +15,33 @@ struct VerifiePourMoiApp: App {
         WindowGroup {
             ContentView()
                 .task { PurchaseStore.shared.start() }
-                .task {
-                    // Base de réputation : relue hors ligne, puis synchronisée (au plus toutes les 6 h).
-                    await OnlineServices.phoneStore.loadStored()
-                    _ = await OnlineServices.phoneSync.sync()
-                    PhoneReputationBackground.schedule()
-                }
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { Task { _ = await OnlineServices.phoneSync.sync() } }
+                    // Retour au premier plan : synchronisation (au plus toutes les 6 h), puis rechargement de
+                    // l'extension d'appels seulement si une liste a changé.
+                    if phase == .active {
+                        Task {
+                            _ = await OnlineServices.phoneSync.sync()
+                            await CallDirectoryController.reloadIfNeeded()
+                        }
+                    }
                 }
                 .task {
-                    // Règles déjà vérifiées par le passé (signature revérifiée, aucun réseau),
-                    // puis mise à jour éventuelle : ne fait rien tant que « Vérification en ligne » est désactivée.
+                    // Séquence de démarrage unique et ordonnée : le rechargement de l'extension d'appels doit venir
+                    // APRÈS toutes les mises à jour, sinon il peut recharger une liste déjà périmée.
+                    // 1. Données déjà vérifiées par le passé (signatures revérifiées, aucun réseau).
+                    await OnlineServices.phoneStore.loadStored()
                     await rulesUpdater.loadStoredRules()
                     await OnlineServices.threatCache.loadStored()
+                    // 2. Mises à jour, sans effet tant que « Vérification en ligne » est désactivée.
+                    //    La base de numéros est vérifiée à chaque lancement (test léger par ETag, sans délai de 6 h).
+                    async let phoneUpdate = OnlineServices.phoneSync.sync(force: true)
                     async let rulesUpdate = rulesUpdater.update()
                     async let threatUpdate = OnlineServices.threatUpdater.update()
-                    _ = await (rulesUpdate, threatUpdate)
+                    _ = await (phoneUpdate, rulesUpdate, threatUpdate)
                     // Plages de numéros (document signé) : sans effet si la vérification en ligne est désactivée.
                     _ = await V2PhoneRangesSync().refresh()
-                    // Si la liste des numéros signalés a changé, l'extension d'appels la recharge (silencieux).
+                    PhoneReputationBackground.schedule()
+                    // 3. Une fois tout à jour : l'extension d'appels recharge les listes si elles ont changé (silencieux).
                     await CallDirectoryController.reloadIfNeeded()
                 }
         }

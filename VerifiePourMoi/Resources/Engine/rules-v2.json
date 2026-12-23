@@ -204,9 +204,10 @@
     {
       "id": "amazon",
       "label": "Amazon",
-      "pattern": "(?<![\\p{L}\\p{N}_])amazon(?![\\p{L}\\p{N}_])",
+      "pattern": "(?<![\\p{L}\\p{N}_])(amazon|prime ?video|primevideo)(?![\\p{L}\\p{N}_])",
       "labels": [
-        "amazon"
+        "amazon",
+        "primevideo"
       ],
       "officialDomains": [
         "amazon.fr",
@@ -214,7 +215,11 @@
         "amazon.de",
         "amazon.co.uk",
         "amazon.es",
-        "amazon.it"
+        "amazon.it",
+        "amazon.nl",
+        "amazon.be",
+        "amazon.com.be",
+        "primevideo.com"
       ]
     },
     {
@@ -729,6 +734,14 @@
         "(?<![\\p{L}\\p{N}_])(verifi(er|ez|cation de) (votre |vos |le |la |l')?(identite|compte|carte|informations|donnees|profil|coordonnees|situation)|mettre a jour (vos |votre |les |la )?(informations|donnees|coordonnees|compte|dossier|carte|profil|paiement|moyen de paiement)|confirm(er|ez) (votre |vos )?(identite|compte|carte|adresse|coordonnees|paiement)|reactiv(er|ez)|deverrouill(er|ez)|debloqu(er|ez) (votre|le|la) (compte|carte|acces|colis))(?![\\p{L}\\p{N}_])",
         "(?<![\\p{L}\\p{N}_])(verify (your )?(identity|account|card|information|details|payment)|confirm (your )?(identity|account|card|payment|details|address)|update (your )?(payment|billing|account|card|details|information)|re-?enter (your )?(password|card|details)|unlock your account|reactivate your account|enter your (card|bank|login|password))(?![\\p{L}\\p{N}_])",
         "(?<![\\p{L}\\p{N}_])(verifique su (cuenta|identidad)|actualice sus datos|bestatigen sie ihre|aktualisieren sie ihre (daten|zahlungs)|verifica il tuo (conto|account)|aggiorna i tuoi dati)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "id": "subscription_renewal",
+      "family": "subscription",
+      "patterns": [
+        "(?<![\\p{L}\\p{N}_])(votre (formule|abonnement|offre|forfait)[^.!?\\n]{0,40}(renouvel\\w*|confirme\\w*|reconduit\\w*|prolonge\\w*|est actif|active\\w*)|(renouvellement|reconduction)( automatique)?( de| d')? ?(votre |l')?(formule|abonnement|offre|forfait)|abonnement[^.!?\\n]{0,25}(confirme|renouvele|reconduit|prolonge|actif)|renouvellement (enregistre|automatique|confirme|effectue)|(gerer|modifier|annuler|resilier) (mon|votre) abonnement|formule (annuelle|mensuelle)[^.!?\\n]{0,40}(reconduite|renouvelee|prelevee))(?![\\p{L}\\p{N}_])",
+        "(?<![\\p{L}\\p{N}_])(your (subscription|membership|plan)[^.!?\\n]{0,40}(renew\\w*|confirmed|activated|extended|is active)|(subscription|membership|plan) (renewal|renewed|confirmation)|auto-?renew\\w*|manage (my|your) subscription|cancel (my|your) subscription)(?![\\p{L}\\p{N}_])"
       ]
     },
     {
@@ -2240,6 +2253,67 @@
           ],
           "weight": 8,
           "family": "callback"
+        }
+      ]
+    },
+    {
+      "id": "subscription_renewal_lure",
+      "category": "unusual_payment",
+      "requiresAll": [
+        [
+          "subscription_renewal"
+        ],
+        [
+          "@brand_url_mismatch"
+        ]
+      ],
+      "base": 88,
+      "cap": 92,
+      "boosters": [
+        {
+          "signals": [
+            "urgency_time"
+          ],
+          "weight": 8,
+          "family": "urgency"
+        },
+        {
+          "signals": [
+            "click_cta",
+            "@url"
+          ],
+          "weight": 6,
+          "family": "link"
+        },
+        {
+          "signals": [
+            "callback_request",
+            "@phone_in_text"
+          ],
+          "weight": 12,
+          "family": "callback"
+        },
+        {
+          "signals": [
+            "fee_demand",
+            "payment_ask"
+          ],
+          "weight": 6,
+          "family": "payment"
+        },
+        {
+          "signals": [
+            "credential_request"
+          ],
+          "weight": 10,
+          "family": "credential"
+        },
+        {
+          "signals": [
+            "@shortener_url"
+          ],
+          "weight": 6,
+          "family": "shortener"
         }
       ]
     },

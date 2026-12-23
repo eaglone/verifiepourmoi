@@ -224,12 +224,6 @@ struct V2RulesStoreTests {
 
 // MARK: - Service d'analyse
 
-private struct FakeV1: RiskAnalysisService {
-    @concurrent func analyze(_ text: String, inputType: InputType) async throws -> AnalysisResult {
-        AnalysisResult(inputType: inputType, text: text, score: 30, signals: [], actions: [.askRelative])
-    }
-}
-
 private struct FakeIntel: V2IntelProviding {
     var context = V2IntelContext()
     func intel(phones: [String], urls: [V2URLInfo], now: Date) async -> V2IntelContext { context }
@@ -243,27 +237,23 @@ private struct FakeRemote: V2RemoteAnalyzing {
 struct V2AnalysisServiceTests {
     private let scam = "Bonjour, ici le service fraude de votre banque. Opération suspecte, donnez-moi le code reçu par SMS. Ne le dites à personne."
 
-    private func service(mode: V2Preferences.Mode, remote: V2RemoteOutcome = .notRequested, intel: V2IntelContext = V2IntelContext()) -> V2AnalysisService {
+    private func service(remote: V2RemoteOutcome = .notRequested, intel: V2IntelContext = V2IntelContext()) -> V2AnalysisService {
         let key = Curve25519.Signing.PrivateKey()
         let store = V2RulesStore(storageURL: V2Fixtures.temporaryURL(), publicKey: key.publicKey, bundledData: { try? V2Fixtures.bundledRulesData() })
-        return V2AnalysisService(v1: FakeV1(), provider: V2EngineProvider(store: store), intelProvider: FakeIntel(context: intel),
-                                 remote: FakeRemote(outcome: remote), mode: { mode })
+        return V2AnalysisService(provider: V2EngineProvider(store: store), intelProvider: FakeIntel(context: intel),
+                                 remote: FakeRemote(outcome: remote))
     }
 
-    @Test func v1ModeReturnsTheCurrentEngineResult() async throws {
-        let result = try await service(mode: .v1).analyze(scam, inputType: .message)
-        #expect(result.v2 == nil)
-        #expect(result.score == 30)
+    /// Plus aucun moteur de repli : des règles indisponibles doivent produire une erreur claire, jamais un faux résultat.
+    @Test func unavailableRulesThrowInsteadOfFallingBack() async throws {
+        let key = Curve25519.Signing.PrivateKey()
+        let store = V2RulesStore(storageURL: V2Fixtures.temporaryURL(), publicKey: key.publicKey, bundledData: { nil })
+        let service = V2AnalysisService(provider: V2EngineProvider(store: store), intelProvider: FakeIntel(), remote: FakeRemote(outcome: .notRequested))
+        await #expect(throws: V2AnalysisError.self) { try await service.analyze(scam, inputType: .message) }
     }
 
-    @Test func shadowModeDisplaysV1WhileV2Runs() async throws {
-        let result = try await service(mode: .shadow).analyze(scam, inputType: .message)
-        #expect(result.v2 == nil)
-        #expect(result.score == 30)
-    }
-
-    @Test func v2ModeProducesAFullReportWithoutAnyNetwork() async throws {
-        let result = try await service(mode: .v2).analyze(scam, inputType: .message)
+    @Test func v2ProducesAFullReportWithoutAnyNetwork() async throws {
+        let result = try await service().analyze(scam, inputType: .message)
         let report = try #require(result.v2)
         #expect(report.riskScore >= 60)
         #expect(!report.evidence.isEmpty)
@@ -277,20 +267,20 @@ struct V2AnalysisServiceTests {
     }
 
     @Test func aFailedServerKeepsTheLocalResultAndSaysSo() async throws {
-        let unavailable = try await service(mode: .v2, remote: .unavailable).analyze(scam, inputType: .message)
-        let local = try await service(mode: .v2).analyze(scam, inputType: .message)
+        let unavailable = try await service(remote: .unavailable).analyze(scam, inputType: .message)
+        let local = try await service().analyze(scam, inputType: .message)
         #expect(unavailable.v2?.remote == .unavailable)
         #expect(unavailable.score == local.score)
         #expect(unavailable.v2?.limitations.contains { $0.contains("Vérification distante indisponible") } == true)
-        let notDeployed = try await service(mode: .v2, remote: .notDeployed).analyze(scam, inputType: .message)
+        let notDeployed = try await service(remote: .notDeployed).analyze(scam, inputType: .message)
         #expect(notDeployed.v2?.remote == .notDeployed)
         #expect(notDeployed.score == local.score)
     }
 
     @Test func aMergedServerResultCanRaiseButNeverLowerTheRisk() async throws {
         let quiet = V2Fixtures.output(score: 0, level: "none_detected", warn: false)
-        let local = try await service(mode: .v2).analyze(scam, inputType: .message)
-        let merged = try await service(mode: .v2, remote: .response(quiet)).analyze(scam, inputType: .message)
+        let local = try await service().analyze(scam, inputType: .message)
+        let merged = try await service(remote: .response(quiet)).analyze(scam, inputType: .message)
         #expect(merged.v2?.remote == .merged)
         #expect(merged.score == local.score)
     }
@@ -306,14 +296,14 @@ struct V2AnalysisServiceTests {
         context.intel.phones["+33900000301"] = V2PhoneIntel(status: "verified_threat", confidence: 92, category: "fake_bank_advisor", lastSeenAt: nil,
                                                              expiresAt: iso.string(from: now.addingTimeInterval(86_400 * 20)), source: "phone-base")
         let text = scam + " Rappelez le 09 00 00 03 01."
-        let result = try await service(mode: .v2, intel: context).analyze(text, inputType: .message)
+        let result = try await service(intel: context).analyze(text, inputType: .message)
         let report = try #require(result.v2)
         #expect(report.evidence.contains { $0.isStrong })
         #expect(report.sources.contains { $0.id == "phone_reputation" && $0.status == "Disponible" })
     }
 
     @Test func noReportWordingEverClaimsSafety() async throws {
-        let calm = try await service(mode: .v2).analyze("Bonjour, on se retrouve demain à 18h au café ?", inputType: .message)
+        let calm = try await service().analyze("Bonjour, on se retrouve demain à 18h au café ?", inputType: .message)
         let report = try #require(calm.v2)
         let allText = ([report.riskTitle, report.decisionTitle] + report.limitations + report.confidenceNotes + report.freshness).joined(separator: " ").lowercased()
         for claim in ["est sûr", "est fiable", "sans risque", "aucun risque", "authentique"] { #expect(!allText.contains(claim), "Formulation interdite : \(claim)") }

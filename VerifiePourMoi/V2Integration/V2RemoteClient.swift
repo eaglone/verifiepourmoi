@@ -2,22 +2,8 @@ import Foundation
 
 /// Réglages V2. Tous désactivés ou prudents par défaut.
 nonisolated enum V2Preferences {
-    enum Mode: String, Sendable, CaseIterable {
-        /// Le moteur V2 produit le résultat affiché (le moteur actuel reste le repli).
-        case v2
-        /// Moteur actuel uniquement.
-        case v1
-        /// Le moteur actuel est affiché ; V2 s'exécute en parallèle et les écarts sont journalisés localement (sans contenu).
-        case shadow
-    }
-
-    static let modeKey = "v2EngineMode"
     static let remoteTextKey = "v2RemoteTextConsent"
     static let semanticKey = "v2SemanticEnabled"
-
-    static func mode(_ defaults: UserDefaults = .standard) -> Mode {
-        defaults.string(forKey: modeKey).flatMap(Mode.init(rawValue:)) ?? .v2
-    }
 
     /// Consentement explicite à l'envoi du TEXTE au serveur pour une analyse complémentaire. Désactivé par défaut.
     static func remoteTextConsent(_ defaults: UserDefaults = .standard) -> Bool { defaults.bool(forKey: remoteTextKey) }

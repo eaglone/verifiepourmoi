@@ -341,26 +341,6 @@ final class RulesUpdaterTests: XCTestCase {
         XCTAssertTrue(store.current.organizations.contains { $0.id == "laposte" })
     }
 
-    func testUpdateChangesDetection() async throws {
-        let client = FakeServerClient()
-        let store = OrganizationCatalogStore(initial: .embedded)
-        try serve(client, version: "2026.12.1")
-        let text = "Café Été : votre paiement est refusé, régularisez sur https://cafe-ete-promo.com/pay"
-        let engine = RiskEngine()
-
-        let before = try engine.analyze(text, inputType: .message, catalog: store.current)
-        XCTAssertFalse(before.signals.contains { $0.kind == .lookalikeDomain })
-
-        _ = await makeUpdater(client: client, store: store).update()
-        let after = try engine.analyze(text, inputType: .message, catalog: store.current)
-        XCTAssertTrue(after.signals.contains { $0.kind == .lookalikeDomain }, "le nouvel organisme doit être reconnu")
-        XCTAssertGreaterThan(after.score, before.score)
-
-        // Le domaine officiel (punycode) n'est pas accusé d'imitation.
-        let official = try engine.analyze("Café Été : https://xn--caf-dma.fr/menu", inputType: .message, catalog: store.current)
-        XCTAssertFalse(official.signals.contains { $0.kind == .lookalikeDomain })
-    }
-
     func testTamperedDocumentIsRejected() async throws {
         let client = FakeServerClient()
         let store = OrganizationCatalogStore(initial: .embedded)

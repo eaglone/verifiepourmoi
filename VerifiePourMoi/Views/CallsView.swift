@@ -49,15 +49,33 @@ final class CallDirectoryController {
         }
     }
 
+    private static var isAutomaticReloadRunning = false
+
     /// Au lancement de l'app : recharge l'extension seulement si la liste ou le réglage a changé
     /// et si l'utilisateur l'a activée. Silencieux : aucune erreur n'est montrée ici.
     static func reloadIfNeeded() async {
+        // Démarrage, retour au premier plan et tâche de fond peuvent se croiser : un seul rechargement à la fois.
+        guard !isAutomaticReloadRunning else { return }
+        isAutomaticReloadRunning = true
+        defer { isAutomaticReloadRunning = false }
         guard SharedCallData.isAvailable, SharedCallData.appliedSignature != currentSignature() else { return }
         let enabled = try? await CXCallDirectoryManager.sharedInstance.enabledStatusForExtension(withIdentifier: extensionID)
         guard enabled == .enabled else { return }
         let signature = currentSignature()
-        if (try? await CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: extensionID)) != nil {
+        do {
+            try await CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: extensionID)
             SharedCallData.appliedSignature = signature
+        } catch {
+            // Même repli que `reload()` : si le système n'arrive pas à charger les 12 millions de numéros,
+            // on les retire pour que les numéros signalés, eux, soient bien chargés.
+            let code = CXErrorCodeCallDirectoryManagerError.Code(rawValue: (error as NSError).code)
+            guard SharedCallData.includeTelemarketingRanges,
+                  code == .maximumEntriesExceeded || code == .loadingInterrupted else { return }
+            SharedCallData.includeTelemarketingRanges = false
+            let retry = currentSignature()
+            if (try? await CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: extensionID)) != nil {
+                SharedCallData.appliedSignature = retry
+            }
         }
     }
 

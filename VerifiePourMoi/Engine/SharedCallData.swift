@@ -30,9 +30,9 @@ nonisolated enum SharedCallData {
     // MARK: Tranches de démarchage
 
     /// Les tranches de démarchage forment 12 millions d'entrées : l'utilisateur peut les retirer
-    /// si le système refuse de les charger. Actif par défaut.
+    /// si le système refuse de les charger. Désactivé par défaut (le chargement est très long pour iOS).
     static var includeTelemarketingRanges: Bool {
-        get { defaults?.object(forKey: includeRangesKey) as? Bool ?? true }
+        get { defaults?.object(forKey: includeRangesKey) as? Bool ?? false }
         set { defaults?.set(newValue, forKey: includeRangesKey) }
     }
 

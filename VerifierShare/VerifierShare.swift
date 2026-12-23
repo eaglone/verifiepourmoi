@@ -46,13 +46,37 @@ final class ShareModel {
     func run() async {
         do {
             let (text, type) = try await collectContent()
-            let result = try RiskEngine().analyze(text, inputType: type, catalog: .embedded)
-            state = .result(result)
+            state = .result(try Self.analyze(text, inputType: type))
         } catch let error as LocalizedError {
             state = .failure(error.errorDescription ?? "L’analyse a échoué.")
         } catch {
             state = .failure("L’analyse a échoué. Réessayez depuis l’app.")
         }
+    }
+
+    private struct RulesUnavailable: LocalizedError {
+        var errorDescription: String? { "Les règles d’analyse sont indisponibles. Ouvrez l’app Vérifie pour moi et réessayez." }
+    }
+
+    /// Moteur V2 avec les règles incluses dans l'extension. Analyse locale uniquement : l'extension ne consulte ni
+    /// la base de numéros ni la liste de menaces et n'envoie rien au serveur.
+    private static func analyze(_ text: String, inputType: InputType) throws -> AnalysisResult {
+        guard let url = Bundle.main.url(forResource: "rules-v2", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let rules = try? V2RulesValidator.decode(data)
+        else { throw RulesUnavailable() }
+
+        var input = V2Input(text: text, channel: inputType == .url ? "web" : "unknown")
+        if inputType == .screenshot { input.ocr = true }
+        let output = V2Engine(rules: rules).analyze(input)
+
+        let now = Date()
+        let freshness = V2Freshness(
+            rulesVersion: rules.rulesVersion, rulesDate: rules.generatedAt, rulesInstalledFromUpdate: false,
+            phoneBaseVersion: nil, phoneBaseExpiry: nil, threatListVersion: nil, threatListExpiry: nil,
+            publicSuffixListDate: PublicSuffixList.embeddedListDate)
+        let report = V2Presenter.report(from: output, remote: .notRequested, freshness: freshness, now: now, ocr: inputType == .screenshot)
+        return V2Presenter.analysisResult(output: output, report: report, text: text, inputType: inputType)
     }
 
     private nonisolated func loadData(from provider: NSItemProvider, as type: UTType) async throws -> Data {

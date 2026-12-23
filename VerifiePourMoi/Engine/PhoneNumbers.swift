@@ -62,6 +62,7 @@ nonisolated enum PhoneNumberAnalyzer {
             // 08 9x : numéros surtaxés.
             premium = national.count == 9 && national.hasPrefix("89")
         } else {
+            telemarketing = TelemarketingRanges.isOverseas(digits)
             suspiciousInternational = wangiriCountryCodes.contains(String(digits.prefix(3)))
         }
         return PhoneInfo(e164: e164, isTelemarketing: telemarketing, isPremium: premium,

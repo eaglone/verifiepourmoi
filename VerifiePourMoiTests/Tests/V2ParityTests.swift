@@ -36,8 +36,47 @@ struct V2ParityTests {
     @Test func rulesDocumentIsValid() throws {
         let engine = try Self.loadEngine()
         #expect(engine.rules.rulesVersion == "2.0.0")
-        #expect(engine.rules.signals.count == 50)
-        #expect(engine.rules.scenarios.count == 21)
+        #expect(engine.rules.signals.count == 51)
+        #expect(engine.rules.scenarios.count == 22)
+    }
+
+    // MARK: Expéditeur d'un email (hors jeu de parité : logique propre à cette app)
+
+    private static let primeVideoBody = """
+    Objet: Votre formule — renouvellement
+    À: ROMAIN BAUDU bauduromain@me.com
+    prime video
+    Votre abonnement est confirmé ! Merci ! Votre abonnement Prime Video est maintenant actif.
+    Gérer mon abonnement
+    Bonjour, votre formule annuelle est reconduite. 74,90 EUR
+    """
+
+    @Test func fakeSubscriptionEmailFromForeignSenderIsFlagged() throws {
+        let engine = try Self.loadEngine()
+        let out = engine.analyze(V2Input(text: "De: Accueil Membres welcome@creatorland.com\n" + Self.primeVideoBody, channel: "email"))
+        #expect(out.decision.warn)
+        #expect(out.detectors.contains { $0.detectorId == "rules.subscription_renewal_lure" })
+    }
+
+    /// Une capture lue par OCR sépare souvent les étiquettes (« De : ») de leurs valeurs.
+    @Test func senderIsFoundWhenOcrSplitsHeaderLabelsFromValues() throws {
+        let engine = try Self.loadEngine()
+        let header = "De:\nObjet:\nDate:\nÀ:\nAccueil Membres welcome@creatorland.com\nVotre formule — renouvellement\n23 décembre 2026\nROMAIN BAUDU bauduromain@me.com\n"
+        #expect(V2Engine.senderEmailDomains(in: header) == ["creatorland.com"])
+        let out = engine.analyze(V2Input(text: header + Self.primeVideoBody, channel: "email"))
+        #expect(out.riskScore >= Int(engine.rules.thresholds.verify))
+    }
+
+    @Test func subscriptionEmailFromOfficialSenderIsNotFlagged() throws {
+        let engine = try Self.loadEngine()
+        let out = engine.analyze(V2Input(text: "De: Prime Video no-reply@primevideo.com\n" + Self.primeVideoBody, channel: "email"))
+        #expect(!out.detectors.contains { $0.detectorId == "rules.subscription_renewal_lure" })
+    }
+
+    @Test func recipientAddressAloneNeverTriggersSenderMismatch() throws {
+        let engine = try Self.loadEngine()
+        let out = engine.analyze(V2Input(text: "À: toto@gmail.com\n" + Self.primeVideoBody, channel: "email"))
+        #expect(!out.detectors.contains { $0.detectorId == "rules.subscription_renewal_lure" })
     }
 
     @Test func commonCasesMatchTheReferenceEngine() throws {

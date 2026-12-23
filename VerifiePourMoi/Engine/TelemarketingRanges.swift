@@ -15,5 +15,16 @@ nonisolated enum TelemarketingRanges {
         }
     }
 
+    /// Tranches d'outre-mer (09 475 à 09 479, 100 000 numéros chacune), en E.164 sans le « + ». Elles servent à
+    /// reconnaître un numéro collé ou partagé ; elles ne sont pas envoyées à l'extension d'appels (liste déjà très longue).
+    static let overseasPrefixes: [String] = [
+        "5909475", "5949476", "5969477", "2629478", "2629479"
+    ]
+
+    /// Vrai si le numéro (chiffres E.164, sans « + ») appartient à une tranche d'outre-mer réservée au démarchage.
+    static func isOverseas(_ digits: String) -> Bool {
+        overseasPrefixes.contains { digits.hasPrefix($0) }
+    }
+
     static let label = "Démarchage commercial"
 }

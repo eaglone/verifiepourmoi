@@ -20,6 +20,7 @@ nonisolated enum V2Wording {
         "safe_account": "Déplacement d'argent vers un « compte sécurisé »",
         "credential_request": "Demande d'identifiants ou de données bancaires",
         "click_cta": "Incitation à cliquer",
+        "subscription_renewal": "Faux renouvellement ou confirmation d'abonnement",
         "callback_request": "Demande de rappeler un numéro",
         "identity_bank": "Se présente comme une banque",
         "identity_carrier": "Se présente comme un transporteur",
@@ -58,7 +59,7 @@ nonisolated enum V2Wording {
         "@phone_in_text": "Numéro de téléphone dans le message",
         "@qr": "Lien issu d'un QR code",
         "@shortener_url": "Lien raccourci",
-        "@brand_url_mismatch": "Le lien ne correspond pas à l'organisme cité",
+        "@brand_url_mismatch": "Le lien ou l'adresse de l'expéditeur ne correspond pas à l'organisme cité",
         "@premium_callback": "Numéro surtaxé à rappeler",
     ]
 
@@ -112,7 +113,7 @@ nonisolated enum V2Wording {
     ]
 
     static let contextRules: [String: String] = [
-        "brand_url_mismatch": "Le lien ne correspond pas à l'organisme cité",
+        "brand_url_mismatch": "Le lien ou l'adresse de l'expéditeur ne correspond pas à l'organisme cité",
         "institution_from_mobile": "Une institution vous contacte depuis un mobile personnel",
         "institution_from_foreign_number": "Une institution française vous contacte depuis un numéro étranger",
         "premium_rate_callback": "On vous demande de rappeler un numéro surtaxé",

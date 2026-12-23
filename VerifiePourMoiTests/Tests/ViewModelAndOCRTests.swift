@@ -24,7 +24,7 @@ struct SlowAnalyzer: RiskAnalysisService {
 @MainActor
 struct AnalysisViewModelTests {
     @Test func successfulAnalysisReachesSuccessState() async {
-        let viewModel = AnalysisViewModel(analyzer: LocalRiskAnalysisService(), ocr: OCRService())
+        let viewModel = AnalysisViewModel(analyzer: SlowAnalyzer(counter: CallCounter()), ocr: OCRService())
         viewModel.text = "Urgent, répondez sans délai."
         #expect(viewModel.canAnalyze)
         let result = await viewModel.analyze()
@@ -45,7 +45,7 @@ struct AnalysisViewModelTests {
     }
 
     @Test func emptyTextCannotBeAnalyzed() async {
-        let viewModel = AnalysisViewModel(analyzer: LocalRiskAnalysisService(), ocr: OCRService())
+        let viewModel = AnalysisViewModel(analyzer: SlowAnalyzer(counter: CallCounter()), ocr: OCRService())
         viewModel.text = "  \n "
         #expect(!viewModel.canAnalyze)
         #expect(await viewModel.analyze() == nil)

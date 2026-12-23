@@ -5,8 +5,21 @@ import XCTest
 /// Tests de performance. `measure` enregistre les durées (comparables entre exécutions dans Xcode) ;
 /// les `XCTAssertLessThan` sont volontairement très larges : ils détectent une régression de plusieurs
 /// ordres de grandeur sans dépendre de la vitesse d'une machine précise.
-final class RiskEnginePerformanceTests: XCTestCase {
-    private let engine = RiskEngine()
+final class V2EnginePerformanceTests: XCTestCase {
+    /// Adaptateur : garde les appels `engine.analyze(texte, inputType:)` des mesures ci-dessous.
+    private struct Engine {
+        let v2: V2Engine
+        @discardableResult
+        func analyze(_ text: String, inputType: InputType) throws -> V2Output {
+            v2.analyze(V2Input(text: text, channel: "sms"))
+        }
+    }
+
+    private var engine: Engine!
+
+    override func setUpWithError() throws {
+        engine = Engine(v2: try V2ParityTests.loadEngine())
+    }
 
     private let shortMessage = "Votre colis est bloqué. Payez 1,99 € de frais maintenant : https://livraison-exemple.fr"
     private let longText = String(repeating: "Bonjour, voici un message ordinaire qui parle de la vie de tous les jours et de rendez-vous. ", count: 110)

@@ -165,6 +165,9 @@ enum PhoneReputationBackground {
             schedule()
             let work = Task {
                 let outcome = await OnlineServices.phoneSync.sync()
+                // La nouvelle base est déjà déposée dans le dossier partagé : l'extension d'appels la relit tout de suite,
+                // sans attendre la prochaine ouverture de l'app.
+                await CallDirectoryController.reloadIfNeeded()
                 box.task.setTaskCompleted(success: outcome.isSuccess)
             }
             box.task.expirationHandler = { work.cancel() }

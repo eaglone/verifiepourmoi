@@ -50,22 +50,6 @@ struct ReportedNumbersTests {
         #expect(throws: RulesPayloadError.self) { try ThreatSnapshotDecoder.decode(data, publicKey: key.publicKey) }
     }
 
-    @Test func reportedNumberRaisesScoreAndNeverLowersIt() throws {
-        let base = try RiskEngine().analyze("Appel du 06 12 34 56 78", inputType: .message)
-        let entry = ThreatPhoneEntry(phoneNumber: "+33612345678", threatType: "fraud", confidence: 90)
-        let raised = ReputationScoring.applyReportedNumbers([entry], to: base)
-        #expect(raised.score >= base.score + 25)
-        #expect(raised.signals.contains { $0.kind == .reportedNumber })
-        #expect(ReputationScoring.applyReportedNumbers([], to: base).score == base.score)
-    }
-
-    @Test func phonesToLookUpAreBoundedAndNormalized() {
-        let text = (10...30).map { "06 12 34 56 \($0)" }.joined(separator: " ")
-        let phones = ReputationScoring.phonesToLookUp(in: text)
-        #expect(phones.count == ReputationScoring.maxPhonesPerAnalysis)
-        #expect(phones.allSatisfy { $0.hasPrefix("+33") })
-    }
-
     @Test func sharedListIsSortedUniqueAndValid() {
         #expect(SharedCallData.normalized([33_612_345_678, 33_100_000_000, 33_612_345_678, -5, 0]) == [33_100_000_000, 33_612_345_678])
     }

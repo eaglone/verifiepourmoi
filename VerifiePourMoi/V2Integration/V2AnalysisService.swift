@@ -122,28 +122,30 @@ nonisolated final class V2EngineProvider: @unchecked Sendable {
     }
 }
 
+/// Les règles V2 (incluses dans l'app ou mises à jour) n'ont pas pu être chargées : il n'y a plus d'autre moteur.
+nonisolated enum V2AnalysisError: LocalizedError {
+    case rulesUnavailable
+
+    var errorDescription: String? {
+        "Les règles d’analyse sont indisponibles. Réinstallez l’application ou réessayez plus tard."
+    }
+}
+
 /// Analyse V2 : moteur local d'abord (sans connexion), puis consultation facultative du serveur.
-/// Le moteur actuel (v1) reste le repli si les règles V2 sont indisponibles.
 nonisolated struct V2AnalysisService: RiskAnalysisService {
-    private let v1: any RiskAnalysisService
     private let provider: V2EngineProvider
     private let intelProvider: any V2IntelProviding
     private let remote: any V2RemoteAnalyzing
     private let semantic: @Sendable () -> (any V2SemanticClassifier)?
-    private let mode: @Sendable () -> V2Preferences.Mode
     private let clock: @Sendable () -> Date
-    private let logger = Logger(subsystem: "VerifiePourMoi", category: "v2")
 
-    init(v1: any RiskAnalysisService, provider: V2EngineProvider, intelProvider: any V2IntelProviding, remote: any V2RemoteAnalyzing,
+    init(provider: V2EngineProvider, intelProvider: any V2IntelProviding, remote: any V2RemoteAnalyzing,
          semantic: @escaping @Sendable () -> (any V2SemanticClassifier)? = { nil },
-         mode: @escaping @Sendable () -> V2Preferences.Mode = { V2Preferences.mode() },
          clock: @escaping @Sendable () -> Date = { Date() }) {
-        self.v1 = v1
         self.provider = provider
         self.intelProvider = intelProvider
         self.remote = remote
         self.semantic = semantic
-        self.mode = mode
         self.clock = clock
     }
 
@@ -155,9 +157,7 @@ nonisolated struct V2AnalysisService: RiskAnalysisService {
     }
 
     @concurrent func analyze(_ text: String, inputType: InputType) async throws -> AnalysisResult {
-        let mode = mode()
-        if mode == .v1 { return try await v1.analyze(text, inputType: inputType) }
-        guard let loaded = provider.load() else { return try await v1.analyze(text, inputType: inputType) }
+        guard let loaded = provider.load() else { throw V2AnalysisError.rulesUnavailable }
         try Task.checkCancellation()
 
         let now = clock()
@@ -179,13 +179,6 @@ nonisolated struct V2AnalysisService: RiskAnalysisService {
             local = loaded.engine.analyze(input)
         }
         try Task.checkCancellation()
-
-        // Mode comparaison : le résultat du moteur actuel est affiché ; l'écart est journalisé sans aucun contenu.
-        if mode == .shadow {
-            let current = try await v1.analyze(text, inputType: inputType)
-            Self.recordShadow(v1: current, v2: local, logger: logger)
-            return current
-        }
 
         var state: V2Report.RemoteState = .notRequested
         switch await remote.analyze(input) {
@@ -211,14 +204,5 @@ nonisolated struct V2AnalysisService: RiskAnalysisService {
         var report = V2Presenter.report(from: local, remote: state, freshness: freshness, now: now, ocr: inputType == .screenshot)
         V2Presenter.addRangeContext(context.phoneRanges, version: context.phoneRangesVersion, to: &report)
         return V2Presenter.analysisResult(output: local, report: report, text: text, inputType: inputType)
-    }
-
-    private static func recordShadow(v1: AnalysisResult, v2: V2Output, logger: Logger) {
-        let defaults = UserDefaults.standard
-        let v1Warns = v1.score >= 45
-        let disagree = v1Warns != v2.decision.warn
-        defaults.set(defaults.integer(forKey: "v2ShadowCount") + 1, forKey: "v2ShadowCount")
-        if disagree { defaults.set(defaults.integer(forKey: "v2ShadowDisagreements") + 1, forKey: "v2ShadowDisagreements") }
-        logger.info("shadow v1=\(v1.score, privacy: .public) v2=\(v2.riskScore, privacy: .public) v2decision=\(v2.decision.recommended, privacy: .public) disagree=\(disagree, privacy: .public)")
     }
 }

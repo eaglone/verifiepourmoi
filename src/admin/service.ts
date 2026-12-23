@@ -2,6 +2,7 @@ import type { Database } from '../app.js';
 import { refreshReputation } from '../reputation/store.js';
 import { latestFull, selectPublishable } from '../rules/phoneRuleset.js';
 import { addException, unverifyNumber } from '../moderation/service.js';
+import { lookupRangeFlags } from '../moderation/importRanges.js';
 
 const phonePattern = /^\+[1-9][0-9]{1,14}$/;
 const iso = (value: unknown) => (value instanceof Date ? value.toISOString() : value === null || value === undefined ? null : String(value));
@@ -52,6 +53,7 @@ export async function dashboard(db: Database, now = new Date()) {
      FROM privacy_requests`, [now.toISOString()])).rows[0] ?? {};
   const alerts = (await db.query("SELECT count(*)::int AS open, count(*) FILTER (WHERE severity = 'critical')::int AS critical FROM admin_alerts WHERE acknowledged_at IS NULL")).rows[0] ?? {};
   const ranges = (await db.query('SELECT count(*)::int AS n FROM phone_number_ranges')).rows[0];
+  const flagged = (await db.query("SELECT count(*)::int AS n, count(*) FILTER (WHERE kind IN ('telemarketing_block', 'telemarketing_allocation'))::int AS telemarketing, count(*) FILTER (WHERE kind = 'voip_range')::int AS voip FROM number_range_flags")).rows[0];
   return {
     generatedAt: now.toISOString(),
     numbers: { registered: count(levels.total), averageConfidencePct: count(levels.avg_confidence), spoofingSuspected: count(levels.spoofing) },
@@ -60,7 +62,7 @@ export async function dashboard(db: Database, now = new Date()) {
     privacyRequests: { open: count(privacy.open), rectification: count(privacy.rectification), erasure: count(privacy.erasure), overdue: count(privacy.overdue) },
     alerts: { open: count(alerts.open), critical: count(alerts.critical) },
     /** Plages (ARCEP) : information réglementaire distincte des numéros individuels signalés. */
-    numberRanges: { total: count(ranges?.n) },
+    numberRanges: { total: count(ranges?.n), flaggedByLists: { total: count(flagged?.n), telemarketing: count(flagged?.telemarketing), voip: count(flagged?.voip), reuse: 'internal_only' } },
     numbersByStatus: Object.fromEntries(byStatus.map(row => [String(row.status), count(row.n)])),
     flags: { quarantined: count(flags.quarantined), campaignSuspected: count(flags.campaigns), moderatorVerified: count(flags.moderator_verified) },
     reports: { pending: count(reports.pending), commentsPending: count(reports.comments_pending), last24h: count(reports.last_24h), total: count(reports.total) },
@@ -107,6 +109,8 @@ export async function numberDetail(db: Database, phone: string) {
     moderatorCategory: current.moderator_category === null ? null : String(current.moderator_category),
     moderatorNote: current.moderator_note === null ? null : String(current.moderator_note),
     expiresAt: iso(current.expires_at), lastSeenAt: iso(current.last_seen_at), exception: exception ? String(exception.reason) : null,
+    /** Plages (listes tierces, usage interne) contenant ce numéro : contexte, jamais une preuve. */
+    rangeFlags: await lookupRangeFlags(db, phone),
     history: history.map(row => ({ from: row.old_status === null ? null : String(row.old_status), to: String(row.new_status), score: count(row.new_score), reason: row.reason === null ? null : String(row.reason), actor: row.actor === null ? null : String(row.actor), at: iso(row.created_at) })),
   };
 }

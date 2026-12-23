@@ -2,6 +2,7 @@ import { dashboard, exportPublishableCsv, listDisputes, numberDetail, openDisput
 import { readFileSync } from 'node:fs';
 import { makePool } from '../db/pool.js';
 import { applyList, parseList } from './importList.js';
+import { applyRanges, parseBegonePlist, parseNoPhoneSpam, telemarketingPrefixSet } from './importRanges.js';
 import { refreshReputation } from '../reputation/store.js';
 import {
   addException, clearCampaign, listPending, moderateReport, quarantineNumber, releaseNumber, removeException,
@@ -13,6 +14,7 @@ const usage = `Usage : npm run admin -- [--by <nom>] <commande>
   accept|reject|discard|approve-comment|reject-comment <id-signalement> [motif]
   verify <+numéro> [--category <catégorie>] [--note "motif interne"]
   import-verified [--apply] < liste.txt   (lignes « numéro ; catégorie ; motif » ; simulation sans --apply)
+  import-ranges <begone-plist|nophonespam> <fichier> --source <nom> --url <url> [--apply]   (plages, usage interne ; simulation sans --apply)
   unverify|quarantine|release|clear-campaign|refresh <+numéro>
   except <+numéro> <motif>   |   unexcept <+numéro>
   dashboard   |   sync-history [limite]   |   number <+numéro>
@@ -45,6 +47,20 @@ try {
     const written = apply ? await applyList(pool, accepted, moderator) : 0;
     console.log(JSON.stringify({ mode: apply ? 'applied' : "dry-run (rien n'est enregistré ; ajoutez --apply)", accepted: accepted.length, byCategory, written, rejected }, null, 2));
     if (rejected.length > 0) process.exitCode = 1;
+  }
+  else if (command === 'import-ranges' && (a === 'begone-plist' || a === 'nophonespam') && rest[0]) {
+    const content = readFileSync(rest[0], 'utf8');
+    const telemarketing = await telemarketingPrefixSet(pool);
+    const parsed = a === 'begone-plist' ? parseBegonePlist(content, telemarketing) : parseNoPhoneSpam(content, telemarketing);
+    const name = option('--source') ?? a;
+    if (rest.includes('--apply')) {
+      const result = await applyRanges(pool, { name, url: option('--url') ?? '', license: 'Aucune licence publiée — usage interne uniquement, aucune redistribution', provenance: 'Liste tierce fournie par l\'administrateur ; plages non vérifiées sauf recoupement ARCEP (arcep_confirmed)' }, parsed, content, telemarketing);
+      console.log(JSON.stringify(result, null, 2));
+    } else {
+      const byKind: Record<string, number> = {};
+      for (const r of parsed.ranges) byKind[r.kind] = (byKind[r.kind] ?? 0) + 1;
+      console.log(JSON.stringify({ mode: "dry-run (rien n'est enregistré ; ajoutez --apply)", parsed: parsed.ranges.length, byKind, rejected: parsed.rejected }, null, 2));
+    }
   }
   else if (command === 'unverify' && a) await unverifyNumber(pool, a, moderator);
   else if (command === 'quarantine' && a) await quarantineNumber(pool, a, moderator);

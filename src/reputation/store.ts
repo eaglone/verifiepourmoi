@@ -1,4 +1,5 @@
 import type { Database } from '../app.js';
+import { lookupRangeFlags, rangeContextOf } from '../moderation/importRanges.js';
 import { computeReputation, type ExternalSignal, type ReportSignal, type ReputationResult } from './engine.js';
 
 const toDate = (value: unknown): Date => (value instanceof Date ? value : new Date(String(value)));
@@ -72,6 +73,8 @@ export async function refreshReputation(
      ORDER BY e.confidence * s.reliability_pct DESC LIMIT 1`, [phone, now.toISOString()])).rows[0];
   const primarySource = strongest ? String(strongest.source) : reports.length > 0 ? 'community' : null;
   const primaryUrl = strongest?.origin_url ? String(strongest.origin_url) : null;
+  // Contexte de plage (démarchage / VoIP) : visible en administration, sans effet sur le score ni sur le statut.
+  const rangeFlag = rangeContextOf(await lookupRangeFlags(db, phone));
   const anyDispute = (await db.query('SELECT 1 FROM phone_disputes WHERE phone_number = $1 LIMIT 1', [phone])).rows.length > 0;
 
   const existing = (await db.query(
@@ -94,8 +97,8 @@ export async function refreshReputation(
     `INSERT INTO phone_reputation (phone_number, status, score, dominant_category, spoofing_risk, independent_reports,
                                    campaign_suspected, first_seen_at, last_seen_at, expires_at, updated_at,
                                    confidence_pct, independent_sources, last_verified_at, moderation_status, spoofing_suspected,
-                                   dispute_status, primary_source, primary_source_url)
-     VALUES ($1, $2, $3, $4, TRUE, $5, $6, $7, $7, $8, $9, $10, $11, $9, $12, $13, $14, $15, $16)
+                                   dispute_status, primary_source, primary_source_url, range_flag)
+     VALUES ($1, $2, $3, $4, TRUE, $5, $6, $7, $7, $8, $9, $10, $11, $9, $12, $13, $14, $15, $16, $17)
      ON CONFLICT (phone_number) DO UPDATE SET
        status = EXCLUDED.status, score = EXCLUDED.score, dominant_category = EXCLUDED.dominant_category,
        independent_reports = EXCLUDED.independent_reports, campaign_suspected = EXCLUDED.campaign_suspected,
@@ -105,13 +108,13 @@ export async function refreshReputation(
        confidence_pct = EXCLUDED.confidence_pct, independent_sources = EXCLUDED.independent_sources,
        last_verified_at = EXCLUDED.last_verified_at, moderation_status = EXCLUDED.moderation_status,
        spoofing_suspected = EXCLUDED.spoofing_suspected, dispute_status = EXCLUDED.dispute_status,
-       primary_source = EXCLUDED.primary_source, primary_source_url = EXCLUDED.primary_source_url`,
+       primary_source = EXCLUDED.primary_source, primary_source_url = EXCLUDED.primary_source_url, range_flag = EXCLUDED.range_flag`,
     // La catégorie choisie par le modérateur prime sur celle déduite des signalements.
     [phone, result.status, result.score, existing?.moderator_category ? String(existing.moderator_category) : result.dominantCategory, result.independentReports, campaignSuspected,
       lastSeen.toISOString(), expires.toISOString(), now.toISOString(),
       result.confidence, result.independentSources,
       existing?.quarantined === true ? 'quarantined' : existing?.moderator_verified === true ? 'verified' : 'none',
-      result.spoofingSuspected, hasOpenDispute ? 'open' : anyDispute ? 'closed' : 'none', primarySource, primaryUrl]);
+      result.spoofingSuspected, hasOpenDispute ? 'open' : anyDispute ? 'closed' : 'none', primarySource, primaryUrl, rangeFlag]);
 
   if (!existing || existing.status !== result.status || Number(existing.score) !== result.score) {
     await db.query(

@@ -48,3 +48,30 @@ Aucune route ni forme de réponse v1 modifiée : test « non-regression » sur `
 - Pas d'e-mail d'alerte : webhook uniquement (aucun SMTP configuré).
 - Liste des préfixes de démarchage à revalider contre le PDF officiel.
 - Le worker en production n'envoie des alertes qu'après déploiement et définition de `ADMIN_ALERT_WEBHOOK_URL`.
+
+## 7. Listes de plages fournies par l'administrateur (Begone et NoPhoneSpam)
+
+Deux fichiers ont été fournis le 2026-12-23 : la liste **Begone** (plist, 147 plages) et la liste **NoPhoneSpam** (page HTML du fichier, 123 plages). Ce sont des **plages de numéros**, pas des numéros signalés : elles sont stockées dans `number_range_flags` (migration 009), séparées des réputations individuelles.
+
+**Contrôle réel contre les 20 491 plages ARCEP de la production (importé en mémoire, rien d'écrit en production) :**
+| Liste | Plages lues | Rejetées | Retrouvées dans l'ARCEP | Détail |
+|---|---|---|---|---|
+| Begone | 147 | 0 | 139 | 12 blocs de démarchage + 135 plages VoIP (OnOff, Ubicentrex) |
+| NoPhoneSpam | 123 | 0 | 123 | 109 attributions dans les blocs de démarchage + 14 plages VoIP |
+Les 8 plages Begone non retrouvées : 6 blocs de démarchage réservés mais pas encore attribués dans MAJNUM (0163, 0271, 0378, 0425, 0569, 0949) et 2 plages Ubicentrex (+33263020, +3359441) absentes du fichier ARCEP actuel. Aucune plage n'est commune aux deux listes. Les 12 blocs de démarchage de Begone sont **identiques** à la table `telemarketing_prefixes` (recoupement indépendant de la liste de l'ARCEP).
+
+**Règles appliquées :**
+- Aucune de ces listes n'a de licence publiée : source créée **désactivée, licence non validée, redistribution interdite** ; chaque plage porte `reuse_status = internal_only`. Rien n'en est publié dans les documents signés ni renvoyé par les endpoints v1.
+- Une plage **ne crée aucune réputation et ne modifie aucun score** (testé : même score dans et hors plage). Elle ajoute seulement un contexte (`phone_reputation.range_flag`, `rangeFlags` dans `/admin/numbers/:phone`, compteurs du tableau de bord).
+- Une plage VoIP n'est pas une fraude : beaucoup d'usages sont légitimes.
+- Les fichiers sources bruts ne sont **pas** commités (tiers, sans licence) ; seul leur SHA-256 est conservé.
+
+**Import après déploiement (non fait en production) :**
+```
+npm run admin -- import-ranges begone-plist  <fichier> --source begone-fr-lists --url https://github.com/danroc/begone-fr          # simulation
+npm run admin -- import-ranges begone-plist  <fichier> --source begone-fr-lists --url https://github.com/danroc/begone-fr --apply
+npm run admin -- import-ranges nophonespam   <fichier> --source nophonespam-fr-lists --url https://github.com/jeromerobert/nophonespam-fr --apply
+```
+Contrôle préalable sans écriture : `npx tsx ops/range-coverage.mts arcep.psv begone:<fichier> nps:<fichier>`.
+
+**À faire de votre côté :** demander une licence aux auteurs (danroc, jeromerobert) avant toute redistribution des plages ou toute utilisation publique ; ces listes ne font que recouper l'ARCEP, que nous exploitons déjà sous Licence Ouverte.

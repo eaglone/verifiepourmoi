@@ -73,6 +73,35 @@ private struct EngineSection: View {
     }
 }
 
+/// Versions des données utilisées par l'analyse : utile pour comparer avec le serveur lors des tests.
+private struct DataVersionsSection: View {
+    @State private var rules = "…"
+    @State private var threats = "…"
+    @State private var phones = "…"
+
+    var body: some View {
+        Section {
+            LabeledContent("Règles V2", value: rules)
+            LabeledContent("Liste de menaces", value: threats)
+            LabeledContent("Base de numéros", value: phones)
+        } header: {
+            Text("Versions des données (test)")
+        } footer: {
+            Text("« Aucune » signifie qu'aucun jeu signé n'a encore été installé : l'app utilise alors ses règles locales.")
+        }
+        .task {
+            if let loaded = OnlineServices.v2Engines.load() {
+                rules = loaded.engine.rules.rulesVersion + (loaded.fromUpdate ? " (mise à jour)" : " (embarquées)")
+            } else {
+                rules = "indisponibles"
+            }
+            threats = await OnlineServices.threatCache.currentVersion() ?? "Aucune"
+            let phoneDatabase = await OnlineServices.phoneStore.snapshot().database
+            phones = phoneDatabase.map { "\($0.version) · \($0.count) numéros" } ?? "Aucune"
+        }
+    }
+}
+
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @AppStorage("automaticSave") private var automaticSave = false
@@ -94,6 +123,7 @@ struct SettingsView: View {
                     }
                 }
                 EngineSection()
+                DataVersionsSection()
                 AdFreeSection()
                 Section("À propos") {
                     NavigationLink("Informations légales et confidentialité") { LegalHubView() }

@@ -82,15 +82,29 @@ nonisolated struct PhoneReportDraft: Sendable, Equatable {
         return issues
     }
 
-    /// Détecte les informations personnelles évidentes : adresse e-mail, numéro de téléphone, suite de 9 chiffres
-    /// ou plus (carte, IBAN…). Contrôle volontairement prudent : il aide l'utilisateur, il ne garantit rien.
+    /// Motifs d'informations personnelles évidentes, compilés une seule fois.
+    /// Chacun cible un format précis : une date ou une heure (« 12 03 2026 à 14h30 ») ne doit pas être refusée.
+    private static let personalDataPatterns: [CompiledRegex] = [
+        // Adresse e-mail.
+        CompiledRegex(#"[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}"#, options: .caseInsensitive),
+        // Numéro français (06 12 34 56 78, 06.12.34.56.78, +33 6 12 34 56 78, 0033…).
+        CompiledRegex(#"(?:\+33|0033|\b0)[ .\-]?[1-9](?:[ .\-]?\d{2}){4}\b"#),
+        // Autre numéro international (+225 07 12 34 56 78…).
+        CompiledRegex(#"\+\d{1,3}[ .\-]?\d(?:[ .\-]?\d){6,11}"#),
+        // IBAN, avec ou sans espaces.
+        CompiledRegex(#"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b"#, options: .caseInsensitive),
+        // Numéro de carte : groupes de 4 chiffres puis une fin de 1 à 7 chiffres.
+        CompiledRegex(#"\b\d{4}[ .\-]?\d{4}[ .\-]?\d{4}[ .\-]?\d{1,7}\b"#),
+        // Suite de 9 chiffres collés ou plus (compte, sécurité sociale, numéro sans espaces).
+        CompiledRegex(#"\d{9,}"#),
+    ]
+
+    /// Détecte les informations personnelles évidentes : e-mail, numéro de téléphone, IBAN, numéro de carte
+    /// ou longue suite de chiffres. Contrôle volontairement prudent : il aide l'utilisateur, il ne garantit rien.
     static func containsPersonalData(_ text: String) -> Bool {
         guard !text.isEmpty else { return false }
         let range = NSRange(text.startIndex..., in: text)
-        if (try? NSRegularExpression(pattern: #"[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}"#, options: .caseInsensitive))?
-            .firstMatch(in: text, range: range) != nil { return true }
-        let digits = text.filter { $0.isNumber || $0 == " " || $0 == "." || $0 == "-" }
-        return digits.range(of: #"(?:\d[ .\-]?){9,}"#, options: .regularExpression) != nil
+        return personalDataPatterns.contains { $0.isMatch(in: text, range: range) }
     }
 
     /// Corps JSON envoyé au serveur (et seulement ces champs).
@@ -126,6 +140,8 @@ nonisolated enum ReportError: Error, Equatable, Sendable {
     case duplicate
     case rejected
     case unavailable
+    /// Le jeton de suivi n'a pas pu être conservé (ou a été perdu) : le statut ne peut plus être relu.
+    case trackingUnavailable
     case failed
 
     var message: String {
@@ -137,6 +153,7 @@ nonisolated enum ReportError: Error, Equatable, Sendable {
         case .duplicate: "Signalement déjà reçu : merci, il est déjà pris en compte."
         case .rejected: "Le serveur a refusé ce signalement. Vérifiez les informations saisies."
         case .unavailable: "Le service est momentanément indisponible. Votre signalement n’a pas été envoyé."
+        case .trackingUnavailable: "Votre signalement a bien été transmis, mais son suivi n’est pas disponible sur cet appareil."
         case .failed: "Le signalement n’a pas pu être transmis."
         }
     }
@@ -267,9 +284,10 @@ actor ReportService {
     /// Interroge le serveur pour un signalement. Le statut affiché est celui que le serveur retourne.
     func refresh(id: String, now: Date = Date()) async throws -> ReportRecord {
         guard let client else { throw ReportError.notConfigured }
-        guard let index = records.firstIndex(where: { $0.id == id }),
-              let token = secrets.string(for: Self.tokenAccount(id))
-        else { throw ReportError.failed }
+        guard let index = records.firstIndex(where: { $0.id == id }) else { throw ReportError.failed }
+        // Jeton absent (écriture dans le trousseau échouée à l'envoi, ou trousseau réinitialisé) :
+        // on le dit clairement plutôt que d'afficher une erreur générique.
+        guard let token = secrets.string(for: Self.tokenAccount(id)) else { throw ReportError.trackingUnavailable }
         do {
             records[index].status = try await client.reportStatus(id: id, trackingToken: token)
             records[index].lastCheckedAt = now

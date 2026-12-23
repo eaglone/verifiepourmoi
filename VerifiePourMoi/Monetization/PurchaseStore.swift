@@ -79,7 +79,8 @@ final class PurchaseStore {
                 break
             }
         } catch {
-            message = "L’achat n’a pas pu aboutir. Vous n’avez pas été débité."
+            // Pas d'affirmation sur le débit : l'erreur peut survenir après le paiement.
+            message = "L’achat n’a pas pu aboutir. Si vous avez été débité, utilisez « Restaurer mon achat »."
         }
     }
 

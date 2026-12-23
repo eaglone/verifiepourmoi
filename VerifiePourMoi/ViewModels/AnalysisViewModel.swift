@@ -93,11 +93,23 @@ final class AnalysisViewModel {
             return
         } catch {
             guard token == generation else { return }
-            state = .failure(error.localizedDescription)
+            // Message français maîtrisé : une erreur inattendue ne doit jamais afficher un texte technique.
+            state = .failure((error as? OCRError)?.errorDescription ?? OCRError.failed.errorDescription ?? "La lecture de l’image a échoué.")
         }
     }
 
     // MARK: - Analyse
+
+    /// `.url` seulement si tout le texte est un seul lien http(s) avec un hôte (schéma insensible à la casse) ;
+    /// un message qui contient ou commence par « http… » sans être un lien reste un message.
+    nonisolated static func detectInputType(of trimmedText: String) -> InputType {
+        guard !trimmedText.contains(where: \.isWhitespace),
+              let url = URL(string: trimmedText),
+              let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https",
+              let host = url.host(), !host.isEmpty
+        else { return .message }
+        return .url
+    }
 
     /// Retourne le résultat, ou nil si l'analyse a échoué, a été annulée ou remplacée par une autre.
     func analyze() async -> AnalysisResult? {
@@ -107,7 +119,7 @@ final class AnalysisViewModel {
         state = .analyzing
 
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        let type: InputType = inputType == .screenshot ? .screenshot : (trimmed.hasPrefix("http") ? .url : .message)
+        let type: InputType = inputType == .screenshot ? .screenshot : Self.detectInputType(of: trimmed)
         let analyzer = self.analyzer
 
         let signpost = Perf.signposter.beginInterval("action → resultat")

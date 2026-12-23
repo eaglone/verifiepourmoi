@@ -520,6 +520,38 @@ struct ReportServiceTests {
         #expect(draft(comment: "il rappelait au 06 98 76 54 32").validate(now: now).contains(.commentContainsPersonalData))
         #expect(draft(comment: "carte 4970 1234 5678 9012").validate(now: now).contains(.commentContainsPersonalData))
         #expect(draft(comment: "Il a parlé d’un colis vers 14h30").validate(now: now).isEmpty)
+        #expect(draft(comment: "FR76 3000 6000 0112 3456 7890 189").validate(now: now).contains(.commentContainsPersonalData))
+        #expect(draft(comment: "rappel au +33 6 12 34 56 78").validate(now: now).contains(.commentContainsPersonalData))
+        #expect(draft(comment: "numéro sans espaces 0612345678").validate(now: now).contains(.commentContainsPersonalData))
+    }
+
+    @Test func datesAndTimesInCommentAreNotMistakenForPersonalData() {
+        #expect(draft(comment: "Appel le 12 03 2026 à 14h30").validate(now: now).isEmpty)
+        #expect(draft(comment: "appelé le 12/03/2026 puis le 13/03/2026 vers 9 45").validate(now: now).isEmpty)
+        #expect(draft(comment: "Ils demandaient 500 euros pour un colis de 3 kg").validate(now: now).isEmpty)
+    }
+
+    @Test func missingTrackingTokenIsReportedClearly() async throws {
+        /// Trousseau qui refuse d'écrire un jeton de suivi (mais accepte l'identifiant d'installation).
+        final class TokenRefusingStore: SecretStore, @unchecked Sendable {
+            private let inner = InMemorySecretStore()
+            func string(for account: String) -> String? { inner.string(for: account) }
+            func set(_ value: String, for account: String) throws {
+                if account.hasPrefix("reportToken.") { throw KeychainError(status: -25299) }
+                try inner.set(value, for: account)
+            }
+            func remove(_ account: String) { inner.remove(account) }
+        }
+        let client = MockClient()
+        client.reportReply = .success(ReportReceipt(id: "rep_lost", status: "pending_verification", trackingToken: "tok"))
+        let url = FileManager.default.temporaryDirectory.appending(path: "reports-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: url) }
+        let service = ReportService(client: client, secrets: TokenRefusingStore(), ledgerURL: url)
+
+        // Le signalement est bien envoyé et enregistré, mais son suivi ne peut pas être relu.
+        _ = try await service.submit(draft(), now: now)
+        await #expect(throws: ReportError.trackingUnavailable) { try await service.refresh(id: "rep_lost", now: now) }
+        #expect(ReportError.trackingUnavailable.message.contains("suivi"))
     }
 
     @Test func numberIsNormalizedToE164() throws {

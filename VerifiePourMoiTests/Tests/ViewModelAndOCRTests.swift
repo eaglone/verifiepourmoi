@@ -33,6 +33,17 @@ struct AnalysisViewModelTests {
         #expect(!viewModel.isProcessing)
     }
 
+    @Test func inputTypeDetectionRequiresAWholeHttpLink() {
+        #expect(AnalysisViewModel.detectInputType(of: "https://bit.ly/abc123") == .url)
+        #expect(AnalysisViewModel.detectInputType(of: "HTTPS://Exemple.fr/chemin") == .url)
+        #expect(AnalysisViewModel.detectInputType(of: "http://192.168.10.5/login") == .url)
+        #expect(AnalysisViewModel.detectInputType(of: "httpbin est un outil") == .message)
+        #expect(AnalysisViewModel.detectInputType(of: "https://exemple.fr cliquez vite") == .message)
+        #expect(AnalysisViewModel.detectInputType(of: "http") == .message)
+        #expect(AnalysisViewModel.detectInputType(of: "ftp://exemple.fr") == .message)
+        #expect(AnalysisViewModel.detectInputType(of: "Urgent, répondez sans délai.") == .message)
+    }
+
     @Test func emptyTextCannotBeAnalyzed() async {
         let viewModel = AnalysisViewModel(analyzer: LocalRiskAnalysisService(), ocr: OCRService())
         viewModel.text = "  \n "

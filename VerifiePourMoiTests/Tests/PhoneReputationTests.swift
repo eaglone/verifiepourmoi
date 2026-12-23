@@ -414,6 +414,43 @@ struct PhoneReputationSyncTests {
         #expect(await reloaded.snapshot().database?.version == "2026.12.1")
     }
 
+    /// Collecte les listes publiées pour l'extension d'appels, sans toucher au dossier partagé réel.
+    private final class PublishedLists: @unchecked Sendable {
+        private let lock = NSLock()
+        private var stored: [[Int64]] = []
+        var lists: [[Int64]] { lock.withLock { stored } }
+        func record(_ numbers: [Int64]) { lock.withLock { stored.append(numbers) } }
+    }
+
+    @Test func onlyVerifiedThreatsArePublishedForBlockingOnInstallAndReload() async throws {
+        let published = PublishedLists()
+        let storage = MemoryStorage()
+        let store = PhoneReputationStore(storage: storage, stateStorage: MemoryState(), publishVerifiedThreats: { published.record($0) })
+        let database = try Fixture.database([
+            Fixture.entry("+33612345678", status: "verified_threat"), Fixture.entry("+33162123456", status: "verified_threat"),
+            Fixture.entry("+33700000000", status: "suspicious"), Fixture.entry("+33800000000", status: "disputed"),
+        ], key: key)
+        try await store.install(database)
+        // Seules les menaces vérifiées, en ordre croissant : ni « suspect » ni « contesté » ne sont jamais bloqués.
+        #expect(published.lists == [[33162123456, 33612345678]])
+
+        // Au redémarrage, la liste est republiée à partir de la base enregistrée.
+        let reloaded = PhoneReputationStore(storage: storage, stateStorage: MemoryState(), publishVerifiedThreats: { published.record($0) })
+        await reloaded.loadStored()
+        #expect(published.lists.last == [33162123456, 33612345678])
+
+        // Une nouvelle base sans menace vérifiée publie une liste vide : les anciens blocages disparaissent.
+        let withoutThreat = try Fixture.database([Fixture.entry("+33700000000", status: "suspicious")], version: "2026.12.2", key: key)
+        try await store.install(withoutThreat)
+        #expect(published.lists.last == [])
+    }
+
+    @Test func storeWithoutHookPublishesNothingAndStillWorks() async throws {
+        let store = PhoneReputationStore(storage: MemoryStorage(), stateStorage: MemoryState())
+        try await store.install(Fixture.database([Fixture.entry("+33612345678", status: "verified_threat")], key: key))
+        #expect(await store.lookup("+33612345678").status == .verifiedThreat)
+    }
+
     @Test func expiredDatabaseStillShowsKnownThreatsButIsMarkedOld() async throws {
         let client = MockClient()
         client.updatesReplies = [.success(try fullDocument([Fixture.entry("+33612345678", status: "verified_threat")], version: "2026.12.1"))]

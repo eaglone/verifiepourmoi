@@ -18,6 +18,8 @@ final class CallDirectoryController {
     /// Information affichée sous la carte (ex. tranches de démarchage retirées automatiquement).
     private(set) var notice: String?
     private(set) var reportedCount = SharedCallData.loadReportedNumbers().count
+    /// Nombre de fraudes vérifiées disponibles pour le blocage (le blocage lui-même est un choix de l'utilisateur).
+    private(set) var blockableCount = SharedCallData.loadBlockedNumbers().count
 
     /// Identifiant de l'extension : celui de l'app suivi du nom de la cible.
     private static var extensionID: String { (Bundle.main.bundleIdentifier ?? "") + ".VerifierCalls" }
@@ -27,11 +29,18 @@ final class CallDirectoryController {
         var data = Data()
         for number in SharedCallData.loadReportedNumbers() { withUnsafeBytes(of: number.bigEndian) { data.append(contentsOf: $0) } }
         data.append(SharedCallData.includeTelemarketingRanges ? 1 : 0)
+        // La liste à bloquer ne compte que si le blocage est actif : sinon, ses changements ne doivent pas
+        // déclencher un rechargement inutile de l'extension.
+        data.append(SharedCallData.blockVerifiedThreats ? 1 : 0)
+        if SharedCallData.blockVerifiedThreats {
+            for number in SharedCallData.loadBlockedNumbers() { withUnsafeBytes(of: number.bigEndian) { data.append(contentsOf: $0) } }
+        }
         return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 
     func refresh() async {
         reportedCount = SharedCallData.loadReportedNumbers().count
+        blockableCount = SharedCallData.loadBlockedNumbers().count
         do {
             let value = try await CXCallDirectoryManager.sharedInstance.enabledStatusForExtension(withIdentifier: Self.extensionID)
             status = value == .enabled ? .enabled : .disabled
@@ -84,6 +93,13 @@ final class CallDirectoryController {
         await refresh()
     }
 
+    /// Active ou désactive le blocage des fraudes vérifiées, puis recharge. Le réglage reste celui de l'utilisateur :
+    /// si le chargement échoue, le message d'erreur s'affiche et le rechargement suivant réessaie.
+    func setBlockVerifiedThreats(_ enabled: Bool) async {
+        SharedCallData.blockVerifiedThreats = enabled
+        await reload()
+    }
+
     /// Ouvre directement « Blocage d'appels et identification » dans Réglages, là où l'utilisateur active l'extension.
     /// Si le système refuse, repli sur la page de réglages de l'app (les étapes affichées restent valables).
     func openCallSettings() async {
@@ -111,6 +127,7 @@ final class CallDirectoryController {
         switch code {
         case .extensionDisabled: return "L’identification est désactivée : activez-la dans Réglages."
         case .maximumEntriesExceeded: return "La liste de numéros est trop longue pour ce système."
+        case .entriesOutOfOrder, .duplicateEntries: return "iOS a refusé la liste de numéros (ordre ou doublon). Réessayez ; si l’erreur revient, retirez le blocage ou les numéros de démarchage."
         case .loadingInterrupted: return "Le chargement a été interrompu. Réessayez."
         case .currentlyLoading: return "Un chargement est déjà en cours."
         default: return "L’identification des appels n’a pas pu être chargée."
@@ -242,12 +259,23 @@ private struct CallIdentificationCard: View {
     let controller: CallDirectoryController
     @AppStorage(OnlinePreferences.key) private var onlineEnabled = false
     @State private var includeRanges = SharedCallData.includeTelemarketingRanges
+    @State private var blockVerified = SharedCallData.blockVerifiedThreats
 
     private let steps: [(symbol: String, text: String)] = [
         ("gearshape.fill", "Ouvrez Réglages › Apps › Téléphone"),
         ("phone.badge.waveform.fill", "Touchez « Blocage d’appels et identification »"),
         ("checkmark.circle.fill", "Activez « Vérifie pour moi »"),
     ]
+
+    /// Combien de numéros le blocage concernerait, et d'où ils viennent.
+    private var blockableSummary: String {
+        if controller.blockableCount > 0 {
+            return "\(controller.blockableCount) numéro(s) vérifié(s) dans la base de réputation."
+        }
+        return onlineEnabled
+            ? "Aucun numéro vérifié dans la base pour l’instant : rien ne sera bloqué."
+            : "Aucun numéro vérifié : activez la vérification en ligne dans Réglages pour recevoir la base de réputation."
+    }
 
     var body: some View {
         Card {
@@ -268,11 +296,40 @@ private struct CallIdentificationCard: View {
                         Text("12 millions de numéros réservés par l’Arcep").font(.caption).foregroundStyle(.secondary)
                     }
                 }
+                .disabled(controller.isLoading)
                 .onChange(of: includeRanges) { _, value in
                     guard value != SharedCallData.includeTelemarketingRanges else { return }
                     Task { await controller.setTelemarketingRanges(value) }
                 }
                 .onChange(of: controller.notice) { _, _ in includeRanges = SharedCallData.includeTelemarketingRanges }
+
+                // Blocage : option distincte de l'identification, désactivée par défaut, limitée aux fraudes vérifiées.
+                // Proposée seulement quand l'extension est activée : sinon rien ne pourrait être bloqué.
+                if controller.status == .enabled {
+                    Toggle(isOn: $blockVerified) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Bloquer les fraudes vérifiées").font(.subheadline.bold())
+                            Text("iOS refuse l’appel sans faire sonner votre iPhone. Seuls les numéros « fraude vérifiée » sont concernés, jamais le démarchage. Un numéro pouvant être usurpé, un appel légitime peut être bloqué. Vous pouvez désactiver ce réglage à tout moment.")
+                                .font(.caption).foregroundStyle(.secondary)
+                            Text(blockableSummary).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                    // Pendant un chargement (plusieurs millions de numéros), un second appui provoquerait
+                    // « chargement déjà en cours » : l'interrupteur est verrouillé jusqu'à la fin.
+                    .disabled(controller.isLoading)
+                    .onChange(of: blockVerified) { _, value in
+                        guard value != SharedCallData.blockVerifiedThreats else { return }
+                        Task { await controller.setBlockVerifiedThreats(value) }
+                    }
+                }
+
+                if controller.isLoading {
+                    HStack(spacing: 10) {
+                        ProgressView()
+                        Text("Chargement de la liste par iOS… cela peut prendre un moment.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
 
                 Label {
                     if onlineEnabled {
@@ -336,6 +393,12 @@ private struct CallIdentificationCard: View {
                     Label(message, systemImage: "exclamationmark.triangle.fill")
                         .font(.footnote)
                         .labelStyle(.tintedIcon(.orange))
+                    // Code d'erreur renvoyé par l'extension (utile pour le diagnostic).
+                    if let detail = SharedCallData.lastExtensionError {
+                        Text("Détail technique : \(detail)")
+                            .font(.caption).foregroundStyle(.secondary)
+                            .textSelection(.enabled)
+                    }
                 }
             }
         }

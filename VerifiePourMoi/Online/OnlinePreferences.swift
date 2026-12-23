@@ -27,7 +27,9 @@ nonisolated enum OnlineServices {
 
     // Réputation de numéros de téléphone (base signée hors ligne + signalements). Désactivée sans URL configurée.
     static let phoneClient: URLSessionPhoneReputationClient? = URLSessionPhoneReputationClient()
-    static let phoneStore = PhoneReputationStore()
+    // Les menaces vérifiées sont aussi déposées dans le dossier partagé de l'extension d'appels ; elles n'y sont
+    // utilisées que si l'utilisateur active « Bloquer les fraudes vérifiées » (désactivé par défaut).
+    static let phoneStore = PhoneReputationStore(publishVerifiedThreats: { _ = SharedCallData.saveBlockedNumbers($0) })
     static let phoneSync = PhoneReputationSync(
         client: phoneClient, store: phoneStore, publicKey: try? PhoneReputationPublicKey.load(),
         isEnabled: { OnlinePreferences.isEnabled() }

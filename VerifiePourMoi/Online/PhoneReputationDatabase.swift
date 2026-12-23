@@ -28,8 +28,8 @@ nonisolated struct PhoneReputationDatabase: Sendable, Equatable {
     }
 
     /// Numéros des menaces vérifiées en entiers croissants : format attendu par une Call Directory Extension.
-    /// Non branché : l'extension d'appels lit aujourd'hui la liste de `ThreatCacheService`, et rien ne bloque
-    /// automatiquement un appel.
+    /// Publiés pour l'extension d'appels par `PhoneReputationStore`. Ils ne servent qu'au blocage, que l'utilisateur
+    /// doit activer (désactivé par défaut) ; l'identification « Fraude signalée » lit la liste de `ThreatCacheService`.
     func callDirectoryNumbers() -> [Int64] {
         entries.values
             .filter { $0.reputationStatus == .verifiedThreat }

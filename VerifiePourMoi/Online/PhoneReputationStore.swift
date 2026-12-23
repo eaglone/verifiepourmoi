@@ -71,20 +71,26 @@ actor PhoneReputationStore {
     private let stateStorage: any PhoneReputationStateStorage
     private(set) var database: PhoneReputationDatabase?
     private(set) var state: PhoneReputationSyncState
+    /// Appelé avec les numéros des menaces vérifiées à chaque changement de base. L'app y branche le dossier
+    /// partagé de l'extension d'appels ; les tests n'en branchent pas (ils n'écrivent pas dans ce dossier).
+    private let publishVerifiedThreats: (@Sendable ([Int64]) -> Void)?
 
     init(
         storage: any PhoneReputationStorage = FilePhoneReputationStorage(),
-        stateStorage: any PhoneReputationStateStorage = UserDefaultsPhoneReputationState()
+        stateStorage: any PhoneReputationStateStorage = UserDefaultsPhoneReputationState(),
+        publishVerifiedThreats: (@Sendable ([Int64]) -> Void)? = nil
     ) {
         self.storage = storage
         self.stateStorage = stateStorage
         self.state = stateStorage.load()
+        self.publishVerifiedThreats = publishVerifiedThreats
     }
 
     /// Relit la base enregistrée. Un fichier illisible ou altéré est ignoré (l'app repart de zéro).
     func loadStored() {
         guard let data = storage.load() else { return }
         database = try? PhoneReputationDatabase(fileData: data)
+        if let database { publishVerifiedThreats?(database.callDirectoryNumbers()) }
     }
 
     /// Installe une nouvelle base. L'ancienne reste en place si l'écriture échoue.
@@ -94,6 +100,7 @@ actor PhoneReputationStore {
         }
         try storage.save(candidate.fileRepresentation())
         database = candidate
+        publishVerifiedThreats?(candidate.callDirectoryNumbers())
         state.lastSyncedAt = now
         state.lastCheckedAt = now
         stateStorage.save(state)

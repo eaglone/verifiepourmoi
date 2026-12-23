@@ -91,7 +91,7 @@ struct PhoneReputationResultView: View {
                 Text("**À vérifier** : des signalements existent, mais ils ne suffisent pas à confirmer une fraude. Un signalement isolé n’est pas une preuve.")
                 Text("**Inconnu** : le numéro n’est pas dans notre base. Ce n’est jamais une garantie de fiabilité.")
                 Text("La **confiance** indique la solidité des données disponibles ; elle est distincte du risque.")
-                Text("Les données viennent de signalements, vérifiés avant publication, et de listes signées par l’éditeur. Rien n’est bloqué automatiquement : c’est à vous de décider.")
+                Text("Les données viennent de signalements, vérifiés avant publication, et de listes signées par l’éditeur. Rien n’est bloqué sans votre accord : le blocage des fraudes vérifiées est une option de l’onglet Appels, désactivée par défaut.")
             }
             .font(.footnote)
             .padding(.top, 6)

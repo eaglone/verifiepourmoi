@@ -11,11 +11,15 @@ nonisolated enum SharedCallData {
     static let reportedLabel = "Fraude signalée"
 
     private static let reportedFileName = "reported_numbers.txt"
+    private static let blockedFileName = "blocked_numbers.txt"
     private static let includeRangesKey = "includeTelemarketingRanges"
+    private static let blockVerifiedKey = "blockVerifiedThreats"
 
-    private static var reportedURL: URL? {
-        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupID)?
-            .appending(path: reportedFileName)
+    private static var reportedURL: URL? { fileURL(reportedFileName) }
+    private static var blockedURL: URL? { fileURL(blockedFileName) }
+
+    private static func fileURL(_ name: String) -> URL? {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupID)?.appending(path: name)
     }
 
     private static var defaults: UserDefaults? { UserDefaults(suiteName: groupID) }
@@ -32,6 +36,28 @@ nonisolated enum SharedCallData {
         set { defaults?.set(newValue, forKey: includeRangesKey) }
     }
 
+    /// Blocage des fraudes vérifiées : choix explicite de l'utilisateur, désactivé par défaut.
+    /// Quand il est actif, iOS refuse les appels des numéros de `loadBlockedNumbers()` sans faire sonner l'iPhone.
+    static var blockVerifiedThreats: Bool {
+        get { defaults?.object(forKey: blockVerifiedKey) as? Bool ?? false }
+        set { defaults?.set(newValue, forKey: blockVerifiedKey) }
+    }
+
+    /// Vrai si la dernière liste acceptée par iOS contenait des entrées de blocage. Écrit par l'extension.
+    /// Sert à ne toucher aux entrées de blocage que si elles existent : sans l'option, le chargement reste
+    /// exactement celui de l'identification seule.
+    static var blockingEntriesLoaded: Bool {
+        get { defaults?.bool(forKey: "blockingEntriesLoaded") ?? false }
+        set { defaults?.set(newValue, forKey: "blockingEntriesLoaded") }
+    }
+
+    /// Dernière erreur signalée par iOS à l'extension (domaine et code), pour l'afficher dans l'app.
+    /// Écrit par l'extension ; effacé à chaque nouveau chargement.
+    static var lastExtensionError: String? {
+        get { defaults?.string(forKey: "lastExtensionError") }
+        set { defaults?.set(newValue, forKey: "lastExtensionError") }
+    }
+
     /// Empreinte de la liste que le système a chargée avec succès la dernière fois (écrite par l'app).
     /// Permet de ne recharger l'extension que si quelque chose a changé.
     static var appliedSignature: String? {
@@ -42,16 +68,29 @@ nonisolated enum SharedCallData {
     // MARK: Numéros signalés
 
     /// Numéros en format international sans « + » (« 33612345678 »), triés, sans doublon.
-    static func loadReportedNumbers() -> [Int64] {
-        guard let url = reportedURL, let data = try? Data(contentsOf: url),
+    static func loadReportedNumbers() -> [Int64] { load(from: reportedURL) }
+
+    /// Enregistre la liste. Retourne vrai si elle a changé. Lisible téléphone verrouillé (l'extension s'exécute alors).
+    @discardableResult
+    static func saveReportedNumbers(_ numbers: [Int64]) -> Bool { save(numbers, to: reportedURL) }
+
+    // MARK: Numéros à bloquer
+
+    /// Numéros des seules menaces « vérifiées » (même format). Lus par l'extension uniquement si
+    /// `blockVerifiedThreats` est actif.
+    static func loadBlockedNumbers() -> [Int64] { load(from: blockedURL) }
+
+    @discardableResult
+    static func saveBlockedNumbers(_ numbers: [Int64]) -> Bool { save(numbers, to: blockedURL) }
+
+    private static func load(from url: URL?) -> [Int64] {
+        guard let url, let data = try? Data(contentsOf: url),
               let text = String(data: data, encoding: .utf8) else { return [] }
         return normalized(text.split(whereSeparator: \.isNewline).compactMap { Int64($0) })
     }
 
-    /// Enregistre la liste. Retourne vrai si elle a changé. Lisible téléphone verrouillé (l'extension s'exécute alors).
-    @discardableResult
-    static func saveReportedNumbers(_ numbers: [Int64]) -> Bool {
-        guard let url = reportedURL else { return false }
+    private static func save(_ numbers: [Int64], to url: URL?) -> Bool {
+        guard let url else { return false }
         let sorted = normalized(numbers)
         let data = Data(sorted.map(String.init).joined(separator: "\n").utf8)
         if let existing = try? Data(contentsOf: url), existing == data { return false }
@@ -66,5 +105,57 @@ nonisolated enum SharedCallData {
     /// Valeurs valides pour CallKit : positives, 15 chiffres au plus, triées, sans doublon.
     static func normalized(_ numbers: [Int64]) -> [Int64] {
         Array(Set(numbers.filter { $0 > 0 && $0 < 1_000_000_000_000_000 })).sorted()
+    }
+
+    // MARK: Entrées envoyées à CallKit
+
+    /// Entrées de blocage, dans l'ordre strictement croissant exigé par CallKit. Un numéro invalide, hors ordre
+    /// ou en double est ignoré plutôt que d'envoyer à iOS des données qu'il rejetterait (« données non valides »).
+    static func forEachBlockingEntry(_ numbers: [Int64], _ emit: (Int64) -> Void) {
+        var last: Int64 = 0
+        for number in normalized(numbers) where number > last {
+            last = number
+            emit(number)
+        }
+    }
+
+    /// Entrées d'identification : numéros signalés fusionnés avec les tranches de démarchage (si demandées),
+    /// dans l'ordre strictement croissant exigé par CallKit, sans doublon. Un numéro signalé situé dans une
+    /// tranche garde le libellé le plus grave. Rien n'est construit en mémoire : les entrées sortent une à une.
+    static func forEachIdentificationEntry(
+        reported: [Int64],
+        includeTelemarketingRanges: Bool,
+        _ emit: (Int64, String) -> Void
+    ) {
+        let reported = normalized(reported)
+        var next = 0                 // prochain numéro signalé à émettre
+        var last: Int64 = 0          // garde-fou : jamais de numéro hors ordre ni en double
+
+        func send(_ number: Int64, label: String) {
+            guard number > last, number < 1_000_000_000_000_000 else { return }
+            last = number
+            emit(number, label)
+        }
+        func sendReported(below limit: Int64) {
+            while next < reported.count, reported[next] < limit {
+                send(reported[next], label: reportedLabel)
+                next += 1
+            }
+        }
+
+        if includeTelemarketingRanges {
+            for range in TelemarketingRanges.internationalRanges {
+                sendReported(below: range.lowerBound)
+                for number in range {
+                    if next < reported.count, reported[next] == number {
+                        send(number, label: reportedLabel)
+                        next += 1
+                    } else {
+                        send(number, label: TelemarketingRanges.label)
+                    }
+                }
+            }
+        }
+        sendReported(below: Int64.max)
     }
 }

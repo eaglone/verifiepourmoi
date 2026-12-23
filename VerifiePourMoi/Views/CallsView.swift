@@ -66,28 +66,40 @@ final class CallDirectoryController {
     }
 
     /// Charge la liste. Si iOS la refuse (trop longue ou chargement interrompu), le nombre de tranches de démarchage
-    /// est divisé par deux et le chargement réessayé, jusqu'à ce que le système accepte (ou que les tranches soient
-    /// retirées : les numéros signalés, eux, ne doivent jamais être bloqués par elles).
+    /// est réduit puis ajusté par dichotomie entre le plus grand nombre accepté et le plus petit refusé, pour garder
+    /// le maximum de tranches que le système accepte (12, 6, 3, 1 réussi, puis 2 essayé…). Les tranches sont retirées
+    /// si même une seule est refusée : les numéros signalés ne doivent jamais être bloqués par elles.
     /// Renvoie vrai si la liste a dû être réduite ; lève l'erreur si le chargement échoue pour une autre raison.
     private static func reloadWithFallback() async throws -> Bool {
-        var reduced = false
+        var searching = false
+        var good = 0              // plus grand nombre de tranches accepté pendant cette recherche
+        var bad = Int.max         // plus petit nombre refusé
         while true {
             let signature = currentSignature()
             do {
                 try await CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: extensionID)
                 SharedCallData.appliedSignature = signature
-                return reduced
+                guard searching else { return false }
+                guard SharedCallData.includeTelemarketingRanges else { return true }
+                good = SharedCallData.telemarketingRangeCount
+                let next = (good + bad) / 2
+                guard next > good else { return true }
+                SharedCallData.telemarketingRangeCount = next      // essaie plus grand : rechargement suivant
             } catch {
                 let code = CXErrorCodeCallDirectoryManagerError.Code(rawValue: (error as NSError).code)
                 guard SharedCallData.includeTelemarketingRanges,
                       code == .maximumEntriesExceeded || code == .loadingInterrupted else { throw error }
-                let count = SharedCallData.telemarketingRangeCount
-                if count > 1 {
-                    SharedCallData.telemarketingRangeCount = count / 2
+                searching = true
+                bad = min(bad, SharedCallData.telemarketingRangeCount)
+                if bad <= good { good = 0 }                         // un succès précédent n'est plus fiable
+                let next = (good + bad) / 2
+                if next > good {
+                    SharedCallData.telemarketingRangeCount = next
+                } else if good > 0 {
+                    SharedCallData.telemarketingRangeCount = good   // revient au dernier réglage accepté
                 } else {
                     SharedCallData.includeTelemarketingRanges = false
                 }
-                reduced = true
             }
         }
     }

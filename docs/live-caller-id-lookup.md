@@ -26,3 +26,19 @@ L'annuaire CallKit (`VerifierCalls`) refuse de charger les 12 millions de numér
 4. **Jetons** : endpoint d'émission des jetons utilisateurs ; l'app les transmet à l'extension.
 5. **App** : intégrer `VerifierLookup` à l'app (Embed App Extensions), activer la capacité si Apple l'exige, soumettre une nouvelle version.
 6. **Confidentialité** : mettre à jour la politique (consultation serveur à l'appel, sans numéro lisible par le serveur) avant toute activation.
+
+## Décisions et réponses pour le formulaire Apple
+
+**Jeton utilisateur (`userTierToken`) : un jeton aléatoire par appareil.** Généré par l'app au premier lancement, conservé dans l'App Group et transmis à l'extension. Il n'est lié à aucun compte ni achat et n'identifie personne ; le serveur peut le révoquer s'il est abusif. (Non retenu : jeton commun, révocation impossible sans couper tous les utilisateurs ; jeton lié à l'achat, inutile tant que la fonction est gratuite.)
+
+**Journaux du serveur (état au 2026-12-23, vérifié)**
+- nginx, format `privacy` : IP anonymisée, date, méthode, chemin sans paramètres, code, taille, referer sans paramètres, User-Agent. Aucun corps de requête. Rotation quotidienne, **14 jours** conservés puis supprimés ; journal d'erreurs nettoyé à la rotation.
+- Conteneur de l'API : 3 fichiers de 10 Mo maximum.
+- Service PIR : à configurer pour ne journaliser ni jeton ni requête. Les numéros sont chiffrés (PIR), le serveur ne peut pas les lire.
+
+**À fournir avant l'envoi du formulaire**
+- Passerelle Oblivious HTTP (deux URL) : [À VÉRIFIER dans la documentation du formulaire].
+- Enregistrements DNS TXT demandés par Apple : [À COMPLÉTER].
+- Numéro fictif **+1 408 555 1212** à ajouter dans le jeu de données de test.
+- Jeton de test Privacy Pass : émis par le serveur PIR une fois compilé et lancé.
+- Volumes estimés (utilisateurs, appels par jour, taille des requêtes) : [À COMPLÉTER par l'éditeur ; aucune statistique d'usage disponible].

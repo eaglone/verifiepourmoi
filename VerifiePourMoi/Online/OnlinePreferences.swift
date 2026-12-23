@@ -57,7 +57,9 @@ nonisolated enum OnlineServices {
         return V2AnalysisService(
             v1: v1, provider: v2Engines,
             intelProvider: AppV2IntelProvider(phoneStore: phoneStore, threatCache: threatCache),
-            remote: URLSessionV2RemoteClient()
+            remote: URLSessionV2RemoteClient(),
+            // Analyse sémantique locale : seulement si l'utilisateur l'active ET si le modèle de l'appareil est prêt.
+            semantic: { V2SemanticSupport.makeClassifier() }
         )
     }
 

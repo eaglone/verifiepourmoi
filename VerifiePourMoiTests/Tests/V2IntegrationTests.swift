@@ -320,3 +320,28 @@ struct V2AnalysisServiceTests {
         #expect(report.limitations.contains { $0.contains("ne garantit pas") })
     }
 }
+
+/// La couche sémantique est facultative et ne peut qu'ajouter du risque.
+struct V2SemanticLayerTests {
+    private struct StubClassifier: V2SemanticClassifier {
+        let id = "stub"
+        let version = "1"
+        var labels: [V2SemanticLabel] = []
+        var fails = false
+        func classify(_ untrustedText: String) async throws -> [V2SemanticLabel] {
+            if fails { throw CancellationError() }
+            return labels
+        }
+    }
+
+    @Test func semanticLabelNeverLowersRisk() async throws {
+        let engine = try V2ParityTests.loadEngine()
+        var input = V2Input(text: "Bonjour, on se voit demain pour le déjeuner ?", channel: "sms")
+        input.now = V2ParityTests.fixedNow
+        let base = engine.analyze(input)
+        let withLabel = await engine.analyze(input, semantic: StubClassifier(labels: [V2SemanticLabel(category: "investment", probability: 0.9)]))
+        let failed = await engine.analyze(input, semantic: StubClassifier(fails: true))
+        #expect(withLabel.riskScore >= base.riskScore)
+        #expect(failed.riskScore == base.riskScore)
+    }
+}

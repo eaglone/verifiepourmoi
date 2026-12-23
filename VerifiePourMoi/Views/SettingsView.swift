@@ -51,6 +51,7 @@ private struct AdFreeSection: View {
 private struct EngineSection: View {
     @AppStorage(V2Preferences.modeKey) private var mode = V2Preferences.Mode.v2.rawValue
     @AppStorage(V2Preferences.remoteTextKey) private var remoteText = false
+    @AppStorage(V2Preferences.semanticKey) private var semantic = false
 
     var body: some View {
         Section {
@@ -60,6 +61,10 @@ private struct EngineSection: View {
                 Text("Comparer (Shadow)").tag(V2Preferences.Mode.shadow.rawValue)
             }
             Toggle("Vérification complémentaire du texte par le serveur", isOn: $remoteText)
+            // Proposé seulement si le modèle de l'appareil est prêt ; l'analyse fonctionne pleinement sans.
+            if V2SemanticSupport.isAvailable {
+                Toggle("Analyse sémantique sur l’appareil", isOn: $semantic)
+            }
         } header: {
             Text("Moteur d’analyse (test)")
         } footer: {

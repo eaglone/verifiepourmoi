@@ -17,6 +17,7 @@ Version de développement : **1.1 (build 1)**. Le build 1.0 soumis à Apple n'es
 | Mises à jour de règles : SHA-256 + Ed25519, schéma strict, compilation des regex, test de temps, dernière version valide conservée | Vérification faite ; **téléchargement non branché** (aucun document signé publié) |
 | Analyse sémantique locale (FoundationModels, iOS 26+, appareil compatible) | Fait ; ne peut qu'ajouter un risque borné (≤ 25), sortie contrainte à un type fermé |
 | Modes v2 / v1 / Comparer (Shadow, écarts comptés sans contenu) | Fait (Réglages) |
+| Plages de numéros (`phone-ranges`, document signé 2026.12.1 : 268 plages) : téléchargement, vérification Ed25519 + SHA-256, stockage, affichage comme contexte (jamais un signalement, sans effet sur le score) | Fait ; vérifié sur le document réel avec la clé de production |
 | Extension de partage et extension d'appels | Inchangées (v1) |
 
 API Apple uniquement : Vision, Foundation Models, CryptoKit, Call Directory, Share extension, filtre SMS.
@@ -57,6 +58,8 @@ Mesurée par `V2PerformanceTests` (chargement des règles, latence sur le corpus
 | `api/v1/reports/phone` (POST, corps vide) | 400 `invalid_request` : la route existe |
 | `api/v2/analyze` | 404 : le moteur V2 n'est pas déployé côté serveur |
 | `v1/rules/manifest` (utilisée par `RulesUpdater`) | 404 : la mise à jour des règles d'organisations échoue, l'app garde ses règles embarquées |
+
+Mise à jour : un jeu `phone-ranges` 2026.12.1 a ensuite été publié (268 plages : 12 blocs ARCEP, 109 attributions, 147 plages VoIP, valable jusqu'au 22 janvier 2027). Le document contient aussi un type `telemarketing_allocation`, absent de la description initiale : le décodeur de l'app l'accepte. En build Debug, la clé de développement ne vérifie pas ce document (signé avec la clé de production) : la synchronisation n'est donc effective qu'en Release/TestFlight.
 
 Conséquences :
 - Aucune base de numéros n'est téléchargeable : l'identification d'un numéro repose sur les règles locales (formats, plages ARCEP) et sur les signalements faits par l'utilisateur.

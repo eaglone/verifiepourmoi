@@ -345,3 +345,71 @@ struct V2SemanticLayerTests {
         #expect(failed.riskScore == base.riskScore)
     }
 }
+
+/// Plages de numéros : document réel publié par le serveur (version 2026.12.1), vérifié avec la clé de production.
+struct V2PhoneRangesTests {
+    private final class BundleToken {}
+    private static let productionPEM = """
+    -----BEGIN PUBLIC KEY-----
+    MCowBQYDK2VwAyEAHWlco8FvPYIJ8ch6NbPzJGvka2hgJw4SJy3VXslauSU=
+    -----END PUBLIC KEY-----
+    """
+    private static let now = Date(timeIntervalSince1970: 1_798_027_200) // 2026-12-23T12:00:00Z
+
+    private static func document() throws -> Data {
+        let url = try #require(Bundle(for: BundleToken.self).url(forResource: "phone-ranges", withExtension: "json"))
+        return try Data(contentsOf: url)
+    }
+
+    private static func key() throws -> Curve25519.Signing.PublicKey { try PublicKeyDecoder.ed25519Key(fromPEM: productionPEM) }
+
+    private final class MemoryStorage: RulesStorage, @unchecked Sendable {
+        var data: Data?
+        func load() -> Data? { data }
+        func save(_ data: Data) { self.data = data }
+    }
+
+    @Test func realDocumentVerifiesAndMatchesTheServerExamples() throws {
+        let doc = try V2PhoneRangesDecoder.decode(Self.document(), publicKey: Self.key(), now: Self.now)
+        #expect(doc.version == "2026.12.1")
+        #expect(doc.ranges.count == 268)
+        let both = doc.matches(for: "+33162104555")
+        #expect(both.map(\.kind) == ["voip_range", "telemarketing_block"]) // la plage la plus précise d'abord
+        #expect(doc.matches(for: "+33159175000").map(\.kind) == ["voip_range"])
+        #expect(doc.matches(for: "+33612345678").isEmpty)
+        #expect(both.allSatisfy { !$0.label.localizedCaseInsensitiveContains("fraude") })
+    }
+
+    @Test func tamperedOrWrongKeyIsRejected() throws {
+        var text = try #require(String(data: Self.document(), encoding: .utf8))
+        text = text.replacingOccurrences(of: "OnOff", with: "OnOfx")
+        #expect(throws: (any Error).self) { try V2PhoneRangesDecoder.decode(Data(text.utf8), publicKey: Self.key(), now: Self.now) }
+        let other = Curve25519.Signing.PrivateKey().publicKey
+        #expect(throws: (any Error).self) { try V2PhoneRangesDecoder.decode(Self.document(), publicKey: other, now: Self.now) }
+    }
+
+    @Test func expiredDocumentIsRejectedAndStoreKeepsTheValidOne() throws {
+        let storage = MemoryStorage()
+        let store = V2PhoneRangesStore(storage: storage, publicKey: try Self.key())
+        #expect(try store.install(Self.document(), now: Self.now) == "2026.12.1")
+        #expect(store.current(now: Self.now)?.ranges.count == 268)
+        // Même version : refusée, l'installée reste.
+        #expect(throws: (any Error).self) { try store.install(Self.document(), now: Self.now) }
+        // Après l'expiration (2027-01-22), plus aucune plage n'est utilisée.
+        #expect(store.current(now: Date(timeIntervalSince1970: 1_800_700_000)) == nil)
+        // Fichier corrompu sur disque : ignoré.
+        storage.data = Data("{}".utf8)
+        #expect(store.current(now: Self.now) == nil)
+    }
+
+    @Test func rangeContextIsNeverStrongAndDoesNotChangeTheScore() throws {
+        let doc = try V2PhoneRangesDecoder.decode(Self.document(), publicKey: Self.key(), now: Self.now)
+        var report = V2Report(riskScore: 10, riskLevelKey: "low", riskTitle: "t", confidencePercent: 50, confidenceTitle: "c", confidenceNotes: [],
+                              evidence: [], sources: [], freshness: [], limitations: [], decisionTitle: "d", remote: .notRequested, rulesVersion: "2.0.0")
+        V2Presenter.addRangeContext(["+33162104555": doc.matches(for: "+33162104555")], version: doc.version, to: &report)
+        #expect(report.evidence.count == 2)
+        #expect(report.evidence.allSatisfy { !$0.isStrong })
+        #expect(report.riskScore == 10)
+        #expect(report.freshness.contains { $0.contains("2026.12.1") })
+    }
+}

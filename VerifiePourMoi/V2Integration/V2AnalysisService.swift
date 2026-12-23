@@ -9,6 +9,9 @@ nonisolated struct V2IntelContext: Sendable {
     var phoneBaseExpiry: Date?
     var threatListVersion: String?
     var threatListExpiry: Date?
+    /// Plages de numéros (contexte seulement : jamais un signalement) par numéro E.164.
+    var phoneRanges: [String: [V2PhoneRange]] = [:]
+    var phoneRangesVersion: String?
 }
 
 nonisolated protocol V2IntelProviding: Sendable {
@@ -19,6 +22,7 @@ nonisolated protocol V2IntelProviding: Sendable {
 nonisolated struct AppV2IntelProvider: V2IntelProviding {
     let phoneStore: PhoneReputationStore
     let threatCache: ThreatCacheService
+    var ranges = V2PhoneRangesStore()
 
     private static func iso(_ date: Date) -> String {
         let formatter = ISO8601DateFormatter()
@@ -57,6 +61,15 @@ nonisolated struct AppV2IntelProvider: V2IntelProviding {
             }
         } else if !phones.isEmpty {
             context.sources[.phoneReputation] = .notConfigured
+        }
+
+        // Plages de numéros : information de contexte (bloc de démarchage, plage VoIP), sans effet sur le score.
+        if let document = ranges.current(now: now) {
+            context.phoneRangesVersion = document.version
+            for phone in phones {
+                let found = document.matches(for: phone)
+                if !found.isEmpty { context.phoneRanges[phone] = found }
+            }
         }
 
         // Liens : liste signée locale des sites frauduleux.
@@ -195,7 +208,8 @@ nonisolated struct V2AnalysisService: RiskAnalysisService {
             phoneBaseVersion: context.phoneBaseVersion, phoneBaseExpiry: context.phoneBaseExpiry,
             threatListVersion: context.threatListVersion, threatListExpiry: context.threatListExpiry,
             publicSuffixListDate: PublicSuffixList.embeddedListDate)
-        let report = V2Presenter.report(from: local, remote: state, freshness: freshness, now: now, ocr: inputType == .screenshot)
+        var report = V2Presenter.report(from: local, remote: state, freshness: freshness, now: now, ocr: inputType == .screenshot)
+        V2Presenter.addRangeContext(context.phoneRanges, version: context.phoneRangesVersion, to: &report)
         return V2Presenter.analysisResult(output: local, report: report, text: text, inputType: inputType)
     }
 

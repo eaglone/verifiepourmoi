@@ -32,6 +32,8 @@ struct VerifiePourMoiApp: App {
                     async let rulesUpdate = rulesUpdater.update()
                     async let threatUpdate = OnlineServices.threatUpdater.update()
                     _ = await (rulesUpdate, threatUpdate)
+                    // Plages de numéros (document signé) : sans effet si la vérification en ligne est désactivée.
+                    _ = await V2PhoneRangesSync().refresh()
                     // Si la liste des numéros signalés a changé, l'extension d'appels la recharge (silencieux).
                     await CallDirectoryController.reloadIfNeeded()
                 }

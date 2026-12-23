@@ -200,4 +200,19 @@ nonisolated enum V2Presenter {
         let actions = V2Wording.actions(for: categories, hasLink: !output.urls.isEmpty, hasPhone: !output.phones.isEmpty)
         return AnalysisResult(inputType: inputType, text: text, score: output.riskScore, signals: signals, actions: actions, v2: report)
     }
+
+    /// Ajoute les plages de numéros au rapport comme CONTEXTE (preuve non forte, aucun effet sur le score).
+    /// Une plage n'est jamais un signalement : les libellés du serveur sont neutres et repris tels quels.
+    static func addRangeContext(_ ranges: [String: [V2PhoneRange]], version: String?, to report: inout V2Report) {
+        guard !ranges.isEmpty else { return }
+        for phone in ranges.keys.sorted() {
+            for range in ranges[phone] ?? [] {
+                report.evidence.append(V2Report.Evidence(
+                    id: "range:\(phone):\(range.prefix)", title: range.label,
+                    detail: "Information sur la plage de numéros, pas un signalement. Un numéro de cette plage peut être légitime.",
+                    origin: "Numéro", isStrong: false))
+            }
+        }
+        if let version { report.freshness.append("Plages de numéros : version \(version)") }
+    }
 }

@@ -8,6 +8,7 @@ import { phoneHelp } from './content/phoneHelp.js';
 import { registerAdminRoutes } from './routes/admin.js';
 import { registerPhoneReportRoutes } from './routes/phone.js';
 import { registerPhoneReputationRoutes } from './routes/phoneReputation.js';
+import { registerPhoneRangeRoutes } from './routes/phoneRanges.js';
 import { lookupPhoneReputation } from './rules/phoneRuleset.js';
 import { lookupRange } from './sources/arcep.js';
 
@@ -186,6 +187,7 @@ export function buildApp(db: Database, options: { requireHTTPS?: boolean; report
   registerPrivacyRoutes(app, db, sensitiveLimit);
   registerPhoneReportRoutes(app, db, sensitiveLimit, reportSecret);
   registerPhoneReputationRoutes(app, db, lookupLimit);
+  registerPhoneRangeRoutes(app, db, lookupLimit);
   app.get('/api/v1/phone-help', async (_request, reply) => reply.header('cache-control', 'public, max-age=3600').send({ apiVersion, ...phoneHelp }));
   registerAdminRoutes(app, db, options.adminTokenSha256);
   if (options.legal) registerLegalPages(app, options.legal, { allowIncomplete: options.allowIncompleteLegal });

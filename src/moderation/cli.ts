@@ -2,7 +2,7 @@ import { dashboard, exportPublishableCsv, listDisputes, numberDetail, openDisput
 import { readFileSync } from 'node:fs';
 import { makePool } from '../db/pool.js';
 import { applyList, parseList } from './importList.js';
-import { applyRanges, parseBegonePlist, parseNoPhoneSpam, telemarketingPrefixSet } from './importRanges.js';
+import { applyRanges, authorizeRangeReuse, revokeRangeReuse, parseBegonePlist, parseNoPhoneSpam, telemarketingPrefixSet } from './importRanges.js';
 import { refreshReputation } from '../reputation/store.js';
 import {
   addException, clearCampaign, listPending, moderateReport, quarantineNumber, releaseNumber, removeException,
@@ -15,6 +15,7 @@ const usage = `Usage : npm run admin -- [--by <nom>] <commande>
   verify <+numéro> [--category <catégorie>] [--note "motif interne"]
   import-verified [--apply] < liste.txt   (lignes « numéro ; catégorie ; motif » ; simulation sans --apply)
   import-ranges <begone-plist|nophonespam> <fichier> --source <nom> --url <url> [--apply]   (plages, usage interne ; simulation sans --apply)
+  authorize-ranges <source> "décision et motif"   |   revoke-ranges <source>   (autorise / retire la diffusion des plages à l'app)
   unverify|quarantine|release|clear-campaign|refresh <+numéro>
   except <+numéro> <motif>   |   unexcept <+numéro>
   dashboard   |   sync-history [limite]   |   number <+numéro>
@@ -62,6 +63,8 @@ try {
       console.log(JSON.stringify({ mode: "dry-run (rien n'est enregistré ; ajoutez --apply)", parsed: parsed.ranges.length, byKind, rejected: parsed.rejected }, null, 2));
     }
   }
+  else if (command === 'authorize-ranges' && a && rest.length > 0) console.log(JSON.stringify({ ranges: await authorizeRangeReuse(pool, a, moderator, rest.join(' ')) }));
+  else if (command === 'revoke-ranges' && a) console.log(JSON.stringify({ ranges: await revokeRangeReuse(pool, a, moderator) }));
   else if (command === 'unverify' && a) await unverifyNumber(pool, a, moderator);
   else if (command === 'quarantine' && a) await quarantineNumber(pool, a, moderator);
   else if (command === 'release' && a) await releaseNumber(pool, a, moderator);

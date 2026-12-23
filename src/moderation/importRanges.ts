@@ -108,3 +108,21 @@ export function rangeContextOf(flags: Array<{ kind: string; inTelemarketingBlock
   if (flags.some(f => f.kind === 'telemarketing_block' || f.kind === 'telemarketing_allocation' || f.inTelemarketingBlock)) return 'telemarketing_block';
   return flags.some(f => f.kind === 'voip_range') ? 'voip_range' : null;
 }
+
+/**
+ * Décision de l'administrateur : les plages de cette source peuvent être servies à l'app. La décision (qui, quand, motif) est
+ * conservée. Ne vérifie PAS la licence : la responsabilité de la décision est celle de l'administrateur.
+ */
+export async function authorizeRangeReuse(db: Database, source: string, actor: string, note: string): Promise<number> {
+  if (note.trim().length < 10) throw new Error('note_required');
+  const result = await db.query(
+    `UPDATE number_range_flags SET reuse_status = 'redistribution_allowed', reuse_decided_by = $2, reuse_decided_at = now(), reuse_note = $3
+     WHERE source = $1 RETURNING id`, [source, actor.slice(0, 64), note.slice(0, 500)]);
+  return result.rows.length;
+}
+export async function revokeRangeReuse(db: Database, source: string, actor: string): Promise<number> {
+  const result = await db.query(
+    `UPDATE number_range_flags SET reuse_status = 'internal_only', reuse_decided_by = $2, reuse_decided_at = now(), reuse_note = 'autorisation retirée'
+     WHERE source = $1 RETURNING id`, [source, actor.slice(0, 64)]);
+  return result.rows.length;
+}

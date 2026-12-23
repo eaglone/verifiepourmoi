@@ -75,3 +75,17 @@ npm run admin -- import-ranges nophonespam   <fichier> --source nophonespam-fr-l
 Contrôle préalable sans écriture : `npx tsx ops/range-coverage.mts arcep.psv begone:<fichier> nps:<fichier>`.
 
 **À faire de votre côté :** demander une licence aux auteurs (danroc, jeromerobert) avant toute redistribution des plages ou toute utilisation publique ; ces listes ne font que recouper l'ARCEP, que nous exploitons déjà sous Licence Ouverte.
+
+## 8. Diffusion des plages à l'app (décision de l'administrateur du 2026-12-23)
+
+L'administrateur a décidé que les plages doivent alimenter la base servie à l'app. L'app soumise à Apple ne connaît que les formats existants : **aucun endpoint existant n'est modifié** ; les plages sont servies par de NOUVEAUX chemins, utilisables par la prochaine version de l'app :
+- `GET /api/v1/phone-ranges/version` et `GET /api/v1/phone-ranges/download` : document signé Ed25519 (`type: "phone-ranges"`, canal `phone_ranges`), ETag/304 comme la réputation des numéros ; 503 tant que rien n'est publié.
+- `POST /api/v1/check/range` `{phoneNumber}` → `{rangeIsNotAReport: true, inTelemarketingRange, matches[]}`.
+
+**Ce qui est servi :** les 12 blocs de démarchage (décision Arcep) + les plages des listes tierces **explicitement autorisées** et retrouvées dans les données ARCEP (les 2 plages Ubicentrex absentes de l'ARCEP ne sont jamais servies). Libellés neutres (« Plage réservée au démarchage commercial », « Plage VoIP — opérateur (usage légitime possible) ») : une plage n'est jamais présentée comme une fraude et ne crée aucune réputation.
+
+**Autorisation tracée :** `npm run admin -- authorize-ranges <source> "décision et motif"` (qui, quand, motif en base). Retrait : `revoke-ranges <source>`. Les listes Begone et NoPhoneSpam n'ont pas de licence publiée : la décision engage la responsabilité de l'administrateur ; demander une licence aux auteurs reste recommandé.
+
+**Publication signée (clé privée sur l'hôte, jamais dans un conteneur) :** `sh ops/publish-ranges.sh AAAA.MM.N --dry-run` puis `sh ops/publish-ranges.sh AAAA.MM.N`. Le serveur vérifie la signature avec la clé publique avant d'enregistrer. Retrait d'une version : `DELETE FROM ruleset_versions WHERE channel = 'phone_ranges' AND version = '…'`.
+
+**Migration 010** (additive) : colonnes de décision + canal `phone_ranges`. Retour arrière : `ops/010_down.sql`.

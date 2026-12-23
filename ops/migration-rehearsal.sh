@@ -15,11 +15,11 @@ q() { docker exec "$NAME" psql -U postgres -d r -qAt -c "$1"; }
 f() { docker exec -i "$NAME" psql -U postgres -d r -v ON_ERROR_STOP=1 -q >/dev/null; }
 snap() { q "SELECT (SELECT count(*) FROM phone_reputation)||'/'||(SELECT count(*) FROM phone_number_ranges)||'/'||(SELECT count(*) FROM threat_sources)||'/'||(SELECT count(*) FROM phone_reports)||'/'||(SELECT count(*) FROM ruleset_versions)"; }
 BEFORE=$(snap); echo "avant         : $BEFORE (réputations/plages/sources/signalements/documents)"
-f < src/db/migrations/008_phone_db_v2.sql; AFTER=$(snap); echo "après 008     : $AFTER"
+f < src/db/migrations/008_phone_db_v2.sql; f < src/db/migrations/009_range_flags.sql; AFTER=$(snap); echo "après 008+009 : $AFTER"
 [ "$BEFORE" = "$AFTER" ] || { echo "ÉCHEC : les données ont changé" >&2; exit 1; }
 echo "valeurs par défaut des lignes existantes : $(q "SELECT status||' confidence='||confidence_pct||' moderation='||moderation_status||' dispute='||dispute_status FROM phone_reputation LIMIT 1")"
 echo "plages de démarchage seedées : $(q 'SELECT count(*) FROM telemarketing_prefixes')"
-f < ops/008_down.sql; echo "après retour arrière : $(snap)"
+f < ops/009_down.sql; f < ops/008_down.sql; echo "après retour arrière : $(snap)"
 [ "$BEFORE" = "$(snap)" ] || { echo "ÉCHEC : retour arrière incomplet" >&2; exit 1; }
-f < src/db/migrations/008_phone_db_v2.sql; echo "ré-application OK : $(snap)"
+f < src/db/migrations/008_phone_db_v2.sql; f < src/db/migrations/009_range_flags.sql; echo "ré-application OK : $(snap)"
 echo "RÉPÉTITION OK (base temporaire supprimée)"

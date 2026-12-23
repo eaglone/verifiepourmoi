@@ -62,7 +62,7 @@ struct AnalyzeView: View {
                             if let confidence = viewModel.ocrConfidence, confidence < 0.5 {
                                 Label("La lecture de l’image est peu sûre. Relisez le texte et corrigez-le si besoin.", systemImage: "exclamationmark.triangle")
                                     .font(.footnote)
-                                    .foregroundStyle(.orange)
+                                    .labelStyle(.tintedIcon(.orange))
                             }
                         }
                     }
@@ -123,7 +123,8 @@ struct AnalyzeView: View {
                         }
                         await viewModel.recognizeImage(data)
                     } catch {
-                        viewModel.showError(error.localizedDescription)
+                        // Message français maîtrisé : jamais le texte technique de l'erreur système.
+                        viewModel.showError("Impossible de lire la capture d’écran.")
                     }
                 }
             }

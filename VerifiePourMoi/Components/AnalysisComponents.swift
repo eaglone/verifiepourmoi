@@ -25,6 +25,24 @@ extension RiskLevel {
     }
 }
 
+/// Style de `Label` : l'icône garde la couleur, le texte reste dans la couleur système.
+/// Un texte jaune, orange, vert ou rouge sur fond clair n'atteint pas un contraste lisible ;
+/// l'icône et le libellé portent déjà le sens, la couleur n'en est pas le seul porteur.
+struct TintedIconLabelStyle: LabelStyle {
+    let tint: Color
+
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            configuration.icon.foregroundStyle(tint)
+            configuration.title.foregroundStyle(.primary)
+        }
+    }
+}
+
+extension LabelStyle where Self == TintedIconLabelStyle {
+    static func tintedIcon(_ tint: Color) -> TintedIconLabelStyle { TintedIconLabelStyle(tint: tint) }
+}
+
 /// Conteneur à fond adaptatif, coins arrondis : base de toutes les cartes de l'écran de résultat.
 struct Card<Content: View>: View {
     @ViewBuilder var content: Content
@@ -63,19 +81,24 @@ struct ScoreGauge: View {
 struct RiskLevelCard: View {
     let level: RiskLevel
     let score: Int
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack(spacing: 16) {
+        // Aux très grandes tailles de texte, la jauge passe au-dessus du texte au lieu de le comprimer.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(spacing: 16))
+        layout {
             ScoreGauge(score: score, tint: level.tint)
             VStack(alignment: .leading, spacing: 6) {
                 Label(level.title, systemImage: level.symbol)
                     .font(.title3.bold())
-                    .foregroundStyle(level.tint)
+                    .labelStyle(.tintedIcon(level.tint))
                 Text(level.headline)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-            Spacer(minLength: 0)
+            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -233,7 +256,7 @@ struct ErrorMessageView: View {
 
     var body: some View {
         Label(message, systemImage: "exclamationmark.circle")
-            .foregroundStyle(.red)
+            .labelStyle(.tintedIcon(.red))
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityAddTraits(.updatesFrequently)
     }

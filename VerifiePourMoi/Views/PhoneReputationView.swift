@@ -29,7 +29,7 @@ struct PhoneReputationResultView: View {
                     if let notice = presentation.dataNotice {
                         Label(notice, systemImage: "clock.badge.exclamationmark")
                             .font(.footnote)
-                            .foregroundStyle(.orange)
+                            .labelStyle(.tintedIcon(.orange))
                     }
 
                     actions
@@ -195,7 +195,7 @@ struct PhoneReputationStatusCard: View {
                         .font(.footnote)
                     if database.isExpired() {
                         Label("Base ancienne : les résultats peuvent être dépassés.", systemImage: "clock.badge.exclamationmark")
-                            .font(.footnote).foregroundStyle(.orange)
+                            .font(.footnote).labelStyle(.tintedIcon(.orange))
                     }
                 } else {
                     Text("Aucune base téléchargée pour l’instant. Les numéros non trouvés sont affichés comme « inconnus ».")

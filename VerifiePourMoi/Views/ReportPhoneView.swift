@@ -87,7 +87,7 @@ struct ReportPhoneView: View {
             if let errorMessage {
                 Section { ErrorMessageView(message: errorMessage) }
             } else if consent, let issue = issues.first {
-                Section { Label(issue.message, systemImage: "exclamationmark.circle").font(.footnote).foregroundStyle(.orange) }
+                Section { Label(issue.message, systemImage: "exclamationmark.circle").font(.footnote).labelStyle(.tintedIcon(.orange)) }
             }
 
             Section {
@@ -115,7 +115,7 @@ struct ReportPhoneView: View {
         VStack(alignment: .leading, spacing: 16) {
             Label("Signalement transmis", systemImage: "checkmark.circle.fill")
                 .font(.title2.bold())
-                .foregroundStyle(.green)
+                .labelStyle(.tintedIcon(.green))
             Text("Votre signalement a été transmis.\nIl sera évalué avant d’être intégré à la base de réputation.")
                 .font(.body)
             Label("Statut : \(record.reportStatus.label)", systemImage: "hourglass")

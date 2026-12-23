@@ -12,7 +12,7 @@ private struct AdFreeSection: View {
         Section {
             if store.isAdFree {
                 Label("Publicités retirées. Merci pour votre soutien !", systemImage: "checkmark.seal.fill")
-                    .foregroundStyle(.green)
+                    .labelStyle(.tintedIcon(.green))
             } else {
                 Button {
                     Task { await store.purchase() }

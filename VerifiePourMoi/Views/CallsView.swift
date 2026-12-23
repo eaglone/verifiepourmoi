@@ -317,13 +317,13 @@ private struct CallIdentificationCard: View {
                 if let notice = controller.notice {
                     Label(notice, systemImage: "info.circle.fill")
                         .font(.footnote)
-                        .foregroundStyle(.orange)
+                        .labelStyle(.tintedIcon(.orange))
                 }
 
                 if case .failed(let message) = controller.status {
                     Label(message, systemImage: "exclamationmark.triangle.fill")
                         .font(.footnote)
-                        .foregroundStyle(.orange)
+                        .labelStyle(.tintedIcon(.orange))
                 }
             }
         }
@@ -332,7 +332,7 @@ private struct CallIdentificationCard: View {
     @ViewBuilder private var statusBadge: some View {
         switch controller.status {
         case .enabled:
-            Label("Activé", systemImage: "checkmark.circle.fill").font(.caption.bold()).foregroundStyle(.green)
+            Label("Activé", systemImage: "checkmark.circle.fill").font(.caption.bold()).labelStyle(.tintedIcon(.green))
         case .disabled:
             Label("Désactivé", systemImage: "xmark.circle.fill").font(.caption.bold()).foregroundStyle(.secondary)
         case .unknown, .failed:

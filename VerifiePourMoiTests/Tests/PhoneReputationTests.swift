@@ -677,8 +677,8 @@ struct ReportServiceTests {
         #expect(ReportStatus.accepted.label == "Pris en compte")   // jamais « publié »
     }
 
-    @Test func allNineCategoriesAreOffered() {
-        #expect(ReportCategory.allCases.count == 9)
-        #expect(Set(ReportCategory.allCases.map(\.serverValue)).count == 9)
+    @Test func allTwelveCategoriesAreOffered() {
+        #expect(ReportCategory.allCases.count == 12)
+        #expect(Set(ReportCategory.allCases.map(\.serverValue)).count == 12)
     }
 }

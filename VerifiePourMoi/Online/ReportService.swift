@@ -2,7 +2,7 @@ import Foundation
 
 // Signalement utilisateur d'un numéro : POST /api/v1/reports/phone puis suivi par GET /api/v1/reports/{id}/status.
 //
-// Contrat du serveur de production : les 9 identifiants de catégorie ci-dessous sont les identifiants exacts
+// Contrat du serveur de production : les identifiants de catégorie ci-dessous (12 à l'envoi, 9 dans les réponses) sont les identifiants exacts
 // du serveur ; 202 `already_received` (sans id) signale un doublon, 400 un refus. L'app n'annonce un succès
 // que sur un 202 `pending_verification` avec id et jeton de suivi.
 
@@ -16,6 +16,10 @@ nonisolated enum ReportCategory: String, CaseIterable, Sendable, Identifiable {
     case silentCall = "silent_call"
     case fraudulentSMS = "fraudulent_sms"
     case other = "other_suspicious"
+    // Ajoutées côté serveur le 2026-12-23 (envoi seulement : les réponses du serveur n'utilisent que les 9 catégories ci-dessus).
+    case phishing = "phishing"
+    case automatedCall = "automated_call"
+    case identityTheft = "identity_theft"
 
     var id: String { rawValue }
     var serverValue: String { rawValue }
@@ -31,6 +35,9 @@ nonisolated enum ReportCategory: String, CaseIterable, Sendable, Identifiable {
         case .silentCall: "Appel silencieux"
         case .fraudulentSMS: "SMS frauduleux"
         case .other: "Autre comportement suspect"
+        case .phishing: "Phishing"
+        case .automatedCall: "Appel automatisé"
+        case .identityTheft: "Usurpation d’identité"
         }
     }
 }

@@ -412,4 +412,27 @@ struct V2PhoneRangesTests {
         #expect(report.riskScore == 10)
         #expect(report.freshness.contains { $0.contains("2026.12.1") })
     }
+
+    /// Vecteur de test fourni par le serveur (clé de test jetable) : empreinte, signature, JSON canonique et recherches.
+    @Test func serverTestVectorMatchesByteForByte() throws {
+        let url = try #require(Bundle(for: BundleToken.self).url(forResource: "phone-ranges-test-vector", withExtension: "json"))
+        let vector = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let keyBase64 = try #require(vector["testPublicKeyRawBase64"] as? String)
+        let key = try Curve25519.Signing.PublicKey(rawRepresentation: #require(Data(base64Encoded: keyBase64)))
+        let download = try JSONSerialization.data(withJSONObject: try #require(vector["download"]))
+        let document = try V2PhoneRangesDecoder.decode(download, publicKey: key, now: Self.now)
+
+        // JSON canonique identique octet pour octet à celui signé par le serveur.
+        let payload = try #require((try CanonicalJSON.parse(download).objectValue)?["payload"])
+        let canonical = String(decoding: CanonicalJSON.canonicalData(payload), as: UTF8.self)
+        #expect(canonical == (vector["canonicalPayload"] as? String))
+
+        for lookup in try #require(vector["lookups"] as? [[String: Any]]) {
+            let number = try #require(lookup["phoneNumber"] as? String)
+            let expected = try #require(lookup["matchedPrefixes"] as? [String])
+            #expect(document.matches(for: number).map(\.prefix) == expected, "numéro \(number)")
+        }
+        // La clé de production ne valide pas un document signé avec la clé de test.
+        #expect(throws: (any Error).self) { try V2PhoneRangesDecoder.decode(download, publicKey: Self.key(), now: Self.now) }
+    }
 }

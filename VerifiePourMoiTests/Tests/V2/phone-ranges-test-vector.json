@@ -1,0 +1,61 @@
+{
+  "_readme": "Vecteur de TEST. Clé de test jetable : ne jamais l'utiliser en production. `download` est exactement la forme renvoyée par GET /api/v1/phone-ranges/download ; `canonicalPayload` est la chaîne UTF-8 hachée et signée. `lookups` : plus longs préfixes d'abord.",
+  "testPublicKeyRawBase64": "2fuJ2spau+uTR2uDLDqTkWwFHe72bQxnd7wDd3m9vCI=",
+  "download": {
+    "apiVersion": "1",
+    "version": "2026.12.1",
+    "checksum": "fd6c6aa74f5484a9907ff40307815c29054841d83c0ca7e7273853e331c7e913",
+    "signature": "bsDM8A+NRQPRz38837fiW1MmnGFwlDt/5p5vcOxxziEdwGF1zxM/F0M3/0x3ydF4IgS3RgSRcyOZeN5GzD31AA==",
+    "payload": {
+      "type": "phone-ranges",
+      "kind": "full",
+      "version": "2026.12.1",
+      "generatedAt": 1798000000,
+      "expiresAt": 1800592000,
+      "ranges": [
+        {
+          "prefix": "+33162",
+          "kind": "telemarketing_block",
+          "label": "Plage réservée au démarchage commercial",
+          "operator": null,
+          "basis": "arcep_decision"
+        },
+        {
+          "prefix": "+33162104",
+          "kind": "voip_range",
+          "label": "Plage VoIP — Ubicentrex (usage légitime possible)",
+          "operator": "Ubicentrex",
+          "basis": "third_party_list"
+        },
+        {
+          "prefix": "+33159175",
+          "kind": "voip_range",
+          "label": "Plage VoIP — OnOff (usage légitime possible)",
+          "operator": "OnOff",
+          "basis": "third_party_list"
+        }
+      ]
+    },
+    "publishedAt": "2026-12-23T08:35:16.401Z"
+  },
+  "canonicalPayload": "{\"expiresAt\":1800592000,\"generatedAt\":1798000000,\"kind\":\"full\",\"ranges\":[{\"basis\":\"arcep_decision\",\"kind\":\"telemarketing_block\",\"label\":\"Plage réservée au démarchage commercial\",\"operator\":null,\"prefix\":\"+33162\"},{\"basis\":\"third_party_list\",\"kind\":\"voip_range\",\"label\":\"Plage VoIP — Ubicentrex (usage légitime possible)\",\"operator\":\"Ubicentrex\",\"prefix\":\"+33162104\"},{\"basis\":\"third_party_list\",\"kind\":\"voip_range\",\"label\":\"Plage VoIP — OnOff (usage légitime possible)\",\"operator\":\"OnOff\",\"prefix\":\"+33159175\"}],\"type\":\"phone-ranges\",\"version\":\"2026.12.1\"}",
+  "lookups": [
+    {
+      "phoneNumber": "+33162104555",
+      "matchedPrefixes": [
+        "+33162104",
+        "+33162"
+      ]
+    },
+    {
+      "phoneNumber": "+33159175000",
+      "matchedPrefixes": [
+        "+33159175"
+      ]
+    },
+    {
+      "phoneNumber": "+33612345678",
+      "matchedPrefixes": []
+    }
+  ]
+}

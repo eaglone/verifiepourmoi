@@ -99,6 +99,13 @@ nonisolated struct V2PhoneRangesStore: Sendable {
         return try? V2PhoneRangesDecoder.decode(data, publicKey: publicKey, now: now)
     }
 
+    /// Empreinte déclarée par le document installé (déjà vérifié), utilisée comme validateur `If-None-Match`.
+    func installedChecksum(now: Date = Date()) -> String? {
+        guard current(now: now) != nil, let data = storage.load(),
+              let object = try? CanonicalJSON.parse(data).objectValue else { return nil }
+        return object["checksum"]?.stringValue
+    }
+
     @discardableResult
     func install(_ data: Data, now: Date = Date()) throws -> String {
         guard let publicKey else { throw SignatureError.invalidPublicKey }
@@ -133,6 +140,10 @@ nonisolated struct V2PhoneRangesSync: Sendable {
         let session = URLSession(configuration: configuration)
         var request = URLRequest(url: base.appending(path: "api/v1/phone-ranges/download"), cachePolicy: .reloadIgnoringLocalAndRemoteCacheData)
         request.httpMethod = "GET"
+        // Document inchangé : le serveur répond 304 sans renvoyer les 42 Ko. Les guillemets font partie du validateur.
+        if let checksum = store.installedChecksum(), checksum.range(of: "^[0-9a-f]{64}$", options: .regularExpression) != nil {
+            request.setValue("\"\(checksum)\"", forHTTPHeaderField: "If-None-Match")
+        }
         if let (data, response) = try? await session.data(for: request),
            (response as? HTTPURLResponse)?.statusCode == 200 {
             _ = try? store.install(data)

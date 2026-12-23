@@ -393,6 +393,7 @@ struct V2PhoneRangesTests {
         let store = V2PhoneRangesStore(storage: storage, publicKey: try Self.key())
         #expect(try store.install(Self.document(), now: Self.now) == "2026.12.1")
         #expect(store.current(now: Self.now)?.ranges.count == 268)
+        #expect(store.installedChecksum(now: Self.now) == "07e5702b6e3ad552d81739c018c9477a3e85a1455754cafcb94995ee58c12d42")
         // Même version : refusée, l'installée reste.
         #expect(throws: (any Error).self) { try store.install(Self.document(), now: Self.now) }
         // Après l'expiration (2027-01-22), plus aucune plage n'est utilisée.

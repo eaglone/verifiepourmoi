@@ -58,6 +58,13 @@ nonisolated enum SharedCallData {
         set { defaults?.set(newValue, forKey: "lastExtensionError") }
     }
 
+    /// Résumé du dernier chargement terminé par l'extension (« 12 000 003 entrées en 94 s »). Écrit par l'extension.
+    /// Sert à vérifier sur l'appareil que la liste complète a bien été chargée, et combien de temps ça prend.
+    static var lastLoadSummary: String? {
+        get { defaults?.string(forKey: "lastLoadSummary") }
+        set { defaults?.set(newValue, forKey: "lastLoadSummary") }
+    }
+
     /// Empreinte de la liste que le système a chargée avec succès la dernière fois (écrite par l'app).
     /// Permet de ne recharger l'extension que si quelque chose a changé.
     static var appliedSignature: String? {

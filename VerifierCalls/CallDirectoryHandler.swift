@@ -13,6 +13,8 @@ final class CallDirectoryHandler: CXCallDirectoryProvider {
     override func beginRequest(with context: CXCallDirectoryExtensionContext) {
         context.delegate = self
         SharedCallData.lastExtensionError = nil
+        SharedCallData.lastLoadSummary = nil
+        let started = Date()
         blockingLoadedBefore = SharedCallData.blockingEntriesLoaded
 
         // Les données sont reconstruites en entier à chaque chargement : on repart de zéro même en mode incrémental.
@@ -36,14 +38,20 @@ final class CallDirectoryHandler: CXCallDirectoryProvider {
 
         // CallKit exige des numéros strictement croissants : `forEachIdentificationEntry` fusionne les deux sources
         // dans l'ordre et ignore tout numéro hors ordre ou en double.
+        var identificationCount = 0
         SharedCallData.forEachIdentificationEntry(
             reported: SharedCallData.loadReportedNumbers(),
             includeTelemarketingRanges: SharedCallData.includeTelemarketingRanges
         ) { number, label in
             context.addIdentificationEntry(withNextSequentialPhoneNumber: number, label: label)
+            identificationCount += 1
         }
 
-        context.completeRequest()
+        context.completeRequest { _ in
+            // Écrit seulement si iOS a accepté le chargement : c'est la preuve que la liste est bien en place.
+            let seconds = Int(Date().timeIntervalSince(started).rounded())
+            SharedCallData.lastLoadSummary = "\(identificationCount.formatted()) entrées d'identification en \(seconds) s"
+        }
     }
 }
 

@@ -401,6 +401,12 @@ private struct CallIdentificationCard: View {
                     .disabled(controller.isLoading)
                 }
 
+                if let summary = SharedCallData.lastLoadSummary {
+                    Label("Dernier chargement : \(summary)", systemImage: "checkmark.seal.fill")
+                        .font(.footnote)
+                        .labelStyle(.tintedIcon(.green))
+                }
+
                 if let notice = controller.notice {
                     Label(notice, systemImage: "info.circle.fill")
                         .font(.footnote)

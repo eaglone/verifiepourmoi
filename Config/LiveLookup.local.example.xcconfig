@@ -1,0 +1,4 @@
+// Modèle : copier en LiveLookup.local.xcconfig (ignoré par git) et renseigner le jeton d'essai.
+// Valeur = Data du jeton en base64. Le serveur doit avoir EXACTEMENT cette chaîne dans sa liste « tokens »
+// (Apple : le serveur reçoit « Authorization: Bearer <base64(Data)> »). Ne jamais committer la vraie valeur.
+LIVE_LOOKUP_DEV_TOKEN =

@@ -2,3 +2,7 @@
 xcuserdata/
 *.xcuserstate
 DerivedData/
+
+# Jeton d'essai Live Caller ID Lookup
+Config/LiveLookup.local.xcconfig
+VerifierLookup/DevToken.swift

@@ -8,7 +8,7 @@ nonisolated enum ServerConfig {
     #else
     /// Serveur de production (HTTPS obligatoire, voir `isAllowed`). Les chemins sont ceux de l'API publiée :
     /// `api/v1/rules/download`, `api/v1/health`.
-    static let baseURLString = "https://verifie.drone-ops-mission.fr"
+    static let baseURLString = "https://verifiepourmoi.fr"
     #endif
 
     /// URL de base, ou nil si elle n'est pas autorisée (HTTPS obligatoire ; HTTP seulement vers localhost en Debug).

@@ -1,0 +1,3 @@
+// Réglages propres à la configuration Debug (le fichier est référencé par le projet pour Debug uniquement).
+// Le jeton d'essai vit dans LiveLookup.local.xcconfig, ignoré par git ; absent => aucune valeur => fonction non proposée.
+#include? "LiveLookup.local.xcconfig"

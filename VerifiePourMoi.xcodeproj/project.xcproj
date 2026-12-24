@@ -1,7 +1,7 @@
 {
   "default-configuration": "Release",
   "configurations": [
-    "Debug",
+    { "name": "Debug", "file": "Config/Debug.xcconfig" },
     "Release",
   ],
   "localizations": {
@@ -32,6 +32,8 @@
         {
           "target": "VerifierShare",
           "exclusions": [
+            "Engine/LiveLookupAvailability.swift",
+            "Views/LiveLookupCard.swift",
             "App/VerifiePourMoiApp.swift",
             "Assets.xcassets",
             "Legal/ConsentControls.swift",
@@ -89,6 +91,8 @@
         }, {
           "target": "VerifierCalls",
           "exclusions": [
+            "Engine/LiveLookupAvailability.swift",
+            "Views/LiveLookupCard.swift",
             "App/VerifiePourMoiApp.swift",
             "Assets.xcassets",
             "Components/AnalysisComponents.swift",
@@ -208,8 +212,23 @@
           "target": "VerifierLookup",
           "exclusions": [
             "Info.plist",
+            "VerifierLookup.entitlements",
           ],
         },
+      ],
+    }, {
+      "kind": "folder",
+      "path": "LiveLookupShared",
+      "target-membership": [
+        "VerifiePourMoi",
+        "VerifierLookup",
+      ],
+    }, {
+      "kind": "group",
+      "name": "Config",
+      "children": [
+        { "path": "Config/Debug.xcconfig" },
+        { "path": "Config/LiveLookup.local.example.xcconfig" },
       ],
     }, {
       "kind": "group",
@@ -219,7 +238,7 @@
         { "path": "<PRODUCTS>/VerifiePourMoiTests.xctest", "id": "1EBF0D0F30D90F37009300C6", "type": "wrapper.cfbundle", "index": false },
         { "path": "<PRODUCTS>/VerifierShare.appex", "id": "1EA56C2330DA69DC00DEFE4E", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "id:5E2027CDC429E81167473AA1", "header-preservation": "remove-on-copy" } ] },
         { "path": "<PRODUCTS>/VerifierCalls.appex", "id": "1EA56DA030DA700400DEFE4E", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "id:1EA56DA830DA700400DEFE4E", "header-preservation": "remove-on-copy" } ] },
-        { "path": "<PRODUCTS>/VerifierLookup.appex", "id": "1EDCABA230DC1C59005CA6CD", "type": "wrapper.extensionkit-extension", "index": false },
+        { "path": "<PRODUCTS>/VerifierLookup.appex", "id": "1EDCABA230DC1C59005CA6CD", "type": "wrapper.extensionkit-extension", "index": false, "target-membership": [ { "build-phase": "VerifiePourMoi/copy/Embed ExtensionKit Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
@@ -232,6 +251,7 @@
       "dependencies": [
         "VerifierShare",
         "VerifierCalls",
+        "VerifierLookup",
       ],
       "build-phases": [
         "compile-sources",
@@ -248,6 +268,11 @@
           "id": "1EA56DA830DA700400DEFE4E",
           "name": "Embed Foundation Extensions",
           "bundle-base-path": "plugins-directory",
+        }, {
+          "kind": "copy",
+          "name": "Embed ExtensionKit Extensions",
+          "bundle-base-path": "build-products-directory",
+          "relative-path": "$(EXTENSIONS_FOLDER_PATH)",
         },
       ],
       "build-settings": {
@@ -419,12 +444,13 @@
         "resources",
       ],
       "build-settings": {
+        "CODE_SIGN_ENTITLEMENTS": "VerifierLookup/VerifierLookup.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
         "DEVELOPMENT_TEAM": "3L79GT44JS",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "VerifierLookup/Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "VerifierLookup",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Vérifie pour moi",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",

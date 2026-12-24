@@ -15,7 +15,7 @@
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-9251779394112678~4418567518</string>
 	<key>PhoneReputationBaseURL</key>
-	<string>https://verifie.drone-ops-mission.fr</string>
+	<string>https://verifiepourmoi.fr</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

@@ -1,5 +1,6 @@
 import CallKit
 import CryptoKit
+import IdentityLookup
 import SwiftData
 import SwiftUI
 
@@ -255,6 +256,9 @@ struct CallsView: View {
                     PhoneReputationStatusCard()
 
                     CallIdentificationCard(controller: directory)
+
+                    // Identification en direct : proposée seulement si un jeton valide est disponible (voir LiveLookupAvailability).
+                    LiveLookupCard()
 
                     CallReflexesCard()
                 }

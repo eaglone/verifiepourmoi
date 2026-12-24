@@ -7,11 +7,8 @@
 //  « Démarchage commercial » si le numéro appartient aux tranches réservées par l'Arcep. Rien n'est chargé sur
 //  l'iPhone : c'est ce qui permet de couvrir les 12 millions de numéros que l'annuaire CallKit refuse.
 //
-//  ÉTAT : préparé, NON ACTIVÉ. Cette cible n'est pas encore intégrée à l'app. Pour l'activer :
-//  1. Apple doit avoir validé l'adresse du service (CloudKit Console > Identity & Trust).
-//  2. Le serveur PIR doit tourner (voir /opt/verifie-pir sur le VPS) et publier les jeux « .block » et « .identity ».
-//  3. Un jeton utilisateur doit être fourni (voir `userTierToken`).
-//  4. Ajouter cette extension à l'app (Embed App Extensions) et la déclarer dans les réglages.
+//  Le jeton utilisateur est déposé par l'app dans l'App Group (voir LiveLookupSharedStore) ; sans jeton, la requête
+//  part avec un jeton vide et le service la refuse.
 //
 
 import ExtensionFoundation
@@ -30,8 +27,7 @@ struct VerifierLookup: LiveCallerIDLookupProtocol {
             serviceURL: Self.serviceURL,
             // Émetteur de jetons Privacy Pass : sous-domaine distinct, servi par le même service PIR.
             tokenIssuerURL: Self.tokenIssuerURL,
-            // Jeton d'authentification de l'utilisateur : à fournir par l'app (partagé via l'App Group) une fois le
-            // serveur prêt. Vide tant que l'émission des jetons n'est pas en place : le service refuse alors la requête.
-            userTierToken: Data())
+            // Jeton déposé par l'app (App Group). Jamais écrit dans le code ni dans les journaux.
+            userTierToken: LiveLookupSharedStore.activeToken() ?? Data())
     }
 }

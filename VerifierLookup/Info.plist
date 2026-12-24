@@ -7,5 +7,12 @@
 		<key>EXExtensionPointIdentifier</key>
 		<string>com.apple.live-lookup</string>
 	</dict>
+	<key>NSPIRConfiguration</key>
+	<dict>
+		<key>PIRServerURL</key>
+		<string>https://pir.verifiepourmoi.fr</string>
+		<key>PrivacyPassIssuerURL</key>
+		<string>https://issuer.verifiepourmoi.fr</string>
+	</dict>
 </dict>
 </plist>

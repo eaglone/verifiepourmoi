@@ -20,14 +20,16 @@ import IdentityLookup
 
 @main
 struct VerifierLookup: LiveCallerIDLookupProtocol {
-    /// Racine du service PIR derrière nginx : le système y ajoute /config, /key et /queries.
-    private static let serviceURL = URL(string: "https://verifie.drone-ops-mission.fr/lookup")!
+    /// Racine du service PIR : le système y ajoute /config, /key et /queries. Apple exige des sous-domaines
+    /// (pas de chemin). Ces valeurs doivent être identiques à `NSPIRConfiguration` dans Info.plist.
+    private static let serviceURL = URL(string: "https://pir.verifiepourmoi.fr")!
+    private static let tokenIssuerURL = URL(string: "https://issuer.verifiepourmoi.fr")!
 
     var context: LiveCallerIDLookupExtensionContext {
         LiveCallerIDLookupExtensionContext(
             serviceURL: Self.serviceURL,
-            // Ce service émet aussi les jetons Privacy Pass (même adresse, comme dans l'exemple d'Apple).
-            tokenIssuerURL: Self.serviceURL,
+            // Émetteur de jetons Privacy Pass : sous-domaine distinct, servi par le même service PIR.
+            tokenIssuerURL: Self.tokenIssuerURL,
             // Jeton d'authentification de l'utilisateur : à fournir par l'app (partagé via l'App Group) une fois le
             // serveur prêt. Vide tant que l'émission des jetons n'est pas en place : le service refuse alors la requête.
             userTierToken: Data())

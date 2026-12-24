@@ -56,3 +56,25 @@ Outils compilés (`/opt/verifie-pir/bin`, exécutés via `pir-run.sh` dans un co
 - nginx : `location ^~ /lookup/` ajoutée à `verifie.drone-ops-mission.fr` (sauvegarde : `…conf.bak-pir-*`), sans journal d'accès. Sans jeton : **401** (testé via HTTPS).
 - Taille de partition : 100 000 par partition traite 7× plus vite que 5 000, pour la même taille de base (≈ 580 octets par numéro). Les préréglages à plus grand module (`logt_13/16/17`) échouent sans paramètres supplémentaires : piste abandonnée.
 - Pour tous les numéros (12,5 M, ≈ 7 Go) : serveur dédié (≥ 16 Go).
+
+## Domaine et passerelle OHTTP (2026-12-24)
+
+Apple exige des sous-domaines (pas de chemins). Domaine `verifiepourmoi.fr` (IONOS), A → IP du VPS, TXT sur `pir` :
+`apple-live-caller-id-lookup=com.prepavolsolutions.VerifiePourMoi.VerifierLookup`.
+
+| Rôle | URL | Backend |
+|---|---|---|
+| Service PIR | `https://pir.verifiepourmoi.fr` | conteneur `verifie-pir`, 127.0.0.1:8085 |
+| Émetteur Privacy Pass | `https://issuer.verifiepourmoi.fr` | même service (routes `/.well-known/private-token-issuer-directory`, `/issue`) |
+| Passerelle OHTTP | `https://gateway.verifiepourmoi.fr` | conteneur `verifie-ohttp` (Cloudflare privacy-gateway-server-go), 127.0.0.1:8087 |
+
+- Pour Apple : configuration de la passerelle `…/ohttp-keys`, ressource de la passerelle `…/gateway`.
+- Passerelle : graine secrète dans `/opt/verifie-ohttp/gateway.env` (chmod 600, hors dépôt) ; cible autorisée : `pir.verifiepourmoi.fr` seulement.
+- Certificats Let's Encrypt (renouvellement automatique), HTTP/2 vérifié, aucun journal d'accès sur ces trois sites.
+- Jeu de données régénéré avec l'identité de test Apple (+14085551212, « Johnny Appleseed ») : `/opt/verifie-pir/rebuild-identity.sh`
+  construit dans `prod-new/` sans toucher au service ; sauvegarde de l'ancien jeu dans `prod-backup-miniuser/`.
+- `NSPIRConfiguration` déclaré dans `VerifierLookup/Info.plist` ; URLs identiques dans `VerifierLookup.swift`.
+
+Reste à faire : jeton Bearer de validation, émission du jeton par appareil (`userTierToken`), clé de l'émetteur
+Privacy Pass persistante (régénérée à chaque redémarrage du service), estimations de trafic, test de bout en bout sur
+iPhone (installation depuis Xcode : pas de relais Apple, chemins autorisés), puis formulaire CloudKit Console.

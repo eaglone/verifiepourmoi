@@ -49,3 +49,10 @@ Outils compilés (`/opt/verifie-pir/bin`, exécutés via `pir-run.sh` dans un co
 - Traitement : 18 s, pic mémoire 62 Mo. Service lancé sur `127.0.0.1:8085` (conteneur `verifie-pir-test`, 35 Mo) : répond **401 sans jeton** (authentification active).
 
 **Extrapolation aux 12,5 millions de numéros (non mesurée, à confirmer)** : base traitée ≈ 7 Go, traitement ≈ 3 à 4 heures. Le service charge les bases en mémoire : le VPS actuel (7 Go, partagé avec la production) **ne convient pas** tel quel. Pistes : serveur dédié avec davantage de mémoire, tailles de partitions à ajuster, ou jeu de données réduit aux tranches les plus utiles.
+
+## Circuit de validation en place (2026-12-24)
+- Base : **1 tranche (+33162, 1 000 000 numéros) + le numéro fictif +1 408 555 1212**, 10 partitions de 100 000, 583 Mo. Traitement : 131 s, pic 1,7 Go (conteneur plafonné à 2 Go). **À ne pas dépasser sur ce VPS** : le traitement charge toute l'entrée en mémoire (4 tranches ont saturé le serveur et ont dû être arrêtées).
+- Service : conteneur `verifie-pir` (660 Mo, plafonné à 1,5 Go), `127.0.0.1:8085`, redémarrage automatique. Jeton aléatoire dans `/opt/verifie-pir/prod/service-config.json` (droits 600).
+- nginx : `location ^~ /lookup/` ajoutée à `verifie.drone-ops-mission.fr` (sauvegarde : `…conf.bak-pir-*`), sans journal d'accès. Sans jeton : **401** (testé via HTTPS).
+- Taille de partition : 100 000 par partition traite 7× plus vite que 5 000, pour la même taille de base (≈ 580 octets par numéro). Les préréglages à plus grand module (`logt_13/16/17`) échouent sans paramètres supplémentaires : piste abandonnée.
+- Pour tous les numéros (12,5 M, ≈ 7 Go) : serveur dédié (≥ 16 Go).
